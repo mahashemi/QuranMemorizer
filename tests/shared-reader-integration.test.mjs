@@ -137,3 +137,23 @@ test('all imported source records have non-empty Arabic, transliteration, and En
 test('no imported reading is silently promoted to verified status', () => {
   for (const item of [...duas.texts, ...ziyarats.texts]) assert.notEqual(item.sourceStatus, 'verified', item.id);
 });
+
+
+test('home screen offers three clear reading modes and mobile mode navigation remains available', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const collections = readFileSync(new URL('../static/js/reading-collections.js', import.meta.url), 'utf8');
+  assert.match(html, /data-open-domain="quran"/);
+  assert.match(html, /data-open-domain="duas"/);
+  assert.match(html, /data-open-domain="ziyarats"/);
+  assert.match(html, /class="mobile-domain-nav"/);
+  assert.match(collections, /const mobileNav = \$\('\.mobile-domain-nav'\)/);
+  assert.match(collections, /domainNavs\.forEach/);
+  assert.match(collections, /title\.textContent = domain === 'quran'/);
+});
+
+test('collection Arabic uses a text font with standard Arabic punctuation glyphs', () => {
+  assert.match(styles, /\.collection-arabic, \.collection-arabic-title, \.collection-record-arabic,[\s\S]*?\.collection-active \.arabic, \.collection-active \.ar-name\s*\{[^}]*font-family:[^}]*Amiri/s);
+  assert.match(styles, /\.collection-active \.brand-sub\s*\{\s*display:\s*none/);
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<div class="brand-title" id="brandTitle">Qur’an<\/div>/);
+});

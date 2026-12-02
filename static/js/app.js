@@ -207,7 +207,9 @@ function updateNativeMediaMetadata(playing) {
     const unit = isCollectionReading() ? 'Passage' : 'Ayah';
     nativePlayback.updateMediaMetadata(
       (sura.title || sura.englishName) + ' — ' + unit + ' ' + aya,
-      currentReciter().name,
+      document.body.classList.contains('collection-active')
+        ? (document.body.dataset.readingMode === 'ziyarats' ? 'Ziyarat reading' : 'Dua reading')
+        : currentReciter().name,
       Boolean(playing)
     );
   } catch (error) {

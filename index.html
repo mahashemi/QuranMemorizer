@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#151a21" />
-<title>Quran Player — Minshawi Murattal</title>
+<title>Qur’an, Duas &amp; Ziyarats — QuranMemorizer</title>
 
 <link rel="preconnect" href="https://verses.quran.foundation" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="static/css/styles.css" />
 </head>
@@ -30,10 +31,13 @@
     </div>
     <p class="home-eyebrow" data-reveal="up">Pause · Reflect · Recite</p>
     <h1 class="home-title" data-reveal="up">A moment with the Qur’an</h1>
-    <p class="home-intro" data-reveal="up">Begin with reflection, then continue your recitation at your own pace.</p>
-    <div class="home-actions home-actions-between" data-reveal="up">
-      <button class="home-primary" id="enterReader" type="button" aria-label="Begin reading and choose a Surah"><span>Begin reading</span><span class="home-primary-arrow" aria-hidden="true">→</span></button>
+    <p class="home-intro" data-reveal="up">Choose a reading space and continue at your own pace.</p>
+    <div class="home-actions home-actions-between home-mode-cards" data-reveal="up" aria-label="Choose a reading mode">
+      <button class="home-mode-card" type="button" data-open-domain="quran"><span class="home-mode-icon" aria-hidden="true">۞</span><strong>Qur’an</strong><span>Read and memorise the Book of Allah</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card" type="button" data-open-domain="duas"><span class="home-mode-icon" aria-hidden="true">✦</span><strong>Duas</strong><span>Recite and memorise supplications</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card" type="button" data-open-domain="ziyarats"><span class="home-mode-icon" aria-hidden="true">☾</span><strong>Ziyarats</strong><span>Read salutations and visitations</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
     </div>
+    <div class="home-feature-grid">
     <section class="imam-awaiting-card" data-reveal="up" aria-labelledby="imamAwaitingTitle">
       <span class="imam-awaiting-ornament" aria-hidden="true">✦</span>
       <p class="imam-awaiting-kicker">A promise we must not forget</p>
@@ -47,7 +51,8 @@
       <p class="hadith-placeholder" id="hadithText">Your daily hadith will appear here.</p>
       <p class="hadith-source" id="hadithSource">Placeholder for now — verified wording and source citation will be added before this feature goes live.</p>
     </section>
-    <p class="home-footnote">Qur’an recitation and memorization workspace</p>
+    </div>
+    <p class="home-footnote">Qur’an, Duas and Ziyarats — a recitation and memorization workspace</p>
     <footer class="home-footer" data-reveal="up">
       <span class="home-footer-ornament" aria-hidden="true">✦</span>
       <p>A little each day. A lifetime with the Qur’an.</p>
@@ -87,6 +92,11 @@
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
       </svg>
     </button>
+    <nav class="mobile-domain-nav" aria-label="Reading mode">
+      <button type="button" data-domain="quran" class="active" aria-pressed="true">Qur’an</button>
+      <button type="button" data-domain="duas" aria-pressed="false">Duas</button>
+      <button type="button" data-domain="ziyarats" aria-pressed="false">Ziyarat</button>
+    </nav>
   </header>
 
   <aside class="sidebar" id="sidebar">
@@ -94,7 +104,7 @@
       <div class="brand">
         <span class="brand-icon">☾</span>
         <div style="min-width:0">
-          <div class="brand-title">Quran Player</div>
+          <div class="brand-title" id="brandTitle">Qur’an</div>
           <div class="brand-sub" id="reciterSub">—</div>
         </div>
       </div>
