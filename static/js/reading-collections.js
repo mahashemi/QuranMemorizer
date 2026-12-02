@@ -35,6 +35,7 @@ const domainNavs = [nav, mobileNav].filter(Boolean);
 
 function setDomain(domain) {
   document.body.classList.toggle('collection-active', domain !== 'quran');
+  document.body.dataset.readingMode = domain;
   domainNavs.forEach(container => container.querySelectorAll('button').forEach(button => {
     const selected = button.dataset.domain === domain;
     button.classList.toggle('active', selected);
