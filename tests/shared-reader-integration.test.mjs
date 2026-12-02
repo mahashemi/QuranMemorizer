@@ -152,7 +152,8 @@ test('home screen offers three clear reading modes and mobile mode navigation re
 });
 
 test('collection Arabic uses a text font with standard Arabic punctuation glyphs', () => {
-  assert.match(styles, /\.collection-arabic, \.collection-arabic-title, \.collection-record-arabic,[\s\S]*?\.collection-active \.arabic, \.collection-active \.ar-name\s*\{[^}]*font-family:[^}]*Amiri/s);
+  assert.match(styles, /\.collection-arabic, \.collection-arabic-title, \.collection-record-arabic,[\s\S]*?\.collection-active \.arabic, \.collection-active \.ar-name\s*\{[^}]*font-family:\s*var\(--arabic\)/s);
+  assert.match(styles, /--arabic:\s*'UthmanicHafs'/);
   assert.match(styles, /\.collection-active \.brand-sub\s*\{\s*display:\s*none/);
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<div class="brand-title" id="brandTitle">Qur’an<\/div>/);
