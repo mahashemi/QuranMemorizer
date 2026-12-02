@@ -23,31 +23,26 @@ if (!reader || !topbar) return;
 
 const nav = document.createElement('nav');
 nav.className = 'reading-domain-nav';
-nav.setAttribute('aria-label', 'Reading collections');
+nav.setAttribute('aria-label', 'Reading mode');
 nav.innerHTML =
   '<button type="button" data-domain="quran">Qur’an</button>' +
   '<button type="button" data-domain="duas">Duas</button>' +
   '<button type="button" data-domain="ziyarats">Ziyarat</button>';
 const spacer = $('.spacer', topbar);
 topbar.insertBefore(nav, spacer || null);
-
-const homeActions = $('.home-actions');
-if (homeActions) {
-  const links = document.createElement('div');
-  links.className = 'home-collection-links';
-  links.innerHTML =
-    '<button type="button" data-open-domain="duas">Explore Duas <span>→</span></button>' +
-    '<button type="button" data-open-domain="ziyarats">Explore Ziyarat <span>→</span></button>';
-  homeActions.appendChild(links);
-}
+const mobileNav = $('.mobile-domain-nav');
+const domainNavs = [nav, mobileNav].filter(Boolean);
 
 function setDomain(domain) {
   document.body.classList.toggle('collection-active', domain !== 'quran');
-  nav.querySelectorAll('button').forEach(button => {
+  domainNavs.forEach(container => container.querySelectorAll('button').forEach(button => {
     const selected = button.dataset.domain === domain;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
-  });
+  }));
+  const title = $('#brandTitle');
+  if (title) title.textContent = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
+  document.title = (domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats')) + ' — QuranMemorizer';
 }
 function showReader() {
   document.body.classList.add('reader-active');
@@ -226,7 +221,7 @@ async function handleRoute() {
   }
   await openText(route.collection, route.id, route.section);
 }
-nav.addEventListener('click', async event => {
+domainNavs.forEach(container => container.addEventListener('click', async event => {
   const button = event.target.closest('[data-domain]');
   if (!button) return;
   if (button.dataset.domain === 'quran') {
@@ -236,10 +231,20 @@ nav.addEventListener('click', async event => {
   } else {
     openCatalog(button.dataset.domain);
   }
-});
+}));
 document.addEventListener('click', async event => {
   const homeButton = event.target.closest('[data-open-domain]');
   if (homeButton) {
+    if (homeButton.dataset.openDomain === 'quran') {
+      const welcome = $('#homeWelcome');
+      const picker = $('#homeSuraPicker');
+      if (welcome) welcome.hidden = true;
+      if (picker) picker.hidden = false;
+      const search = $('#homeSuraSearch');
+      if (search) search.focus({ preventScroll: true });
+      $('#homePage')?.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     openCatalog(homeButton.dataset.openDomain);
     return;
   }
