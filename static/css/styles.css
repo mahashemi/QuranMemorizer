@@ -1723,10 +1723,11 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 .home-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .home-feature-grid>.imam-awaiting-card, .home-feature-grid>.hadith-card { margin: 0; min-width: 0; }
 .collection-active .brand-sub { display: none; }
-.collection-arabic, .collection-arabic-title, .collection-record-arabic {
+.collection-arabic, .collection-arabic-title, .collection-record-arabic,
+.collection-active .arabic, .collection-active .ar-name {
   font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  font-variant-ligatures: normal;
 }
-.collection-record-arabic { font-variant-ligatures: normal; }
 
 @media (max-width: 900px) {
   .mobile-header { flex-wrap: wrap; row-gap: 9px; }
