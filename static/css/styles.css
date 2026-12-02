@@ -1723,10 +1723,13 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 .home-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .home-feature-grid>.imam-awaiting-card, .home-feature-grid>.hadith-card { margin: 0; min-width: 0; }
 .collection-active .brand-sub { display: none; }
+/* Keep collection Arabic on the exact same Quranic font stack as Qur'an.
+   A generic Naskh font changes the glyph shapes and punctuation in Duas/Ziyarats. */
 .collection-arabic, .collection-arabic-title, .collection-record-arabic,
 .collection-active .arabic, .collection-active .ar-name {
-  font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
-  font-variant-ligatures: normal;
+  font-family: var(--arabic);
+  font-feature-settings: "liga" 1, "calt" 1, "rlig" 1;
+  font-kerning: normal;
 }
 
 @media (max-width: 900px) {
