@@ -22,14 +22,14 @@ export function splitArabicRecitationLines(arabicText) {
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     const remaining = tokens.length - index;
-    const conjunctionBoundary = current.length >= 4 && remaining >= 3 &&
+    const conjunctionBoundary = current.length >= 3 && remaining >= 2 &&
       (token === 'وَ' || token === 'و' || ARABIC_CONJUNCTION.test(token));
     if (conjunctionBoundary) {
       lines.push(current.join(' '));
       current = [];
     }
     current.push(token);
-    const punctuationBoundary = ARABIC_PAUSE.test(token) && current.length >= 3 && remaining >= 3;
+    const punctuationBoundary = ARABIC_PAUSE.test(token) && current.length >= 2 && remaining >= 2;
     if (punctuationBoundary) {
       lines.push(current.join(' '));
       current = [];
@@ -39,7 +39,7 @@ export function splitArabicRecitationLines(arabicText) {
   // Avoid tiny closing fragments: merge a one- or two-token tail into its predecessor.
   if (lines.length > 1) {
     const tailLength = lines.at(-1).split(/\s+/u).length;
-    if (tailLength < 3) lines.splice(-2, 2, lines.slice(-2).join(' '));
+    if (tailLength < 2) lines.splice(-2, 2, lines.slice(-2).join(' '));
   }
   return lines;
 }
