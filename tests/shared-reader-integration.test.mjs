@@ -24,7 +24,7 @@ test('legacy numeric collection section links map to their original source phras
   assert.ok(adapter.includes("'/line/' + Number(section)"));
   assert.ok(adapter.includes("match[3].toLowerCase() === 'section'"));
   assert.ok(adapter.includes('manifest.sourceGroups[section - 1].lineStart'));
-  assert.ok(adapter.includes('manifest.sourceGroups[route.section - 1].lineStart'));
+  assert.ok(adapter.includes('activeManifest.sourceGroups[route.section - 1].lineStart'));
   assert.ok(app.includes("+ '/line/' + Number(section)"));
 });
 
@@ -87,11 +87,11 @@ test('all Dua and Ziyarat source records preserve Arabic text and translation gr
         for (const source of reading.records) {
           const group = generated.filter(line => line.source_record_id === source.id);
           assert.ok(group.length > 0, reading.id + ' lost source phrase ' + source.id);
-          assert.deepEqual(group.map(line => line.arabic_text).join(' ').split(/\\s+/u), source.arabic_text.trim().split(/\\s+/u));
+          assert.deepEqual(group.map(line => line.arabic_text).join(' ').split(/\s+/u), source.arabic_text.trim().split(/\s+/u));
           assert.ok(group.every(line => line.translation_group.english_text === (source.english_text || '')));
           assert.ok(group.every(line => line.translation_group.transliteration === (source.transliteration || '')));
-          const sourceWordCount = source.arabic_text.trim().split(/\\s+/u).length;
-          if (sourceWordCount >= 2) assert.ok(group.every(line => line.arabic_text.trim().split(/\\s+/u).length >= 2), reading.id + ' generated a one-word fragment');
+          const sourceWordCount = source.arabic_text.trim().split(/\s+/u).length;
+          if (sourceWordCount >= 2) assert.ok(group.every(line => line.arabic_text.trim().split(/\s+/u).length >= 2), reading.id + ' generated a one-word fragment');
           else assert.equal(group.length, 1, reading.id + ' split a single-word source phrase');
         }
       }
