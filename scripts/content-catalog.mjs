@@ -44,7 +44,7 @@ export function validateReadingManifest(manifest, expectedId, expectedKind) {
 }
 
 export function parseReadingHash(hash) {
-  const match = String(hash || '').match(/^#\\/(dua|ziyarat)\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(section|line)\\/(\\d+)\\/?$/i);
+  const match = String(hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(section|line)\/(\d+)\/?$/i);
   if (!match) return null;
   const section = Number(match[4]);
   if (!Number.isSafeInteger(section) || section < 1) return null;
