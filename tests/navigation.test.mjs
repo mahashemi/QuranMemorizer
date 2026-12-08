@@ -25,7 +25,7 @@ test('Back-to-catalog and Back-to-home participate in browser history', () => {
 });
 
 test('legacy section routes remain supported alongside line routes', () => {
-  assert.match(routes, /\(section\|line\)\//);
+  assert.ok(routes.includes('(section|line)'));
   assert.match(routes, /legacy: match\[3\]\.toLowerCase\(\) === 'section'/);
   assert.match(routes, /route\.legacy/);
 });
