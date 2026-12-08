@@ -11,23 +11,23 @@ const ziyarats = JSON.parse(readFileSync(new URL('../data/ziyarats/manifest.json
 
 
 test('collection reader presents numbered short lines with phrase-group translations', () => {
-  assert.match(app, /recitation lines/);
-  assert.match(app, /isCollectionReading\\(\\) \\? 'lines' : 'ayat'/);
-  assert.match(app, /translation_group_start !== false/);
-  assert.match(app, /Phrase group · lines/);
-  assert.match(app, /isCollectionReading\\(\\) \\? 'Line' : 'Ayah'/);
-  assert.match(app, /tap to play line/);
+  assert.ok(app.includes('recitation lines'));
+  assert.ok(app.includes("isCollectionReading() ? 'lines' : 'ayat'"));
+  assert.ok(app.includes('translation_group_start !== false'));
+  assert.ok(app.includes('Phrase group · lines'));
+  assert.ok(app.includes("isCollectionReading() ? 'Line' : 'Ayah'"));
+  assert.ok(app.includes('tap to play line'));
 });
 
 test('recording actions are compact icon-only controls with accessible labels', () => {
-  assert.match(app, /function recordingActionIcon\\(name\\)/);
-  assert.match(app, /function setRecordingActionButton\\(button, icon, label\\)/);
-  assert.match(app, /class="aya-record-btn recording-icon-btn"/);
-  assert.match(app, /class="aya-play-recording recording-icon-btn"/);
-  assert.match(app, /class="aya-delete-recording recording-icon-btn"/);
-  assert.match(app, /setAttribute\\('aria-label', label\\)/);
-  assert.match(styles, /\\.aya-recording button\\.recording-icon-btn/);
-  assert.match(styles, /button\\.recording-icon-btn:focus-visible/);
+  assert.ok(app.includes('function recordingActionIcon(name)'));
+  assert.ok(app.includes('function setRecordingActionButton(button, icon, label)'));
+  assert.ok(app.includes('class="aya-record-btn recording-icon-btn"'));
+  assert.ok(app.includes('class="aya-play-recording recording-icon-btn"'));
+  assert.ok(app.includes('class="aya-delete-recording recording-icon-btn"'));
+  assert.ok(app.includes("setAttribute('aria-label', label)"));
+  assert.ok(styles.includes('.aya-recording button.recording-icon-btn'));
+  assert.ok(styles.includes('button.recording-icon-btn:focus-visible'));
 });
 
 test('Dua and Ziyarat passages are rendered by the shared Quran reader', () => {
