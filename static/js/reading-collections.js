@@ -214,10 +214,12 @@ async function handleRoute() {
       return;
     }
     if (!location.hash) {
-      requestToken++;
+      const token = ++requestToken;
       if (window.QuranMemorizerReader && window.QuranMemorizerReader.isCollectionReading()) {
         await window.QuranMemorizerReader.exitCollection();
       }
+      // A newer route may arrive while the reader is asynchronously exiting.
+      if (token !== requestToken || location.hash) return;
       document.body.classList.remove('reader-active', 'collection-active', 'collection-reading');
       if (home) home.removeAttribute('aria-hidden');
       setDomain('quran');
@@ -247,8 +249,9 @@ domainNavs.forEach(container => container.addEventListener('click', async event 
   const button = event.target.closest('[data-domain]');
   if (!button) return;
   if (button.dataset.domain === 'quran') {
-    requestToken++;
+    const token = ++requestToken;
     await window.QuranMemorizerReader.exitCollection();
+    if (token !== requestToken) return;
     setDomain('quran');
   } else {
     const next = '#/' + button.dataset.domain;
