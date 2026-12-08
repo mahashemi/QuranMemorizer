@@ -625,21 +625,26 @@ function renderSura(restoreScrollTop) {
     (collectionMode && (s.attribution || sourceUrl) ? '<details class="reading-attribution"><summary>Source &amp; attribution</summary>' + (s.attribution ? '<p>' + esc(s.attribution) + '</p>' : '') + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc((s.source && s.source.label) || 'Open source') + '</a>' : '') + '</details>' : '') +
     (collectionMode ? '' : '<div class="sura-download"><button type="button" class="sura-download-btn" data-download-sura="' + s.number + '">Download for offline</button><span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span></div>') +
     '</div>';
+  let previousTranslationGroup = null;
   for (const v of s.ayas) {
     if (!v) continue;
+    const groupId = v.translation_group_id || v.source_record_id || null;
+    const showGroupTranslation = !collectionMode || v.translation_group_start !== false || (!!groupId && groupId !== previousTranslationGroup);
+    previousTranslationGroup = groupId;
+    const translation = v.translation_group || v;
     const id = collectionMode ? 'reading-section-' + v.ayaNum : getAyahElementId(state.sura, v.ayaNum);
     html += '<article class="aya" id="' + id + '" ' +
       (collectionMode ? 'data-collection="' + esc(state.activeCollection) + '" data-reading-id="' + esc(s.id) + '" ' : 'data-surah="' + state.sura + '" data-ayah="' + v.ayaNum + '" ') +
       'data-aya="' + v.ayaNum + '">' +
       '<div class="aya-top"><span class="aya-num">' + v.ayaNum + '</span><span class="aya-hint">' + (collectionMode ? 'tap to play line' : 'click to play') + '</span></div>' +
       '<div class="arabic" dir="rtl" lang="ar">' + esc(v.arabic_text || '') + '</div>' +
-      ((!collectionMode || v.translation_group_start !== false) ?
+      (showGroupTranslation ?
         ((collectionMode && v.translation_group_line_count > 1 ? '<div class="translation-group-note">Phrase group · lines ' + v.ayaNum + '–' + (v.ayaNum + v.translation_group_line_count - 1) + '</div>' : '') +
-        '<div class="translit">' + esc(v.transliteration || '') + '</div>' +
-        '<div class="english">' + esc(v.english_text || '') + '</div>' +
-        '<div class="urdu" dir="rtl" lang="ur">' + esc(v.urdu_text || '') + '</div>' +
-        '<div class="persian" dir="rtl" lang="fa">' + esc(v.persian_text || '') + '</div>') : '') +
-      (v.meaning || v.word_meanings ? '<details class="aya-meaning"><summary>Word meanings &amp; reflection</summary><div>' + esc(typeof (v.meaning || v.word_meanings) === 'string' ? (v.meaning || v.word_meanings) : JSON.stringify(v.meaning || v.word_meanings)) + '</div></details>' : '') +
+        '<div class="translit">' + esc(translation.transliteration || '') + '</div>' +
+        '<div class="english">' + esc(translation.english_text || '') + '</div>' +
+        '<div class="urdu" dir="rtl" lang="ur">' + esc(translation.urdu_text || '') + '</div>' +
+        '<div class="persian" dir="rtl" lang="fa">' + esc(translation.persian_text || '') + '</div>') : '') +
+      (translation.meaning || translation.word_meanings ? '<details class="aya-meaning"><summary>Word meanings &amp; reflection</summary><div>' + esc(typeof (translation.meaning || translation.word_meanings) === 'string' ? (translation.meaning || translation.word_meanings) : JSON.stringify(translation.meaning || translation.word_meanings)) + '</div></details>' : '') +
       '<div class="aya-recording" data-recording-for="' + v.ayaNum + '">' +
         '<button type="button" class="aya-record-btn recording-icon-btn" data-record-aya="' + v.ayaNum + '" aria-label="Record voice" title="Record voice">' + recordingActionIcon('mic') + '</button>' +
         '<button type="button" class="aya-play-recording recording-icon-btn" data-play-recording="' + v.ayaNum + '" aria-label="Play recording" title="Play recording" hidden>' + recordingActionIcon('play') + '</button>' +
