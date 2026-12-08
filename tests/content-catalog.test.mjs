@@ -36,6 +36,8 @@ test('phrase-level Arabic segmentation preserves every token and keeps translati
   assert.ok(output.slice(1).every(line => !Object.hasOwn(line, 'english_text')));
   assert.deepEqual(output.map(line => line.arabic_text).join(' ').split(/\s+/u), arabic.split(/\s+/u));
   assert.equal(output[0].translation_group_line_count, output.length);
+  assert.ok(output.every(line => line.translation_group.english_text === 'complete source translation'));
+  assert.ok(output.every(line => line.translation_group.transliteration === 'complete source transliteration'));
   assert.ok(output.every(line => line.recitation_segment.repeatable));
 });
 
