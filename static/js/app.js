@@ -1893,7 +1893,7 @@ async function playUserRecording(sura, aya) {
     const unitNumber = recordingUnitNumber(identity);
     const record = await getUserRecording(identity);
     if (!record || !record.blob) {
-      toast('No saved voice recording for this passage yet.');
+      toast('No saved voice recording for this line yet.');
       return;
     }
     ++playbackRequestId;
@@ -2096,7 +2096,7 @@ async function goToCollectionSection(aya, opts) {
   const identity = { collection: state.activeCollection, readingId: reading.id, section: n };
   if (activeRecorder && activeRecordingKey && recordingIdentityKey(activeRecordingKey) !== recordingIdentityKey(identity)) {
     activeRecorder.stop();
-    toast('Recording stopped and will be saved before changing passage.');
+    toast('Recording stopped and will be saved before changing line.');
   }
   const requestId = ++ayaNavigationRequestId;
   state.aya = n;
@@ -2110,7 +2110,7 @@ async function goToCollectionSection(aya, opts) {
     if (document.body.classList.contains('reader-active')) writeCollectionHash(state.activeCollection, reading.id, n);
     if (opts.play) playTrack(state.sura, n);
   } catch (error) {
-    if (requestId === ayaNavigationRequestId) toast(error.message || 'Could not load this passage.');
+    if (requestId === ayaNavigationRequestId) toast(error.message || 'Could not load this line.');
   }
 }
 
@@ -2164,7 +2164,7 @@ async function playCollectionTrack(section) {
       state.playingAya = null;
       setNativePlaybackActive(false);
       setPlayIcon(false);
-      toast('Record this passage first to create a replay.');
+      toast('Record this line first to create a replay.');
       return;
     }
     if (activeRecordingObjectUrl) URL.revokeObjectURL(activeRecordingObjectUrl);
@@ -2176,7 +2176,7 @@ async function playCollectionTrack(section) {
     playbackMode = 'idle';
     state.started = false;
     setNativePlaybackActive(false);
-    toast('Could not play this passage recording: ' + (error.message || 'unknown error'));
+    toast('Could not play this line recording: ' + (error.message || 'unknown error'));
   }
 }
 
@@ -2388,7 +2388,7 @@ audio.addEventListener('error', () => {
     URL.revokeObjectURL(activeRecordingObjectUrl);
     activeRecordingObjectUrl = null;
     if (isCollectionReading()) {
-      toast('This saved passage recording could not be played on this device.');
+      toast('This saved line recording could not be played on this device.');
       stopAll();
       return;
     }
