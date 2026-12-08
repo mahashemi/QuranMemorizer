@@ -575,8 +575,8 @@ function markCurrentSura() {
 function renderAyaList(num) {
   const s = getCurrentReading();
   if (!s) { el.ayaList.innerHTML = ''; return; }
-  const label = isCollectionReading() ? 'passages' : 'ayat';
-  const unit = isCollectionReading() ? 'Passage' : 'Ayah';
+  const label = isCollectionReading() ? 'lines' : 'ayat';
+  const unit = isCollectionReading() ? 'Line' : 'Ayah';
   el.ayaColHead.innerHTML = '<b>' + esc(s.title || s.englishName) + '</b> · ' + s.ayaCount + ' ' + label;
   let html = '';
   for (let number = 1; number <= s.ayaCount; number++) {
@@ -590,6 +590,23 @@ function renderAyaList(num) {
 /* ==================================================================
    11. READER
    ================================================================== */
+function recordingActionIcon(name) {
+  const paths = {
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"></rect>',
+    play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"></path>',
+    trash: '<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path>'
+  };
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (paths[name] || paths.mic) + '</svg>';
+}
+function setRecordingActionButton(button, icon, label) {
+  if (!button) return;
+  button.innerHTML = recordingActionIcon(icon);
+  button.setAttribute('aria-label', label);
+  button.setAttribute('title', label);
+  button.dataset.icon = icon;
+}
+
 function renderSura(restoreScrollTop) {
   const s = getCurrentReading();
   if (!s) return;
@@ -604,7 +621,7 @@ function renderSura(restoreScrollTop) {
     (collectionMode ? '<button type="button" class="reader-back-catalog" data-back-catalog>← Back to ' + (state.activeCollection === 'duas' ? 'Duas' : 'Ziyarats') + '</button>' : '') +
     '<h1>' + (collectionMode ? esc(title) : s.number + '. ' + esc(title)) + '</h1>' +
     '<div class="ar-name" dir="rtl">' + esc(arabicTitle) + '</div>' +
-    '<div class="meta">' + s.ayaCount + (collectionMode ? ' recitation passages' : ' ayat') + '</div>' +
+    '<div class="meta">' + s.ayaCount + (collectionMode ? ' recitation lines' : ' ayat') + '</div>' +
     (collectionMode && (s.attribution || sourceUrl) ? '<details class="reading-attribution"><summary>Source &amp; attribution</summary>' + (s.attribution ? '<p>' + esc(s.attribution) + '</p>' : '') + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc((s.source && s.source.label) || 'Open source') + '</a>' : '') + '</details>' : '') +
     (collectionMode ? '' : '<div class="sura-download"><button type="button" class="sura-download-btn" data-download-sura="' + s.number + '">Download for offline</button><span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span></div>') +
     '</div>';
@@ -614,17 +631,19 @@ function renderSura(restoreScrollTop) {
     html += '<article class="aya" id="' + id + '" ' +
       (collectionMode ? 'data-collection="' + esc(state.activeCollection) + '" data-reading-id="' + esc(s.id) + '" ' : 'data-surah="' + state.sura + '" data-ayah="' + v.ayaNum + '" ') +
       'data-aya="' + v.ayaNum + '">' +
-      '<div class="aya-top"><span class="aya-num">' + v.ayaNum + '</span><span class="aya-hint">click to play</span></div>' +
+      '<div class="aya-top"><span class="aya-num">' + v.ayaNum + '</span><span class="aya-hint">' + (collectionMode ? 'tap to play line' : 'click to play') + '</span></div>' +
       '<div class="arabic" dir="rtl" lang="ar">' + esc(v.arabic_text || '') + '</div>' +
-      '<div class="translit">' + esc(v.transliteration || '') + '</div>' +
-      '<div class="english">' + esc(v.english_text || '') + '</div>' +
-      '<div class="urdu" dir="rtl" lang="ur">' + esc(v.urdu_text || '') + '</div>' +
-      '<div class="persian" dir="rtl" lang="fa">' + esc(v.persian_text || '') + '</div>' +
+      ((!collectionMode || v.translation_group_start !== false) ?
+        ((collectionMode && v.translation_group_line_count > 1 ? '<div class="translation-group-note">Phrase group · lines ' + v.ayaNum + '–' + (v.ayaNum + v.translation_group_line_count - 1) + '</div>' : '') +
+        '<div class="translit">' + esc(v.transliteration || '') + '</div>' +
+        '<div class="english">' + esc(v.english_text || '') + '</div>' +
+        '<div class="urdu" dir="rtl" lang="ur">' + esc(v.urdu_text || '') + '</div>' +
+        '<div class="persian" dir="rtl" lang="fa">' + esc(v.persian_text || '') + '</div>') : '') +
       (v.meaning || v.word_meanings ? '<details class="aya-meaning"><summary>Word meanings &amp; reflection</summary><div>' + esc(typeof (v.meaning || v.word_meanings) === 'string' ? (v.meaning || v.word_meanings) : JSON.stringify(v.meaning || v.word_meanings)) + '</div></details>' : '') +
       '<div class="aya-recording" data-recording-for="' + v.ayaNum + '">' +
-        '<button type="button" class="aya-record-btn" data-record-aya="' + v.ayaNum + '">Record my voice</button>' +
-        '<button type="button" class="aya-play-recording" data-play-recording="' + v.ayaNum + '" hidden>Play my voice</button>' +
-        '<button type="button" class="aya-delete-recording" data-delete-recording="' + v.ayaNum + '" hidden>Delete</button>' +
+        '<button type="button" class="aya-record-btn recording-icon-btn" data-record-aya="' + v.ayaNum + '" aria-label="Record voice" title="Record voice">' + recordingActionIcon('mic') + '</button>' +
+        '<button type="button" class="aya-play-recording recording-icon-btn" data-play-recording="' + v.ayaNum + '" aria-label="Play recording" title="Play recording" hidden>' + recordingActionIcon('play') + '</button>' +
+        '<button type="button" class="aya-delete-recording recording-icon-btn" data-delete-recording="' + v.ayaNum + '" aria-label="Delete recording" title="Delete recording" hidden>' + recordingActionIcon('trash') + '</button>' +
         '<div class="recording-waveform" data-record-waveform="' + v.ayaNum + '" role="img" aria-label="Live microphone audio level" hidden>' + Array.from({ length: 28 }, () => '<span></span>').join('') + '</div>' +
         '<span class="aya-record-status" data-record-status="' + v.ayaNum + '" aria-live="polite"></span>' +
       '</div></article>';
@@ -670,7 +689,7 @@ function updateAyaUI(scrollReader) {
   const btn = el.ayaList.querySelector('.aya-btn[data-aya="' + state.aya + '"]');
   if (btn) { btn.classList.add('active'); btn.scrollIntoView({ block: 'nearest' }); }
   markCurrentSura();
-  const unit = isCollectionReading() ? 'Passage' : 'Aya';
+  const unit = isCollectionReading() ? 'Line' : 'Aya';
   const line = (isCollectionReading() ? (s.title || s.englishName) : s.number + '. ' + s.englishName) + '  ·  ' + unit + ' ' + state.aya + ' / ' + s.ayaCount;
   el.nowPlaying.textContent = line;
   showMobileHeader();
@@ -681,12 +700,12 @@ function showMobileHeader() {
   const s = getCurrentReading();
   if (!s) return;
   el.mobHdrSura.textContent = s.title || s.englishName;
-  el.mobHdrSub.textContent = (isCollectionReading() ? 'Passage ' : 'Aya ') + state.aya + ' of ' + s.ayaCount;
+  el.mobHdrSub.textContent = (isCollectionReading() ? 'Line ' : 'Aya ') + state.aya + ' of ' + s.ayaCount;
 }
 
 function updateStatus() {
   let txt = '';
-  const unit = isCollectionReading() ? 'Passage' : 'Aya';
+  const unit = isCollectionReading() ? 'Line' : 'Aya';
   if (state.repeatMode === 'single') {
     const total = state.singleCount === 0 ? '∞' : state.singleCount;
     txt = unit + ' repeat ' + state.singleCounter + ' / ' + total;
@@ -1642,7 +1661,9 @@ function refreshRecordingControls(sura) {
     getUserRecording(sura, aya).then(record => {
       playButton.hidden = !record;
       deleteButton.hidden = !record;
-      recordButton.textContent = record ? 'Re-record my voice' : 'Record my voice';
+      setRecordingActionButton(recordButton, 'mic', record ? 'Re-record voice' : 'Record voice');
+      setRecordingActionButton(playButton, 'play', 'Play recording');
+      setRecordingActionButton(deleteButton, 'trash', 'Delete recording');
     }).catch(() => {
       const status = card.querySelector('[data-record-status]');
       if (status) status.textContent = 'Local recording storage unavailable';
@@ -1774,7 +1795,7 @@ async function startUserRecording(sura, aya, button) {
       stream.getTracks().forEach(track => track.stop());
       activeRecorder = null;
       activeRecordingKey = null;
-      button.textContent = 'Record my voice';
+      setRecordingActionButton(button, 'mic', 'Record voice');
       const recordingCard = button.closest('.aya-recording');
       if (recordingCard) recordingCard.classList.remove('is-recording');
       setRecordingPlaybackLock(false);
@@ -1821,7 +1842,7 @@ async function startUserRecording(sura, aya, button) {
       }
     };
     recorder.start();
-    button.textContent = 'Stop recording';
+    setRecordingActionButton(button, 'stop', 'Stop recording');
     setRecordingPlaybackLock(true);
     startRecordingWaveform(stream, identity, null);
     const recordingCard = button.closest('.aya-recording');
@@ -2656,7 +2677,7 @@ function bindEvents() {
       if (recordButton) {
         if (activeRecorder && activeRecordingKey && recordingIdentityKey(activeRecordingKey) === identityKey) {
           activeRecorder.stop();
-          recordButton.textContent = 'Saving…';
+          setRecordingActionButton(recordButton, 'stop', 'Saving recording…');
         } else {
           startUserRecording(identity, null, recordButton);
         }
