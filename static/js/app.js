@@ -626,11 +626,14 @@ function renderSura(restoreScrollTop) {
     (collectionMode ? '' : '<div class="sura-download"><button type="button" class="sura-download-btn" data-download-sura="' + s.number + '">Download for offline</button><span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span></div>') +
     '</div>';
   let previousTranslationGroup = null;
+  let previousVisibleLine = 0;
   for (const v of s.ayas) {
     if (!v) continue;
     const groupId = v.translation_group_id || v.source_record_id || null;
-    const showGroupTranslation = !collectionMode || v.translation_group_start !== false || (!!groupId && groupId !== previousTranslationGroup);
+    const contiguousWithPrevious = previousVisibleLine === v.ayaNum - 1;
+    const showGroupTranslation = !collectionMode || v.translation_group_start !== false || !contiguousWithPrevious || (!!groupId && groupId !== previousTranslationGroup);
     previousTranslationGroup = groupId;
+    previousVisibleLine = v.ayaNum;
     const translation = v.translation_group || v;
     const id = collectionMode ? 'reading-section-' + v.ayaNum : getAyahElementId(state.sura, v.ayaNum);
     html += '<article class="aya" id="' + id + '" ' +
