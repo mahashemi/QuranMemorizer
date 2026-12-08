@@ -1811,7 +1811,7 @@ async function startUserRecording(sura, aya, button) {
       activeRecorder = null;
       activeRecordingKey = null;
       activeRecordingChunks = [];
-      button.textContent = 'Record my voice';
+      setRecordingActionButton(button, 'mic', 'Record voice');
       const recordingCard = button.closest('.aya-recording');
       if (recordingCard) recordingCard.classList.remove('is-recording');
       setRecordingPlaybackLock(false);
