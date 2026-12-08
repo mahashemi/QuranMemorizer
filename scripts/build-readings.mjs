@@ -76,6 +76,16 @@ export function buildRecitationLines(sourceRecords) {
         translation_group_end: lineIndex === lines.length - 1,
         translation_group_line_index: lineIndex + 1,
         translation_group_line_count: lines.length,
+        translation_group: {
+          id: groupId,
+          transliteration: sourceRecord.transliteration || '',
+          english_text: sourceRecord.english_text || '',
+          urdu_text: sourceRecord.urdu_text || '',
+          persian_text: sourceRecord.persian_text || '',
+          meaning: sourceRecord.meaning,
+          word_meanings: sourceRecord.word_meanings,
+          line_count: lines.length
+        },
         recitation_segment: {
           ...(sourceRecord.recitation_segment || {}),
           id: 'segment-' + number,
