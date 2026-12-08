@@ -9,6 +9,27 @@ const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url)
 const duas = JSON.parse(readFileSync(new URL('../data/duas/manifest.json', import.meta.url), 'utf8'));
 const ziyarats = JSON.parse(readFileSync(new URL('../data/ziyarats/manifest.json', import.meta.url), 'utf8'));
 
+
+test('collection reader presents numbered short lines with phrase-group translations', () => {
+  assert.match(app, /recitation lines/);
+  assert.match(app, /isCollectionReading\\(\\) \\? 'lines' : 'ayat'/);
+  assert.match(app, /translation_group_start !== false/);
+  assert.match(app, /Phrase group · lines/);
+  assert.match(app, /isCollectionReading\\(\\) \\? 'Line' : 'Ayah'/);
+  assert.match(app, /tap to play line/);
+});
+
+test('recording actions are compact icon-only controls with accessible labels', () => {
+  assert.match(app, /function recordingActionIcon\\(name\\)/);
+  assert.match(app, /function setRecordingActionButton\\(button, icon, label\\)/);
+  assert.match(app, /class="aya-record-btn recording-icon-btn"/);
+  assert.match(app, /class="aya-play-recording recording-icon-btn"/);
+  assert.match(app, /class="aya-delete-recording recording-icon-btn"/);
+  assert.match(app, /setAttribute\\('aria-label', label\\)/);
+  assert.match(styles, /\\.aya-recording button\\.recording-icon-btn/);
+  assert.match(styles, /button\\.recording-icon-btn:focus-visible/);
+});
+
 test('Dua and Ziyarat passages are rendered by the shared Quran reader', () => {
   assert.match(app, /window\.QuranMemorizerReader = Object\.freeze/);
   assert.match(app, /openCollectionReading\(collection, readingId, section, textMeta, catalog, manifest\)/);
