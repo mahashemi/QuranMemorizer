@@ -29,3 +29,8 @@ test('legacy section routes remain supported alongside line routes', () => {
   assert.match(routes, /legacy: match\[3\]\.toLowerCase\(\) === 'section'/);
   assert.match(routes, /route\.legacy/);
 });
+
+test('asynchronous Back and mode transitions ignore stale route completions', () => {
+  assert.match(routes, /const token = \+\+requestToken;[\s\S]*?await window\.QuranMemorizerReader\.exitCollection\(\);[\s\S]*?token !== requestToken \|\| location\.hash/);
+  assert.match(routes, /const token = \+\+requestToken;\s*await window\.QuranMemorizerReader\.exitCollection\(\);\s*if \(token !== requestToken\) return;/);
+});
