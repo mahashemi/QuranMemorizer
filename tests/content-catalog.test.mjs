@@ -63,12 +63,12 @@ test('Dua and Ziyarat routes are canonical and keep their collection identity', 
   assert.equal(collectionKind('duas'), 'dua');
   assert.equal(collectionKind('ziyarats'), 'ziyarat');
   assert.deepEqual(parseReadingHash('#/dua/dua-kumayl/section/12'), {
-    collection: 'duas', kind: 'dua', id: 'dua-kumayl', section: 12
+    collection: 'duas', kind: 'dua', id: 'dua-kumayl', section: 12, legacy: true
   });
-  assert.deepEqual(parseReadingHash('#/ziyarat/ziyarat-ashura/section/4'), {
-    collection: 'ziyarats', kind: 'ziyarat', id: 'ziyarat-ashura', section: 4
+  assert.deepEqual(parseReadingHash('#/ziyarat/ziyarat-ashura/line/4'), {
+    collection: 'ziyarats', kind: 'ziyarat', id: 'ziyarat-ashura', section: 4, legacy: false
   });
-  assert.equal(createReadingHash('duas', 'dua-kumayl', 12), '#/dua/dua-kumayl/section/12');
+  assert.equal(createReadingHash('duas', 'dua-kumayl', 12), '#/dua/dua-kumayl/line/12');
   assert.equal(parseReadingHash('#/dua/../section/2'), null);
   assert.equal(parseReadingHash('#/dua/dua-kumayl/section/0'), null);
 });
