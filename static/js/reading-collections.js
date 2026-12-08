@@ -186,7 +186,7 @@ async function openText(collection, id, section = 1) {
     if (!textMeta) throw new Error('This reading is not present in the current catalogue.');
     setDomain(collection);
     showReader();
-    reader.innerHTML = '<section class="collection-state"><h1>' + esc(textMeta.title) + '</h1><p>Loading recitation passages…</p></section>';
+    reader.innerHTML = '<section class="collection-state"><h1>' + esc(textMeta.title) + '</h1><p>Loading recitation lines…</p></section>';
     const manifest = validateReadingManifest(
       await fetchJson('data/' + collection + '/' + id + '/manifest.json'),
       id,
