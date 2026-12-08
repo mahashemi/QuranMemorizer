@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
 const adapter = readFileSync(new URL('../static/js/reading-collections.js', import.meta.url), 'utf8');
@@ -72,6 +73,28 @@ test('the existing Quran sidebar, mobile header, and player remain available in 
   assert.match(app, /collection-empty-state/);
   assert.doesNotMatch(styles, /collection-active \.topbar \.topbar-btn\s*\{\s*display:\s*none/);
   assert.match(app, /if \(wasCollection\) buildSidebar\(\)/);
+});
+
+test('all Dua and Ziyarat source records preserve Arabic text and translation groups after line generation', () => {
+  for (const collection of ['duas', 'ziyarats']) {
+    const sourceDir = new URL('../data/' + collection + '/source/', import.meta.url);
+    for (const filename of readdirSync(sourceDir).filter(name => name.endsWith('.json'))) {
+      const bundle = JSON.parse(readFileSync(new URL(filename, sourceDir), 'utf8'));
+      const readings = Array.isArray(bundle.readings) ? bundle.readings : [bundle];
+      for (const reading of readings) {
+        const generated = buildRecitationLines(reading.records);
+        assert.ok(generated.length >= reading.records.length, reading.id + ' should not lose recitation lines');
+        for (const source of reading.records) {
+          const group = generated.filter(line => line.source_record_id === source.id);
+          assert.ok(group.length > 0, reading.id + ' lost source phrase ' + source.id);
+          assert.deepEqual(group.map(line => line.arabic_text).join(' ').split(/\\s+/u), source.arabic_text.trim().split(/\\s+/u));
+          assert.ok(group.every(line => line.translation_group.english_text === (source.english_text || '')));
+          assert.ok(group.every(line => line.translation_group.transliteration === (source.transliteration || '')));
+          assert.ok(group.every(line => line.arabic_text.trim().split(/\\s+/u).length >= 2), reading.id + ' generated a one-word fragment');
+        }
+      }
+    }
+  }
 });
 
 test('the Dua catalogue includes all 54 Sahifa supplications, 15 Munajat, Ahad, and Jawshan Kabir', () => {
