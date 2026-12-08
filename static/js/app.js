@@ -204,7 +204,7 @@ function updateNativeMediaMetadata(playing) {
     const sura = getCurrentReading();
     if (!nativePlayback || typeof nativePlayback.updateMediaMetadata !== 'function' || !sura) return;
     const aya = state.playingAya === 0 ? 1 : (state.playingAya || state.aya);
-    const unit = isCollectionReading() ? 'Passage' : 'Ayah';
+    const unit = isCollectionReading() ? 'Line' : 'Ayah';
     nativePlayback.updateMediaMetadata(
       (sura.title || sura.englishName) + ' — ' + unit + ' ' + aya,
       document.body.classList.contains('collection-active')
@@ -550,7 +550,7 @@ function renderCollectionSidebar() {
   el.suraSearch.placeholder = 'Search ' + collectionLabel.toLowerCase() + '…';
   const tabs = el.drawerTabs.querySelectorAll('[data-tab]');
   if (tabs[0]) tabs[0].textContent = collectionLabel;
-  if (tabs[1]) tabs[1].textContent = 'Passages';
+  if (tabs[1]) tabs[1].textContent = 'Lines';
   el.suraList.innerHTML = texts.map((item, index) =>
     '<div class="sura-item' + (state.activeReading && state.activeReading.id === item.id ? ' current' : '') + '" data-collection-text-id="' + esc(item.id) + '" data-search="' + esc((item.title + ' ' + (item.arabicTitle || '')).toLowerCase()) + '">' +
     '<span class="sura-num">' + (index + 1) + '</span><span class="sura-names"><span class="en">' + esc(item.title) + '</span><span class="ar" dir="rtl">' + esc(item.arabicTitle || '') + '</span></span></div>'
@@ -2021,11 +2021,11 @@ async function ensureCollectionSectionLoaded(reading, section) {
   const load = (async () => {
     const url = new URL('data/' + reading.collection + '/' + reading.id + '/' + chunk.file, document.baseURI);
     const response = await fetch(url.href);
-    if (!response.ok) throw new Error('Could not load reading passages (' + response.status + ').');
+    if (!response.ok) throw new Error('Could not load recitation lines (' + response.status + ').');
     const records = await response.json();
     if (!Array.isArray(records) || records.length !== chunk.end - chunk.start + 1) throw new Error('Reading chunk is incomplete or has an invalid record count.');
     records.forEach((record, index) => {
-      if (!record || typeof record.arabic_text !== 'string' || !record.arabic_text.trim()) throw new Error('Passage ' + (chunk.start + index) + ' is missing Arabic text.');
+      if (!record || typeof record.arabic_text !== 'string' || !record.arabic_text.trim()) throw new Error('Line ' + (chunk.start + index) + ' is missing Arabic text.');
       reading.ayas[chunk.start + index - 1] = { ...record, ayaNum: chunk.start + index };
     });
     reading.loadedChunks.add(chunk.file);
@@ -2876,7 +2876,7 @@ function bindEvents() {
 }
 
 function setReciter(id) {
-  if (isCollectionReading()) { toast('Reciter selection applies to Qur’an audio. Dua and Ziyarat passages use your saved recordings.'); return; }
+  if (isCollectionReading()) { toast('Reciter selection applies to Qur’an audio. Dua and Ziyarat lines use your saved recordings.'); return; }
   state.reciter = id;
   configDirty = true;
   syncReciterUI();
@@ -2929,8 +2929,8 @@ window.QuranMemorizerReader = Object.freeze({
     document.body.classList.add('collection-active');
     document.body.classList.remove('collection-reading');
     renderCollectionSidebar();
-    if (el.ayaColHead) el.ayaColHead.textContent = 'Passages';
-    if (el.ayaList) el.ayaList.innerHTML = '<div class="collection-empty-state">Choose a reading to see its recitation passages.</div>';
+    if (el.ayaColHead) el.ayaColHead.textContent = 'Lines';
+    if (el.ayaList) el.ayaList.innerHTML = '<div class="collection-empty-state">Choose a reading to see its recitation lines.</div>';
     setDrawerTab('sura');
   }
 });
