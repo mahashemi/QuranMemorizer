@@ -57,7 +57,7 @@ function writeRoute(collection, id, section = 1) {
   if (location.hash !== next) location.hash = next;
 }
 function parseRoute() {
-  const match = String(location.hash || '').match(/^#\\/(dua|ziyarat)\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(section|line)\\/(\\d+)\\/?$/i);
+  const match = String(location.hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(section|line)\/(\d+)\/?$/i);
   if (!match) return null;
   const section = Number(match[4]);
   if (!Number.isSafeInteger(section) || section < 1) return null;
