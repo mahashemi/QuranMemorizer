@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
 const adapter = readFileSync(new URL('../static/js/reading-collections.js', import.meta.url), 'utf8');
@@ -8,6 +9,35 @@ const native = readFileSync(new URL('../static/js/native-storage-adapter.mjs', i
 const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
 const duas = JSON.parse(readFileSync(new URL('../data/duas/manifest.json', import.meta.url), 'utf8'));
 const ziyarats = JSON.parse(readFileSync(new URL('../data/ziyarats/manifest.json', import.meta.url), 'utf8'));
+
+
+test('collection reader presents numbered short lines with phrase-group translations', () => {
+  assert.ok(app.includes('recitation lines'));
+  assert.ok(app.includes("isCollectionReading() ? 'lines' : 'ayat'"));
+  assert.ok(app.includes('translation_group_start !== false'));
+  assert.ok(app.includes('Phrase group · lines'));
+  assert.ok(app.includes("isCollectionReading() ? 'Line' : 'Ayah'"));
+  assert.ok(app.includes('tap to play line'));
+});
+
+test('legacy numeric collection section links map to their original source phrase groups', () => {
+  assert.ok(adapter.includes("'/line/' + Number(section)"));
+  assert.ok(adapter.includes("match[3].toLowerCase() === 'section'"));
+  assert.ok(adapter.includes('manifest.sourceGroups[section - 1].lineStart'));
+  assert.ok(adapter.includes('activeManifest.sourceGroups[route.section - 1].lineStart'));
+  assert.ok(app.includes("+ '/line/' + Number(section)"));
+});
+
+test('recording actions are compact icon-only controls with accessible labels', () => {
+  assert.ok(app.includes('function recordingActionIcon(name)'));
+  assert.ok(app.includes('function setRecordingActionButton(button, icon, label)'));
+  assert.ok(app.includes('class="aya-record-btn recording-icon-btn"'));
+  assert.ok(app.includes('class="aya-play-recording recording-icon-btn"'));
+  assert.ok(app.includes('class="aya-delete-recording recording-icon-btn"'));
+  assert.ok(app.includes("setAttribute('aria-label', label)"));
+  assert.ok(styles.includes('.aya-recording button.recording-icon-btn'));
+  assert.ok(styles.includes('button.recording-icon-btn:focus-visible'));
+});
 
 test('Dua and Ziyarat passages are rendered by the shared Quran reader', () => {
   assert.match(app, /window\.QuranMemorizerReader = Object\.freeze/);
@@ -43,6 +73,30 @@ test('the existing Quran sidebar, mobile header, and player remain available in 
   assert.match(app, /collection-empty-state/);
   assert.doesNotMatch(styles, /collection-active \.topbar \.topbar-btn\s*\{\s*display:\s*none/);
   assert.match(app, /if \(wasCollection\) buildSidebar\(\)/);
+});
+
+test('all Dua and Ziyarat source records preserve Arabic text and translation groups after line generation', () => {
+  for (const collection of ['duas', 'ziyarats']) {
+    const sourceDir = new URL('../data/' + collection + '/source/', import.meta.url);
+    for (const filename of readdirSync(sourceDir).filter(name => name.endsWith('.json'))) {
+      const bundle = JSON.parse(readFileSync(new URL(filename, sourceDir), 'utf8'));
+      const readings = Array.isArray(bundle.readings) ? bundle.readings : [bundle];
+      for (const reading of readings) {
+        const generated = buildRecitationLines(reading.records);
+        assert.ok(generated.length >= reading.records.length, reading.id + ' should not lose recitation lines');
+        for (const source of reading.records) {
+          const group = generated.filter(line => line.source_record_id === source.id);
+          assert.ok(group.length > 0, reading.id + ' lost source phrase ' + source.id);
+          assert.deepEqual(group.map(line => line.arabic_text).join(' ').split(/\s+/u), source.arabic_text.trim().split(/\s+/u));
+          assert.ok(group.every(line => line.translation_group.english_text === (source.english_text || '')));
+          assert.ok(group.every(line => line.translation_group.transliteration === (source.transliteration || '')));
+          const sourceWordCount = source.arabic_text.trim().split(/\s+/u).length;
+          if (sourceWordCount >= 2) assert.ok(group.every(line => line.arabic_text.trim().split(/\s+/u).length >= 2), reading.id + ' generated a one-word fragment');
+          else assert.equal(group.length, 1, reading.id + ' split a single-word source phrase');
+        }
+      }
+    }
+  }
 });
 
 test('the Dua catalogue includes all 54 Sahifa supplications, 15 Munajat, Ahad, and Jawshan Kabir', () => {

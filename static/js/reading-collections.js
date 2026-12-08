@@ -53,20 +53,15 @@ function writeRoute(collection, id, section = 1) {
   const config = COLLECTIONS[collection];
   if (!config || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(id || '')) ||
       !Number.isSafeInteger(Number(section)) || Number(section) < 1) return;
-  const next = '#/' + config.kind + '/' + id + '/section/' + Number(section);
+  const next = '#/' + config.kind + '/' + id + '/line/' + Number(section);
   if (location.hash !== next) location.hash = next;
 }
 function parseRoute() {
-  const match = String(location.hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/section\/(\d+)\/?$/i);
+  const match = String(location.hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(section|line)\/(\d+)\/?$/i);
   if (!match) return null;
-  const section = Number(match[3]);
+  const section = Number(match[4]);
   if (!Number.isSafeInteger(section) || section < 1) return null;
-  return { collection: match[1].toLowerCase() === 'dua' ? 'duas' : 'ziyarats', id: match[2].toLowerCase(), section };
-}
-async function fetchJson(path) {
-  const response = await fetch(new URL(path, document.baseURI).href, { cache: 'no-cache' });
-  if (!response.ok) throw new Error('Could not load ' + path + ' (HTTP ' + response.status + ').');
-  return response.json();
+  return { collection: match[1].toLowerCase() === 'dua' ? 'duas' : 'ziyarats', id: match[2].toLowerCase(), section, legacy: match[3].toLowerCase() === 'section' };
 }
 function validateCatalog(collection, manifest) {
   if (!COLLECTIONS[collection] || !manifest || manifest.version !== 1 ||
@@ -173,7 +168,7 @@ async function openCatalog(collection) {
     reader.innerHTML = '<section class="collection-state"><h1>Unable to open ' + esc(config.title) + '</h1><p>' + esc(error.message) + '</p></section>';
   }
 }
-async function openText(collection, id, section = 1) {
+async function openText(collection, id, section = 1, legacy = false) {
   await window.QuranMemorizerReader.ready;
   const config = COLLECTIONS[collection];
   if (!config) return;
@@ -186,7 +181,7 @@ async function openText(collection, id, section = 1) {
     if (!textMeta) throw new Error('This reading is not present in the current catalogue.');
     setDomain(collection);
     showReader();
-    reader.innerHTML = '<section class="collection-state"><h1>' + esc(textMeta.title) + '</h1><p>Loading recitation passages…</p></section>';
+    reader.innerHTML = '<section class="collection-state"><h1>' + esc(textMeta.title) + '</h1><p>Loading recitation lines…</p></section>';
     const manifest = validateReadingManifest(
       await fetchJson('data/' + collection + '/' + id + '/manifest.json'),
       id,
@@ -197,7 +192,10 @@ async function openText(collection, id, section = 1) {
     activeCollection = collection;
     activeText = textMeta;
     activeManifest = manifest;
-    await window.QuranMemorizerReader.openCollection(collection, id, section, textMeta, activeCatalog, manifest);
+    const targetLine = legacy && Array.isArray(manifest.sourceGroups) && manifest.sourceGroups[section - 1]
+      ? manifest.sourceGroups[section - 1].lineStart
+      : section;
+    await window.QuranMemorizerReader.openCollection(collection, id, targetLine, textMeta, activeCatalog, manifest);
   } catch (error) {
     if (token !== requestToken) return;
     reader.innerHTML =
@@ -217,10 +215,13 @@ async function handleRoute() {
   const current = window.QuranMemorizerReader.getActiveReading();
   const state = window.QuranMemorizerReader.getState();
   if (current && current.collection === route.collection && current.id === route.id) {
-    if (state.section !== route.section) window.QuranMemorizerReader.goToCollectionSection(route.section, { play: false });
+    const targetLine = route.legacy && Array.isArray(activeManifest && activeManifest.sourceGroups) && activeManifest.sourceGroups[route.section - 1]
+      ? activeManifest.sourceGroups[route.section - 1].lineStart
+      : route.section;
+    if (state.section !== targetLine) window.QuranMemorizerReader.goToCollectionSection(targetLine, { play: false });
     return;
   }
-  await openText(route.collection, route.id, route.section);
+  await openText(route.collection, route.id, route.section, route.legacy);
 }
 domainNavs.forEach(container => container.addEventListener('click', async event => {
   const button = event.target.closest('[data-domain]');

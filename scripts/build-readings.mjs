@@ -6,6 +6,102 @@ const COLLECTIONS = ['duas', 'ziyarats'];
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DEFAULT_STORAGE_CHUNK_SIZE = 30;
 
+const ARABIC_CONJUNCTION = /^وَ(?=[\u0621-\u064A\u0671])/u;
+const ARABIC_PAUSE = /[،؛.!؟…:]$/u;
+
+/**
+ * Split a source phrase into short, natural Arabic recitation lines.
+ * Transliteration and translations stay with the original phrase group;
+ * they are never split by guessing word alignment.
+ */
+export function splitArabicRecitationLines(arabicText) {
+  const tokens = String(arabicText || '').trim().split(/\s+/u).filter(Boolean);
+  if (!tokens.length) return [];
+  const lines = [];
+  let current = [];
+  for (let index = 0; index < tokens.length; index++) {
+    const token = tokens[index];
+    const remaining = tokens.length - index;
+    const conjunctionBoundary = current.length >= 3 && remaining >= 2 &&
+      (token === 'وَ' || token === 'و' || ARABIC_CONJUNCTION.test(token));
+    if (conjunctionBoundary) {
+      lines.push(current.join(' '));
+      current = [];
+    }
+    current.push(token);
+    const punctuationBoundary = ARABIC_PAUSE.test(token) && current.length >= 2 && remaining >= 2;
+    if (punctuationBoundary) {
+      lines.push(current.join(' '));
+      current = [];
+    }
+  }
+  if (current.length) lines.push(current.join(' '));
+  // Avoid tiny closing fragments: merge a one- or two-token tail into its predecessor.
+  if (lines.length > 1) {
+    const tailLength = lines.at(-1).split(/\s+/u).length;
+    if (tailLength < 2) lines.splice(-2, 2, lines.slice(-2).join(' '));
+  }
+  return lines;
+}
+
+export function buildRecitationLines(sourceRecords) {
+  const output = [];
+  sourceRecords.forEach((sourceRecord, sourceIndex) => {
+    const lines = splitArabicRecitationLines(sourceRecord.arabic_text);
+    if (!lines.length) throw new Error('Source record has no Arabic recitation text: ' + sourceRecord.id);
+    const groupId = sourceRecord.id || 'source-' + String(sourceIndex + 1).padStart(3, '0');
+    const groupStart = output.length + 1;
+    lines.forEach((arabicText, lineIndex) => {
+      const sequence = output.length + 1;
+      const number = String(sequence).padStart(4, '0');
+      const isGroupStart = lineIndex === 0;
+      output.push({
+        id: 'line-' + number,
+        sequence,
+        arabic_text: arabicText,
+        ...(isGroupStart ? {
+          transliteration: sourceRecord.transliteration || '',
+          english_text: sourceRecord.english_text || '',
+          urdu_text: sourceRecord.urdu_text || '',
+          persian_text: sourceRecord.persian_text || '',
+          meaning: sourceRecord.meaning,
+          word_meanings: sourceRecord.word_meanings
+        } : {}),
+        source_pair_start: sourceRecord.source_pair_start,
+        source_pair_end: sourceRecord.source_pair_end,
+        source_record_id: groupId,
+        source_record_sequence: sourceRecord.sequence ?? sourceIndex + 1,
+        translation_group_id: groupId,
+        translation_group_start: isGroupStart,
+        translation_group_end: lineIndex === lines.length - 1,
+        translation_group_line_index: lineIndex + 1,
+        translation_group_line_count: lines.length,
+        translation_group: {
+          id: groupId,
+          transliteration: sourceRecord.transliteration || '',
+          english_text: sourceRecord.english_text || '',
+          urdu_text: sourceRecord.urdu_text || '',
+          persian_text: sourceRecord.persian_text || '',
+          meaning: sourceRecord.meaning,
+          word_meanings: sourceRecord.word_meanings,
+          line_count: lines.length
+        },
+        recitation_segment: {
+          ...(sourceRecord.recitation_segment || {}),
+          id: 'segment-' + number,
+          title: 'Recitation line ' + sequence,
+          repeatable: true,
+          suggested_repetitions: sourceRecord.recitation_segment?.suggested_repetitions ?? 3,
+          pause_after: true
+        }
+      });
+    });
+    sourceRecord.__generatedLineStart = groupStart;
+    sourceRecord.__generatedLineEnd = output.length;
+  });
+  return output;
+}
+
 function validateReadingSource(source, sourceName) {
   if (!source || !SAFE_ID.test(source.id || '') || !source.title ||
       !Array.isArray(source.records) || source.records.length === 0) {
@@ -76,7 +172,16 @@ export function buildReadingCollection(rootDir, collection) {
     rmSync(outputDir, { recursive: true, force: true });
     mkdirSync(outputDir, { recursive: true });
     const chunkSize = source.storageChunkSize ?? DEFAULT_STORAGE_CHUNK_SIZE;
-    const chunks = chunkRecords(source.records, chunkSize);
+    const readerRecords = buildRecitationLines(source.records);
+    const sourceGroups = source.records.map((record, index) => ({
+      id: record.id || 'source-' + String(index + 1).padStart(3, '0'),
+      sourceSequence: record.sequence ?? index + 1,
+      lineStart: record.__generatedLineStart,
+      lineEnd: record.__generatedLineEnd,
+      sourcePairStart: record.source_pair_start ?? null,
+      sourcePairEnd: record.source_pair_end ?? null
+    }));
+    const chunks = chunkRecords(readerRecords, chunkSize);
     for (const chunk of chunks) {
       writeFileSync(join(outputDir, chunk.file), JSON.stringify(chunk.records) + '\n');
     }
@@ -84,9 +189,13 @@ export function buildReadingCollection(rootDir, collection) {
       id: source.id,
       title: source.title,
       kind,
-      records: source.records,
+      records: readerRecords,
       chunkSize
     });
+    manifest.sourceRecordCount = source.records.length;
+    manifest.segmentation = 'phrase-lines-v1';
+    manifest.sourceGroups = sourceGroups;
+    manifest.recordCount = readerRecords.length;
     writeFileSync(join(outputDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     const previous = previousById.get(source.id)?.item || {};
     texts.push({
@@ -100,6 +209,8 @@ export function buildReadingCollection(rootDir, collection) {
       source: source.source || previous.source || null,
       sourceStatus: source.sourceStatus || previous.sourceStatus || 'imported-review-required',
       sourcePairCount: source.sourcePairCount ?? previous.sourcePairCount ?? null,
+      sourceRecordCount: source.records.length,
+      recitationLineCount: readerRecords.length,
       group: source.group || previous.group || '',
       order: source.order ?? previous.order ?? null,
       canonicalNumber: source.canonicalNumber ?? previous.canonicalNumber ?? null,

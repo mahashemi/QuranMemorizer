@@ -3,9 +3,14 @@ import { resolve } from 'node:path';
 import { build } from 'esbuild';
 import { splitQuranData } from './split-quran.mjs';
 import { validateCollectionManifest } from './content-catalog.mjs';
+import { buildAllReadingCollections } from './build-readings.mjs';
 
 const root = process.cwd();
 const output = resolve(root, 'www');
+
+// Generate phrase-level reader lines from the canonical source records before
+// packaging. Translation and transliteration remain attached to their source phrase group.
+buildAllReadingCollections(root);
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
