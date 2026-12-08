@@ -6,7 +6,7 @@ const COLLECTIONS = ['duas', 'ziyarats'];
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DEFAULT_STORAGE_CHUNK_SIZE = 30;
 
-const ARABIC_CONJUNCTION = /^(?:وَ|و)(?=[\\u0621-\\u064A\\u0671])/u;
+const ARABIC_CONJUNCTION = /^(?:وَ|و)(?=[\u0621-\u064A\u0671])/u;
 const ARABIC_PAUSE = /[،؛.!؟…:]$/u;
 
 /**
@@ -15,7 +15,7 @@ const ARABIC_PAUSE = /[،؛.!؟…:]$/u;
  * they are never split by guessing word alignment.
  */
 export function splitArabicRecitationLines(arabicText) {
-  const tokens = String(arabicText || '').trim().split(/\\s+/u).filter(Boolean);
+  const tokens = String(arabicText || '').trim().split(/\s+/u).filter(Boolean);
   if (!tokens.length) return [];
   const lines = [];
   let current = [];
@@ -38,7 +38,7 @@ export function splitArabicRecitationLines(arabicText) {
   if (current.length) lines.push(current.join(' '));
   // Avoid tiny closing fragments: merge a one- or two-token tail into its predecessor.
   if (lines.length > 1) {
-    const tailLength = lines.at(-1).split(/\\s+/u).length;
+    const tailLength = lines.at(-1).split(/\s+/u).length;
     if (tailLength < 3) lines.splice(-2, 2, lines.slice(-2).join(' '));
   }
   return lines;
