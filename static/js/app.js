@@ -1922,7 +1922,7 @@ function getCurrentReaderElementId(aya) {
   return isCollectionReading() ? 'reading-section-' + Number(aya) : getAyahElementId(state.sura, aya);
 }
 function writeCollectionHash(collection, readingId, section) {
-  const route = '#/' + (collection === 'ziyarats' ? 'ziyarat' : 'dua') + '/' + encodeURIComponent(readingId) + '/section/' + Number(section);
+  const route = '#/' + (collection === 'ziyarats' ? 'ziyarat' : 'dua') + '/' + encodeURIComponent(readingId) + '/line/' + Number(section);
   if (window.location.hash === route) return;
   window.history.replaceState(null, '', window.location.pathname + window.location.search + route);
 }
