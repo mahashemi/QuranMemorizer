@@ -44,12 +44,18 @@ export function validateReadingManifest(manifest, expectedId, expectedKind) {
 }
 
 export function parseReadingHash(hash) {
-  const match = String(hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/section\/(\d+)\/?$/i);
+  const match = String(hash || '').match(/^#\\/(dua|ziyarat)\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(section|line)\\/(\\d+)\\/?$/i);
   if (!match) return null;
-  const section = Number(match[3]);
+  const section = Number(match[4]);
   if (!Number.isSafeInteger(section) || section < 1) return null;
   const kind = match[1].toLowerCase();
-  return { collection: kind === 'dua' ? 'duas' : 'ziyarats', kind, id: match[2].toLowerCase(), section };
+  return {
+    collection: kind === 'dua' ? 'duas' : 'ziyarats',
+    kind,
+    id: match[2].toLowerCase(),
+    section,
+    legacy: match[3].toLowerCase() === 'section'
+  };
 }
 
 export function createReadingHash(collection, id, section = 1) {
@@ -57,5 +63,5 @@ export function createReadingHash(collection, id, section = 1) {
   if (!kind || !SAFE_ID.test(String(id || '')) || !Number.isSafeInteger(section) || section < 1) {
     throw new Error('Invalid reading route.');
   }
-  return '#/' + kind + '/' + id + '/section/' + section;
+  return '#/' + kind + '/' + id + '/line/' + section;
 }
