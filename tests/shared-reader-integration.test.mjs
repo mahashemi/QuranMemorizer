@@ -19,6 +19,14 @@ test('collection reader presents numbered short lines with phrase-group translat
   assert.ok(app.includes('tap to play line'));
 });
 
+test('legacy numeric collection section links map to their original source phrase groups', () => {
+  assert.ok(adapter.includes("'/line/' + Number(section)"));
+  assert.ok(adapter.includes("match[3].toLowerCase() === 'section'"));
+  assert.ok(adapter.includes('manifest.sourceGroups[section - 1].lineStart'));
+  assert.ok(adapter.includes('manifest.sourceGroups[route.section - 1].lineStart'));
+  assert.ok(app.includes("+ '/line/' + Number(section)"));
+});
+
 test('recording actions are compact icon-only controls with accessible labels', () => {
   assert.ok(app.includes('function recordingActionIcon(name)'));
   assert.ok(app.includes('function setRecordingActionButton(button, icon, label)'));
