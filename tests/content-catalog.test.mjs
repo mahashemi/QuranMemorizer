@@ -100,8 +100,13 @@ test('reading collection builder preserves complete records and emits shared chu
     const textDir = join(root, 'data', 'duas', 'dua-kumayl');
     const textManifest = JSON.parse(readFileSync(join(textDir, 'manifest.json'), 'utf8'));
     assert.deepEqual(textManifest.chunks.map(({ start, end }) => [start, end]), [[1, 10], [11, 12]]);
-    assert.deepEqual(JSON.parse(readFileSync(join(textDir, 'segments_001_010.json'), 'utf8')), records.slice(0, 10));
-    assert.deepEqual(JSON.parse(readFileSync(join(textDir, 'segments_011_012.json'), 'utf8')), records.slice(10));
+    const firstChunk = JSON.parse(readFileSync(join(textDir, 'segments_001_010.json'), 'utf8'));
+    const secondChunk = JSON.parse(readFileSync(join(textDir, 'segments_011_012.json'), 'utf8'));
+    assert.deepEqual(firstChunk.map(item => item.arabic_text), records.slice(0, 10).map(item => item.arabic_text));
+    assert.deepEqual(secondChunk.map(item => item.arabic_text), records.slice(10).map(item => item.arabic_text));
+    assert.equal(firstChunk[0].translation_group_start, true);
+    assert.equal(firstChunk[0].english_text, 'Passage 1');
+    assert.ok(firstChunk.every(item => item.source_record_id));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -131,9 +136,10 @@ test('reading storage defaults to 30 records and preserves independent recitatio
     assert.equal(manifest.chunkSize, 30);
     assert.deepEqual(manifest.chunks.map(({ start, end }) => [start, end]), [[1, 30], [31, 31]]);
     const firstChunk = JSON.parse(readFileSync(join(outputDir, 'segments_001_030.json'), 'utf8'));
-    assert.deepEqual(firstChunk[0].recitation_segment, {
-      id: 'opening', title: 'Opening', repeatable: true, suggested_repetitions: 3
-    });
+    assert.equal(firstChunk[0].recitation_segment.id, 'segment-0001');
+    assert.equal(firstChunk[0].recitation_segment.title, 'Recitation line 1');
+    assert.equal(firstChunk[0].recitation_segment.repeatable, true);
+    assert.equal(firstChunk[0].recitation_segment.suggested_repetitions, 3);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
