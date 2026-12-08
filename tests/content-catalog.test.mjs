@@ -10,7 +10,34 @@ import {
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildReadingCollection } from '../scripts/build-readings.mjs';
+import { buildReadingCollection, buildRecitationLines, splitArabicRecitationLines } from '../scripts/build-readings.mjs';
+
+
+test('phrase-level Arabic segmentation preserves every token and keeps translations grouped', () => {
+  const arabic = 'بِسْمِ اللهِ الرَّحْمنِ الرَّحيمِ وَالْحَمْدُ للهِ رَبِّ الْعالَمينَ وَصَلَّى اللهُ عَلى مُحَمَّدٍ وَآلِهِ وَسَلَّمَ تَسْليماً';
+  const lines = splitArabicRecitationLines(arabic);
+  assert.ok(lines.length > 1);
+  assert.deepEqual(lines.join(' ').split(/\\s+/u), arabic.split(/\\s+/u));
+  assert.ok(lines.every(line => line.split(/\\s+/u).length >= 3));
+  const source = [{
+    id: 'passage-001', sequence: 1, arabic_text: arabic,
+    transliteration: 'complete source transliteration',
+    english_text: 'complete source translation',
+    source_pair_start: 1, source_pair_end: 2,
+    recitation_segment: { id: 'segment-001', suggested_repetitions: 4 }
+  }];
+  const output = buildRecitationLines(source);
+  assert.equal(output.length, lines.length);
+  assert.equal(output[0].translation_group_start, true);
+  assert.equal(output.at(-1).translation_group_end, true);
+  assert.ok(output.slice(1).every(line => line.translation_group_start === false));
+  assert.equal(output[0].transliteration, 'complete source transliteration');
+  assert.equal(output[0].english_text, 'complete source translation');
+  assert.ok(output.slice(1).every(line => !Object.hasOwn(line, 'english_text')));
+  assert.deepEqual(output.map(line => line.arabic_text).join(' ').split(/\\s+/u), arabic.split(/\\s+/u));
+  assert.equal(output[0].translation_group_line_count, output.length);
+  assert.ok(output.every(line => line.recitation_segment.repeatable));
+});
 
 test('collection and reading manifests validate stable IDs and contiguous chunks', () => {
   const collection = { version: 1, collection: 'duas', texts: [
