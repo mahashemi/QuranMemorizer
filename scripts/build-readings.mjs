@@ -6,7 +6,7 @@ const COLLECTIONS = ['duas', 'ziyarats'];
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DEFAULT_STORAGE_CHUNK_SIZE = 30;
 
-const ARABIC_CONJUNCTION = /^(?:وَ|و)(?=[\u0621-\u064A\u0671])/u;
+const ARABIC_CONJUNCTION = /^وَ(?=[\u0621-\u064A\u0671])/u;
 const ARABIC_PAUSE = /[،؛.!؟…:]$/u;
 
 /**
