@@ -57,11 +57,14 @@ function writeRoute(collection, id, section = 1) {
   if (location.hash !== next) location.hash = next;
 }
 function parseRoute() {
-  const match = String(location.hash || '').match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(section|line)\/(\d+)\/?$/i);
+  const hash = String(location.hash || '');
+  const catalog = hash.match(/^#\/(duas|ziyarats)\/?$/i);
+  if (catalog) return { collection: catalog[1].toLowerCase(), catalog: true };
+  const match = hash.match(/^#\/(dua|ziyarat)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(section|line)\/(\d+)\/?$/i);
   if (!match) return null;
   const section = Number(match[4]);
   if (!Number.isSafeInteger(section) || section < 1) return null;
-  return { collection: match[1].toLowerCase() === 'dua' ? 'duas' : 'ziyarats', id: match[2].toLowerCase(), section, legacy: match[3].toLowerCase() === 'section' };
+  return { collection: match[1].toLowerCase() === 'dua' ? 'duas' : 'ziyarats', id: match[2].toLowerCase(), section, legacy: match[3].toLowerCase() === 'section', catalog: false };
 }
 function validateCatalog(collection, manifest) {
   if (!COLLECTIONS[collection] || !manifest || manifest.version !== 1 ||
@@ -153,15 +156,14 @@ async function openCatalog(collection) {
     return;
   }
   const token = ++requestToken;
-  if (parseRoute()) history.replaceState(null, '', location.pathname + location.search);
   setDomain(collection);
   showReader();
   reader.innerHTML = '<section class="collection-state"><h1>' + esc(config.title) + '</h1><p>Loading reading library…</p></section>';
   try {
     const manifest = validateCatalog(collection, await fetchJson('data/' + collection + '/manifest.json'));
     if (token !== requestToken) return;
-    await window.QuranMemorizerReader.exitCollection();
-    if (token !== requestToken) return;
+    // The catalogue renderer clears the active reading without rewriting this
+    // collection URL to a Qur’an route.
     showCatalog(collection, manifest);
   } catch (error) {
     if (token !== requestToken) return;
@@ -206,12 +208,32 @@ async function openText(collection, id, section = 1, legacy = false) {
 async function handleRoute() {
   const route = parseRoute();
   if (!route) {
-    if (/^#\/surah\//i.test(location.hash) || /^#\/sura\//i.test(location.hash)) setDomain('quran');
-    else if (window.QuranMemorizerReader && window.QuranMemorizerReader.isCollectionReading()) openCatalog(activeCollection || 'duas');
+    if (/^#\/(?:surah|sura)\//i.test(location.hash)) {
+      requestToken++;
+      setDomain('quran');
+      return;
+    }
+    if (!location.hash) {
+      const token = ++requestToken;
+      if (window.QuranMemorizerReader && window.QuranMemorizerReader.isCollectionReading()) {
+        await window.QuranMemorizerReader.exitCollection();
+      }
+      // A newer route may arrive while the reader is asynchronously exiting.
+      if (token !== requestToken || location.hash) return;
+      document.body.classList.remove('reader-active', 'collection-active', 'collection-reading');
+      if (home) home.removeAttribute('aria-hidden');
+      setDomain('quran');
+      // exitCollection may synchronize a Qur’an route; home is the empty-hash route.
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    }
     return;
   }
   const config = COLLECTIONS[route.collection];
   if (!config) return;
+  if (route.catalog) {
+    await openCatalog(route.collection);
+    return;
+  }
   const current = window.QuranMemorizerReader.getActiveReading();
   const state = window.QuranMemorizerReader.getState();
   if (current && current.collection === route.collection && current.id === route.id) {
@@ -227,11 +249,13 @@ domainNavs.forEach(container => container.addEventListener('click', async event 
   const button = event.target.closest('[data-domain]');
   if (!button) return;
   if (button.dataset.domain === 'quran') {
-    requestToken++;
+    const token = ++requestToken;
     await window.QuranMemorizerReader.exitCollection();
+    if (token !== requestToken) return;
     setDomain('quran');
   } else {
-    openCatalog(button.dataset.domain);
+    const next = '#/' + button.dataset.domain;
+    if (location.hash !== next) location.hash = next;
   }
 }));
 document.addEventListener('click', async event => {
@@ -247,7 +271,8 @@ document.addEventListener('click', async event => {
       $('#homePage')?.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    openCatalog(homeButton.dataset.openDomain);
+    const next = '#/' + homeButton.dataset.openDomain;
+    if (location.hash !== next) location.hash = next;
     return;
   }
   const card = event.target.closest('[data-text-id]');
@@ -256,15 +281,12 @@ document.addEventListener('click', async event => {
     return;
   }
   if (event.target.closest('[data-back-catalog]')) {
-    openCatalog(activeCollection || 'duas');
+    const next = '#/' + (activeCollection || 'duas');
+    if (location.hash !== next) location.hash = next;
     return;
   }
   if (event.target.closest('[data-back-home]')) {
-    requestToken++;
-    await window.QuranMemorizerReader.exitCollection();
-    document.body.classList.remove('reader-active', 'collection-active');
-    if (home) home.removeAttribute('aria-hidden');
-    history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash) location.hash = '';
   }
 });
 window.addEventListener('hashchange', handleRoute);
@@ -300,7 +322,7 @@ window.QuranMemorizerCollections = Object.freeze({
 async function initialize() {
   await window.QuranMemorizerReader.ready;
   const initial = parseRoute();
-  if (initial) await handleRoute();
+  if (initial || location.hash) await handleRoute();
   else setDomain('quran');
 }
 initialize().catch(error => console.error('Reading collections could not be initialized.', error));
