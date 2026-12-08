@@ -17,8 +17,8 @@ test('phrase-level Arabic segmentation preserves every token and keeps translati
   const arabic = 'بِسْمِ اللهِ الرَّحْمنِ الرَّحيمِ وَالْحَمْدُ للهِ رَبِّ الْعالَمينَ وَصَلَّى اللهُ عَلى مُحَمَّدٍ وَآلِهِ وَسَلَّمَ تَسْليماً';
   const lines = splitArabicRecitationLines(arabic);
   assert.ok(lines.length > 1);
-  assert.deepEqual(lines.join(' ').split(/\\s+/u), arabic.split(/\\s+/u));
-  assert.ok(lines.every(line => line.split(/\\s+/u).length >= 3));
+  assert.deepEqual(lines.join(' ').split(/\s+/u), arabic.split(/\s+/u));
+  assert.ok(lines.every(line => line.split(/\s+/u).length >= 3));
   const source = [{
     id: 'passage-001', sequence: 1, arabic_text: arabic,
     transliteration: 'complete source transliteration',
@@ -34,7 +34,7 @@ test('phrase-level Arabic segmentation preserves every token and keeps translati
   assert.equal(output[0].transliteration, 'complete source transliteration');
   assert.equal(output[0].english_text, 'complete source translation');
   assert.ok(output.slice(1).every(line => !Object.hasOwn(line, 'english_text')));
-  assert.deepEqual(output.map(line => line.arabic_text).join(' ').split(/\\s+/u), arabic.split(/\\s+/u));
+  assert.deepEqual(output.map(line => line.arabic_text).join(' ').split(/\s+/u), arabic.split(/\s+/u));
   assert.equal(output[0].translation_group_line_count, output.length);
   assert.ok(output.every(line => line.recitation_segment.repeatable));
 });
