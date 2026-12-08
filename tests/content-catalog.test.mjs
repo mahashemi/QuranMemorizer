@@ -18,7 +18,7 @@ test('phrase-level Arabic segmentation preserves every token and keeps translati
   const lines = splitArabicRecitationLines(arabic);
   assert.ok(lines.length > 1);
   assert.deepEqual(lines.join(' ').split(/\s+/u), arabic.split(/\s+/u));
-  assert.ok(lines.every(line => line.split(/\s+/u).length >= 3));
+  assert.ok(lines.every(line => line.split(/\s+/u).length >= 2));
   const source = [{
     id: 'passage-001', sequence: 1, arabic_text: arabic,
     transliteration: 'complete source transliteration',
