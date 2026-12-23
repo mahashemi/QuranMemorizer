@@ -1,3 +1,5 @@
+import { fetchJson } from './collection-data.js';
+
 (function () {
 'use strict';
 
