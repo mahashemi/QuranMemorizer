@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const routes = readFileSync(new URL('../static/js/reading-collections.js', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const dataLoader = readFileSync(new URL('../static/js/collection-data.js', import.meta.url), 'utf8');
 
 test('Dua and Ziyarat catalogues have stable, shareable routes', () => {
   assert.match(routes, /const catalog = hash\.match\(\/\^#\\\/\(duas\|ziyarats\)/);
@@ -33,4 +35,20 @@ test('legacy section routes remain supported alongside line routes', () => {
 test('asynchronous Back and mode transitions ignore stale route completions', () => {
   assert.match(routes, /const token = \+\+requestToken;[\s\S]*?await window\.QuranMemorizerReader\.exitCollection\(\);[\s\S]*?token !== requestToken \|\| location\.hash/);
   assert.match(routes, /const token = \+\+requestToken;\s*await window\.QuranMemorizerReader\.exitCollection\(\);\s*if \(token !== requestToken\) return;/);
+});
+
+
+test('collection data loader is loaded before the navigation adapter', () => {
+  const loaderTag = '<script src="static/js/collection-data.js" defer></script>';
+  const adapterTag = '<script src="static/js/reading-collections.js" defer></script>';
+  assert.ok(html.indexOf(loaderTag) >= 0);
+  assert.ok(html.indexOf(adapterTag) > html.indexOf(loaderTag));
+  assert.match(routes, /window\.QuranMemorizerData\.fetchJson/);
+  assert.match(dataLoader, /root\.QuranMemorizerData = Object\.freeze\(\{ fetchJson \}\)/);
+});
+
+test('collection loader restricts requests to app-root data assets', () => {
+  assert.match(dataLoader, /new URL\('\.\.\/\.\.\/', scriptUrl\)/);
+  assert.match(dataLoader, /relativePath\.startsWith\('data\/'\)/);
+  assert.match(dataLoader, /HTTP '\s*\+ response\.status/);
 });
