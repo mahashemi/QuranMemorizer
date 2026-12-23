@@ -61,7 +61,7 @@ test('collection adapter loads and renders each library through the shared JSON 
   async function runCollection(collection, kind, readingId, title) {
     const reader = { innerHTML: '' };
     const home = { setAttribute() {}, removeAttribute() {} };
-    const topbar = { insertBefore() {} };
+    const topbar = { insertBefore() {}, querySelector() { return null; } };
     const calls = [];
     const body = {
       dataset: {},
@@ -79,7 +79,7 @@ test('collection adapter loads and renders each library through the shared JSON 
         return null;
       },
       createElement() {
-        return { className: '', setAttribute() {}, querySelectorAll() { return []; } };
+        return { className: '', setAttribute() {}, addEventListener() {}, querySelectorAll() { return []; } };
       },
       addEventListener() {}
     };
