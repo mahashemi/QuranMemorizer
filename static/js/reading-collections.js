@@ -1,4 +1,4 @@
-import { fetchJson } from './collection-data.js';
+const fetchJson = (...args) => window.QuranMemorizerData.fetchJson(...args);
 
 (function () {
 'use strict';
