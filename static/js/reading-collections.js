@@ -1,7 +1,6 @@
-const fetchJson = (...args) => window.QuranMemorizerData.fetchJson(...args);
-
 (function () {
 'use strict';
+const fetchJson = (...args) => window.QuranMemorizerData.fetchJson(...args);
 
 const COLLECTIONS = {
   duas: { kind: 'dua', title: 'Duas', subtitle: 'Supplications narrated in the teachings of Ahl al-Bayt (عليهم السلام)' },
