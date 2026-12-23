@@ -43,9 +43,18 @@ function setDomain(domain) {
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   }));
+  const domainTitle = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
   const title = $('#brandTitle');
-  if (title) title.textContent = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
-  document.title = (domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats')) + ' — QuranMemorizer';
+  if (title) title.textContent = domainTitle;
+  // In catalogue view the mobile header must identify the active library,
+  // rather than retaining the title of the last Quran Surah.
+  if (domain !== 'quran') {
+    const mobileTitle = $('#mobHdrSura');
+    const mobileSubtitle = $('#mobHdrSub');
+    if (mobileTitle) mobileTitle.textContent = domainTitle;
+    if (mobileSubtitle) mobileSubtitle.textContent = 'Reading library';
+  }
+  document.title = domainTitle + ' — QuranMemorizer';
 }
 function showReader() {
   document.body.classList.add('reader-active');
