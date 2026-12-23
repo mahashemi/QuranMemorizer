@@ -26,14 +26,14 @@ test('collection JSON paths resolve relative to the app data root', async () => 
     assert.equal(options.cache, 'no-cache');
     return { ok: true, json: async () => ({ collection: 'duas', texts: [] }) };
   });
-  const data = await fetchJson('duas/manifest.json');
+  const data = await fetchJson('data/duas/manifest.json');
   assert.equal(data.collection, 'duas');
   assert.equal(new URL(requestedUrl).pathname, '/QuranMemorizer/data/duas/manifest.json');
 });
 
 test('collection JSON loader reports HTTP failures clearly', async () => {
   const fetchJson = createLoader(async () => ({ ok: false, status: 404 }));
-  await assert.rejects(fetchJson('ziyarats/manifest.json'), /HTTP 404/);
+  await assert.rejects(fetchJson('data/ziyarats/manifest.json'), /HTTP 404/);
 });
 
 test('collection JSON loader reports malformed JSON clearly', async () => {
@@ -50,6 +50,6 @@ test('collection JSON loader rejects absolute and traversal paths before fetchin
   let called = false;
   const fetchJson = createLoader(async () => { called = true; throw new Error('should not fetch'); });
   await assert.rejects(fetchJson('/data/duas/manifest.json'), /relative data path/);
-  await assert.rejects(fetchJson('../private.json'), /invalid segment/);
+  await assert.rejects(fetchJson('data/../private.json'), /invalid segment/);
   assert.equal(called, false);
 });
