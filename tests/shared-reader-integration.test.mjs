@@ -202,7 +202,9 @@ test('home screen offers three clear reading modes and mobile mode navigation re
   assert.match(html, /class="mobile-domain-nav"/);
   assert.match(collections, /const mobileNav = \$\('\.mobile-domain-nav'\)/);
   assert.match(collections, /domainNavs\.forEach/);
-  assert.match(collections, /const domainTitle = domain === 'quran'/);\n  assert.match(collections, /title\.textContent = domainTitle/);\n  assert.match(collections, /mobileTitle\.textContent = domainTitle/);
+  assert.match(collections, /const domainTitle = domain === 'quran'/);
+  assert.match(collections, /title\.textContent = domainTitle/);
+  assert.match(collections, /mobileTitle\.textContent = domainTitle/);
 });
 
 test('collection Arabic uses a text font with standard Arabic punctuation glyphs', () => {
