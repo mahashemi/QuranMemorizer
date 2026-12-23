@@ -6,9 +6,9 @@
 (function (root) {
   'use strict';
   const scriptUrl = document.currentScript && document.currentScript.src;
-  const dataRoot = scriptUrl
-    ? new URL('../../data/', scriptUrl)
-    : new URL('data/', document.baseURI);
+  const appRoot = scriptUrl
+    ? new URL('../../', scriptUrl)
+    : new URL('./', document.baseURI);
 
   async function fetchJson(relativePath, options) {
     if (typeof relativePath !== 'string' || !relativePath.trim() ||
@@ -19,8 +19,11 @@
     if (segments.some(segment => !segment || segment === '.' || segment === '..')) {
       throw new TypeError('The data path contains an invalid segment.');
     }
-    const url = new URL(relativePath, dataRoot);
-    if (url.origin !== dataRoot.origin || !url.pathname.startsWith(dataRoot.pathname)) {
+    if (!relativePath.startsWith('data/')) {
+      throw new TypeError('Collection data must be loaded from the application data directory.');
+    }
+    const url = new URL(relativePath, appRoot);
+    if (url.origin !== appRoot.origin || !url.pathname.startsWith(appRoot.pathname + 'data/')) {
       throw new TypeError('The data path must remain inside the application data directory.');
     }
 
