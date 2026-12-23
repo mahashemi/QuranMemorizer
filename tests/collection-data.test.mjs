@@ -38,12 +38,12 @@ test('collection JSON loader reports HTTP failures clearly', async () => {
 
 test('collection JSON loader reports malformed JSON clearly', async () => {
   const fetchJson = createLoader(async () => ({ ok: true, json: async () => { throw new SyntaxError('bad json'); } }));
-  await assert.rejects(fetchJson('duas/manifest.json'), /not valid JSON/);
+  await assert.rejects(fetchJson('data/duas/manifest.json'), /not valid JSON/);
 });
 
 test('collection JSON loader reports network failures clearly', async () => {
   const fetchJson = createLoader(async () => { throw new Error('offline'); });
-  await assert.rejects(fetchJson('duas/manifest.json'), /Could not reach/);
+  await assert.rejects(fetchJson('data/duas/manifest.json'), /Could not reach/);
 });
 
 test('collection JSON loader rejects absolute and traversal paths before fetching', async () => {
