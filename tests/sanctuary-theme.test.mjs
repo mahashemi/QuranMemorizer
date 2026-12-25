@@ -42,8 +42,8 @@ test('rejected corner-vector decoration is not applied to reading surfaces', () 
   for (const asset of ['persian-corner-tl.svg', 'persian-corner-tr.svg', 'persian-corner-bl.svg', 'persian-corner-br.svg']) {
     assert.ok(!theme.includes(asset), 'rejected ornament must not be referenced: ' + asset);
   }
-  assert.doesNotMatch(theme, /\\.aya::before|\\.collection-record::before|\\.collection-card::before|\\.topbar::before|\\.mobile-header::before/);
+  for (const selector of ['.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before']) assert.ok(!theme.includes(selector));
   assert.match(theme, /--sanctuary-green:\s*#0b241d/);
   assert.match(theme, /--sanctuary-line:/);
-  assert.match(theme, /\\.collection-card::after \\{ content: none; \\}/);
+  assert.ok(theme.includes('.collection-card::after { content: none; }'));
 });
