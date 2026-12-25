@@ -5,9 +5,10 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
-  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceRecords: 15, lines: 83 },
-  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceRecords: 16, lines: 111 },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceRecords: 74, lines: 174 }
+  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceRecords: 15, lines: 83, sourceUrl: 'https://www.duas.org/tawassul.htm' },
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceRecords: 16, lines: 111, sourceUrl: 'https://www.duas.org/hadis-e-kisa.html' },
+  { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceRecords: 191, lines: 191, sourceUrl: 'https://www.duas.org/alqama.htm' },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceRecords: 74, lines: 174, editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html' }
 ];
 
 for (const item of cases) {
@@ -17,6 +18,8 @@ for (const item of cases) {
     assert.ok(entry, item.id + ' must be discoverable in ' + item.collection);
     assert.equal(entry.sourceStatus, 'imported-review-required');
     assert.ok(entry.source?.url, 'source attribution URL is required');
+    if (item.sourceUrl) assert.equal(entry.source.url, item.sourceUrl);
+    if (item.editorialReference) assert.equal(entry.source.editorialReference, item.editorialReference);
 
     const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
     assert.equal(manifest.id, item.id);
@@ -43,7 +46,7 @@ test('Hadith al-Kisa is an intentional Dua-library exception, not a separate lib
   assert.ok(!duas.texts.some(x => x.id === 'hadith'));
 });
 
-test('Ziyarat Alqama is not confused with Dua Alqama (Safwan)', () => {
+test('Dua Alqama (Safwan) and Ziyarat Alqama retain separate source identities', () => {
   const duas = readJson('data/duas/manifest.json');
   const ziyarats = readJson('data/ziyarats/manifest.json');
   assert.ok(duas.texts.some(x => x.id === 'dua-alqama' && /Safwan/.test(x.title)));
