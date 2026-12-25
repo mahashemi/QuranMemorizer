@@ -55,6 +55,8 @@ jobs:
             exit 0
           fi
           git commit -m "Align requested readings with Duas.org phrase boundaries"
+          git restore --worktree .
+          git clean -fd
           git fetch origin feature/dua-source-alignment-persian-ornaments
           git rebase origin/feature/dua-source-alignment-persian-ornaments
           git push origin HEAD:feature/dua-source-alignment-persian-ornaments
