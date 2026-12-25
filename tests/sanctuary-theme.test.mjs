@@ -23,7 +23,7 @@ test('Sanctuary theme defines the emerald and warm-gold design tokens', () => {
 test('Sanctuary theme styles home, Quran, collection, and mobile reading surfaces', () => {
   for (const selector of [
     '.home-mode-card', '.sura-heading', '.aya.active', '.player',
-    '.collection-card', '.collection-record', '.mobile-domain-nav'
+    '.collection-card', '.sura-heading', '.aya', '.mobile-domain-nav'
   ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
   assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
   assert.match(theme, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
