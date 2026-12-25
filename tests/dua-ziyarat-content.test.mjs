@@ -5,9 +5,9 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
-  { collection: 'duas', id: 'dua-tawassul', kind: 'dua' },
-  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua' },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat' }
+  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceRecords: 15, lines: 83 },
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceRecords: 16, lines: 111 },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceRecords: 74, lines: 174 }
 ];
 
 for (const item of cases) {
@@ -21,8 +21,8 @@ for (const item of cases) {
     const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
     assert.equal(manifest.id, item.id);
     assert.equal(manifest.kind, item.kind);
-    assert.ok(manifest.recordCount > 0);
-    assert.ok(manifest.sourceRecordCount > 0);
+    assert.equal(manifest.recordCount, item.lines);
+    assert.equal(manifest.sourceRecordCount, item.sourceRecords);
 
     const records = manifest.chunks.flatMap(chunk => {
       const chunkRecords = readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file);
