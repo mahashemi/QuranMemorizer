@@ -189,20 +189,42 @@ async function importTawassul() {
   };
 }
 async function importHadithKisa() {
-  const url = 'https://www.duas.org/hadis-kisa-desktop.htm';
-  const $ = await fetchSource(url);
-  const rows = importTableRows($, 'Hadith al-Kisa', 80);
+  const url = 'https://www.duas.org/hadis-e-kisa.html';
+  const preferred = await fetchSource(url);
+  let rows = [];
+  const arabic = values(preferred, 'a1');
+  const transliteration = values(preferred, 't2');
+  const english = values(preferred, 't1');
+  if (arabic.length >= 80 && arabic.length === transliteration.length && arabic.length === english.length) {
+    rows = arabic.map((text, index) => ({
+      arabic: text, transliteration: transliteration[index], english: english[index]
+    }));
+  } else {
+    try {
+      rows = importTableRows(preferred, 'Hadith al-Kisa', 80);
+    } catch {
+      // The requested mobile page is authoritative. Its companion readable
+      // presentation is used only when the mobile markup does not expose
+      // aligned phrase columns to the importer.
+      const presentation = await fetchSource('https://www.duas.org/ppt/hadis-e-kisa.htm');
+      rows = importTableRows(presentation, 'Hadith al-Kisa presentation', 80);
+    }
+  }
+  if (rows.length < 80 || rows.some(row => !row.arabic || !row.transliteration || !row.english)) {
+    throw new Error('Hadith al-Kisa source did not yield at least 80 complete aligned phrase rows.');
+  }
   const records = rows.map((row, index) => record(index + 1, row.arabic, row.transliteration, row.english, index + 1));
   return {
     id: 'hadith-al-kisa', title: 'Hadith al-Kisa (Hadith-e-Kisa)', arabicTitle: 'حَدِيثُ الْكِسَاءِ',
     description: 'The narration of the Cloak, related from Lady Fatimah al-Zahra (عليها السلام) and transmitted through Jabir ibn Abd Allah al-Ansari.',
     group: 'Core Duas', order: 36,
-    source: { ...sourceMeta('Duas.org — Hadith al-Kisa (Arabic, transliteration and English)', 'https://www.duas.org/hadis-e-kisa.html'),
-      crossReference: url, editorialReference: 'https://www.duas.org/hadis-e-kisa.html' },
-    attribution: 'Arabic text, transliteration and English phrase meanings are aligned to the individual rows on the Duas.org Hadith al-Kisa desktop page. The requested mobile page is retained as the primary editorial reference. ' + sourceTerms + ' ' + sourceCaveat,
+    source: { ...sourceMeta('Duas.org — Hadith al-Kisa (Arabic, English and phrase alignment)', url),
+      crossReference: 'https://www.duas.org/ppt/hadis-e-kisa.htm; https://www.duas.org/pdfs/hadiskisa.pdf',
+      editorialReference: url },
+    attribution: 'Arabic phrase boundaries and aligned English meanings are imported from the user-specified Duas.org Hadith al-Kisa page. The readable presentation is used only as a markup fallback if the primary page does not expose aligned phrase columns. ' + sourceTerms + ' ' + sourceCaveat,
     sourceStatus: 'imported-review-required', sourcePairCount: records.length,
     storageChunkSize: 30,
-    segmentationMethod: 'One Duas.org table row per recitation segment; the English and transliteration remain attached to the matching Arabic row.',
+    segmentationMethod: 'One Duas.org source phrase row per recitation segment; Arabic, transliteration and English remain aligned to the same source row.',
     records
   };
 }
