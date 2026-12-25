@@ -34,7 +34,7 @@ jobs:
       - name: Inspect the Duas.org Ziyarat Ashura phrase PDF
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
           curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf" -o /tmp/duas-ziyarat-ashura.pdf
           echo "Primary PDF download:"
           file /tmp/duas-ziyarat-ashura.pdf
@@ -47,6 +47,15 @@ jobs:
             ls -lh /tmp/duas-ziyarat-ashura.pdf
           fi
           pdftotext -layout -enc UTF-8 /tmp/duas-ziyarat-ashura.pdf /tmp/duas-ziyarat-ashura.txt
+          mkdir -p /tmp/ziyarat-samples
+          for range in "6 10" "140 145"; do
+            set -- $range
+            pdftoppm -f "$1" -l "$2" -png -r 180 -scale-to 2200 /tmp/duas-ziyarat-ashura.pdf /tmp/ziyarat-samples/page >/dev/null 2>&1
+          done
+          for image in /tmp/ziyarat-samples/*.png; do
+            echo "OCR SAMPLE $(basename "$image")"
+            tesseract "$image" stdout -l eng --psm 6 2>/dev/null | head -n 28
+          done
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const pages = readFileSync('/tmp/duas-ziyarat-ashura.txt', 'utf8').split('\\f');
