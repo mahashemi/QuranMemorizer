@@ -52,6 +52,10 @@ jobs:
             set -- $range
             pdftoppm -f "$1" -l "$2" -png -r 180 -scale-to 2200 /tmp/duas-ziyarat-ashura.pdf /tmp/ziyarat-samples/page >/dev/null 2>&1
           done
+          echo "ARABIC OCR SAMPLE page-008.png"
+          tesseract /tmp/ziyarat-samples/page-008.png stdout -l ara --psm 6 2>/dev/null | head -n 16
+          echo "MIXED OCR SAMPLE page-008.png"
+          tesseract /tmp/ziyarat-samples/page-008.png stdout -l eng+ara --psm 6 2>/dev/null | head -n 24
           for image in /tmp/ziyarat-samples/*.png; do
             echo "OCR SAMPLE $(basename "$image")"
             tesseract "$image" stdout -l eng --psm 6 2>/dev/null | head -n 28
