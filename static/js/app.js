@@ -699,7 +699,7 @@ function updateAyaUI(scrollReader) {
   if (btn) { btn.classList.add('active'); btn.scrollIntoView({ block: 'nearest' }); }
   markCurrentSura();
   const unit = isCollectionReading() ? 'Line' : 'Aya';
-  const line = (isCollectionReading() ? (s.title || s.englishName) : s.number + '. ' + s.englishName) + '  ·  ' + unit + ' ' + state.aya + ' / ' + s.ayaCount;
+  const line = getReadingHeaderTitle(s) + '  ·  ' + unit + ' ' + state.aya + ' / ' + s.ayaCount;
   el.nowPlaying.textContent = line;
   showMobileHeader();
   updateStatus();
