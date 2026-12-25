@@ -94,12 +94,15 @@ PR #47 is merged into `main` at `10f04d7e2edd1f49748bd9e670103e80fc0fc518`. Its 
 
 ## PR #53 source and validation update — 2026-12-25
 
-- Dua Alqama (Safwan): 191 phrase rows; Arabic, transliteration and English are aligned.
-- Dua Tawassul: 169 phrase rows; Arabic, transliteration and English are aligned.
-- Hadith al-Kisa: 114 phrase rows; Arabic, transliteration and English are aligned. The exact user-requested `hadis-e-kisa.html` URL is the primary reference; the Duas.org desktop table is used only as a structured extraction fallback.
-- Ziyarat Alqama: not yet re-imported from Duas.org. The scanned PDF and current Thaqalayn text have a material opening-sequence difference; manual edition reconciliation is required before replacement.
+- Dua Alqama (Safwan): 191 Duas.org phrase rows; Arabic, transliteration and English remain aligned.
+- Dua Tawassul: 169 Duas.org phrase rows; Arabic, transliteration and English remain aligned.
+- Hadith al-Kisa: 114 Duas.org phrase rows; the exact user-requested `https://www.duas.org/hadis-e-kisa.html` is the primary reference.
+- Dua Nudba: existing Thaqalayn edition retained, with 158 source groups and 158 recitation groups.
+- Ziyarat Alqama: existing Thaqalayn Ziyarat Ashura edition retained, with 74 source groups and 74 recitation groups. Duas.org remains supplementary narration context only; no edition replacement or OCR transcription is required.
+- The shared builder now preserves source-record boundaries for every Thaqalayn and Duas.org reading, including the 54 Thaqalayn Sahifa supplications, Duas.org Munajat, and Ziyarat Nahiya. The Sibtayn-sourced Jawshan entry remains governed by its existing source grouping.
+- Offline chunks have been regenerated and the complete `npm test` suite passed in the regeneration workflow.
 
-The web validation and Android build must be checked against the final PR head before merge. PR #53 remains draft, and issue #52 remains open.
+PR #53 now follows the user's source-selection rule: preserve Thaqalayn's source splits where Thaqalayn is the source; otherwise preserve Duas.org phrase/line boundaries. The remaining web and Android CI checks are being run on the generated-data commit.
 
 
 ## Source-defined segmentation policy
