@@ -25,7 +25,7 @@ test('Sanctuary theme styles home, Quran, collection, and mobile reading surface
     '.home-mode-card', '.sura-heading', '.aya.active', '.player',
     '.collection-card', '.collection-heading', '.aya', '.mobile-domain-nav',
     '.reader-heading-row', '.sura-heading::after', '.mobile-header::after',
-    '.sidebar-top::after', '.brand:focus-visible'
+    '.sidebar-top::after', '.brand:focus-visible', '.aya::before', '.collection-record::before', '.collection-card::before'
   ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
   assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
   assert.match(theme, /@media\s*\(max-width:\s*380px\)/);
@@ -35,4 +35,13 @@ test('Sanctuary theme styles home, Quran, collection, and mobile reading surface
 
 test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', () => {
   assert.match(theme, /\.collection-active \.brand-sub\s*\{\s*display:\s*block !important/);
+});
+
+
+test('manuscript corner ornaments remain abstract, responsive, and behind reading content', () => {
+  assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
+  assert.match(theme, /pointer-events:\s*none/);
+  assert.match(theme, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(theme, /@media\s*\(prefers-contrast:\s*more\)/);
+  assert.doesNotMatch(theme, /content:\s*["'][^"']*(?:الله|محمد|بسم الله|الحمد لله)/);
 });
