@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-duas-org-readings-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   refresh-source-readings:
     runs-on: ubuntu-latest
