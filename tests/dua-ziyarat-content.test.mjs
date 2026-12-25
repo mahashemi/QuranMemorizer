@@ -55,7 +55,7 @@ test('offline recitation chunks exactly match the shared line-generation pipelin
   for (const item of cases) {
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
     const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
-    const expected = buildRecitationLines(source.records);
+    const expected = JSON.parse(JSON.stringify(buildRecitationLines(source.records)));
     const actual = manifest.chunks.flatMap(chunk =>
       readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file)
     );
