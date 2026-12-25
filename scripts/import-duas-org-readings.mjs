@@ -180,7 +180,13 @@ function importParagraphRows($, id, minimum) {
       alt: $(node).attr('alt') || '', title: $(node).attr('title') || '',
       src: ($(node).attr('src') || '').slice(0, 120)
     }));
-    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify({ leaves, tables, images, tableCount: $('tr').length }));
+    const ancestry = [];
+    let current = $('i').first();
+    for (let depth = 0; depth < 6 && current.length; depth++, current = current.parent()) {
+      ancestry.push({ tag: current[0].tagName, className: current.attr('class') || '',
+        text: normalize(current.text()).slice(0, 900), html: (current.html() || '').slice(0, 1400) });
+    }
+    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify({ leaves, tables, images, tableCount: $('tr').length, ancestry }));
     throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
   }
   return rows;
