@@ -61,7 +61,6 @@ const el = {
   ayaList: $('ayaList'), ayaColHead: $('ayaColHead'),
 
   reader: $('reader'),
-  reciterSelect: $('reciterSelect'), reciterSub: $('reciterSub'),
   nowPlaying: $('nowPlaying'),
 
   progress: $('progress'), progressFill: $('progressFill'),
@@ -507,14 +506,11 @@ function buildReciterSelects() {
   const opts = RECITERS.map(r =>
     '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'
   ).join('');
-  el.reciterSelect.innerHTML = opts;
   el.mobileReciterSelect.innerHTML = opts;
   syncReciterUI();
 }
 function syncReciterUI() {
-  el.reciterSelect.value = state.reciter;
   el.mobileReciterSelect.value = state.reciter;
-  el.reciterSub.textContent = currentReciter().name;
 }
 function currentReciter() {
   return RECITERS.find(r => r.id === state.reciter) || RECITERS[0];
@@ -607,23 +603,28 @@ function setRecordingActionButton(button, icon, label) {
   button.dataset.icon = icon;
 }
 
+function getReadingHeaderTitle(reading) {
+  const language = String(document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  if (language === 'ar') return reading.arabicTitle || reading.arabicName || reading.title || reading.englishName || '';
+  return reading.title || reading.englishName || reading.arabicTitle || reading.arabicName || '';
+}
+
 function renderSura(restoreScrollTop) {
   const s = getCurrentReading();
   if (!s) return;
   const collectionMode = isCollectionReading();
-  const title = s.title || s.englishName;
-  const arabicTitle = s.arabicTitle || s.arabicName || '';
+  const title = getReadingHeaderTitle(s);
   let sourceUrl = '';
   if (collectionMode && s.source && s.source.url) {
     try { const parsed = new URL(s.source.url); if (parsed.protocol === 'https:') sourceUrl = parsed.href; } catch (_) {}
   }
   let html = '<div class="sura-heading">' +
     (collectionMode ? '<button type="button" class="reader-back-catalog" data-back-catalog>← Back to ' + (state.activeCollection === 'duas' ? 'Duas' : 'Ziyarats') + '</button>' : '') +
-    '<h1>' + (collectionMode ? esc(title) : s.number + '. ' + esc(title)) + '</h1>' +
-    '<div class="ar-name" dir="rtl">' + esc(arabicTitle) + '</div>' +
-    '<div class="meta">' + s.ayaCount + (collectionMode ? ' recitation lines' : ' ayat') + '</div>' +
+    '<div class="reader-heading-row"><h1>' + esc(title) + '</h1>' +
+    (collectionMode ? '' : '<button type="button" class="sura-download-btn" data-download-sura="' + s.number + '" title="Download Surah audio for offline playback" aria-label="Download Surah audio for offline playback"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></button>') +
+    '</div>' +
+    (!collectionMode ? '<span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span>' : '') +
     (collectionMode && (s.attribution || sourceUrl) ? '<details class="reading-attribution"><summary>Source &amp; attribution</summary>' + (s.attribution ? '<p>' + esc(s.attribution) + '</p>' : '') + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc((s.source && s.source.label) || 'Open source') + '</a>' : '') + '</details>' : '') +
-    (collectionMode ? '' : '<div class="sura-download"><button type="button" class="sura-download-btn" data-download-sura="' + s.number + '">Download for offline</button><span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span></div>') +
     '</div>';
   let previousTranslationGroup = null;
   let previousVisibleLine = 0;
@@ -707,7 +708,7 @@ function updateAyaUI(scrollReader) {
 function showMobileHeader() {
   const s = getCurrentReading();
   if (!s) return;
-  el.mobHdrSura.textContent = s.title || s.englishName;
+  el.mobHdrSura.textContent = getReadingHeaderTitle(s);
   el.mobHdrSub.textContent = (isCollectionReading() ? 'Line ' : 'Aya ') + state.aya + ' of ' + s.ayaCount;
 }
 
@@ -2798,7 +2799,6 @@ function bindEvents() {
   });
 
   /* --- reciter selects --- */
-  el.reciterSelect.addEventListener('change', () => setReciter(el.reciterSelect.value));
   el.mobileReciterSelect.addEventListener('change', () => setReciter(el.mobileReciterSelect.value));
 
   /* --- drawer --- */
