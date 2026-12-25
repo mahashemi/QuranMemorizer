@@ -172,7 +172,15 @@ function importParagraphRows($, id, minimum) {
         text: normalize($(node).text()).slice(0, 180) }))
       .filter(node => node.text)
       .slice(0, 120);
-    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify(leaves));
+    const tables = $('tr').slice(0, 8).toArray().map(row => $(row).find('td').toArray().map(cell => ({
+      text: normalize($(cell).text()).slice(0, 140),
+      html: ($(cell).html() || '').slice(0, 260)
+    })));
+    const images = $('img').slice(0, 25).toArray().map(node => ({
+      alt: $(node).attr('alt') || '', title: $(node).attr('title') || '',
+      src: ($(node).attr('src') || '').slice(0, 120)
+    }));
+    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify({ leaves, tables, images, tableCount: $('tr').length }));
     throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
   }
   return rows;
