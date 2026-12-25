@@ -13,7 +13,7 @@
     "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
     "crossReference": "Mafatihuljinan — Dua Tawassul: https://mafatihuljinan.org/dua-english/dua-tawassul/"
   },
-  "attribution": "Arabic text and English translation transcribed from Duas.org's Dua Tawassul edition. The source attributes the supplication to reports from Muhammad ibn Babawayh as cited by al-Majlisi. Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Transliteration and Urdu/Persian translations are not included in this import because phrase-level alignment has not yet been independently verified.",
+  "attribution": "Arabic text and English translation transcribed from Duas.org's Dua Tawassul edition. The source attributes the supplication to reports from Muhammad ibn Babawayh as cited by al-Majlisi. Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Transliteration and Urdu/Persian translations are not included in this import because phrase-level alignment has not yet been independently verified. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
   "storageChunkSize": 30,
   "sourceStatus": "imported-review-required",
   "segmentationMethod": "Complete Arabic source text grouped into natural phrase passages; the shared build pipeline generates fine-grained recitation lines without splitting translation alignment.",
@@ -108,5 +108,6 @@
       "arabic_text": "يَا سَادَتِي وَمَوَالِيَّ إِنِّي تَوَجَّهْتُ بِكُمْ أَئِمَّتِي وَعُدَّتِي لِيَوْمِ فَقْرِي وَحَاجَتِي إِلَى اللَّهِ وَتَوَسَّلْتُ بِكُمْ إِلَى اللَّهِ وَاسْتَشْفَعْتُ بِكُمْ إِلَى اللَّهِ فَاشْفَعُوا لِي عِنْدَ اللَّهِ وَاسْتَنْقِذُونِي مِنْ ذُنُوبِي عِنْدَ اللَّهِ فَإِنَّكُمْ وَسِيلَتِي إِلَى اللَّهِ وَبِحُبِّكُمْ وَبِقُرْبِكُمْ أَرْجُو نَجَاةً مِنَ اللَّهِ فَكُونُوا عِنْدَ اللَّهِ رَجَائِي يَا سَادَتِي يَا أَوْلِيَاءَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِمْ أَجْمَعِينَ وَلَعَنَ اللَّهُ أَعْدَاءَ اللَّهِ ظَالِمِيهِمْ مِنَ الْأَوَّلِينَ وَالْآخِرِينَ آمِينَ رَبَّ الْعَالَمِينَ",
       "english_text": "O my chiefs and masters, I turn to Allah through you, my Imams and my support on the day of my poverty and need before Allah. I seek your advocacy and intercession before Allah; intercede for me and help deliver me from my sins. You are my means to Allah, and through love for you and nearness to you I hope for salvation from Allah. Be my hope before Allah. O my masters, O intimate servants of Allah, may Allah bless them all and curse the enemies of Allah who wronged them, from the first to the last. Amen, Lord of the worlds."
     }
-  ]
+  ],
+  "transliterationStatus": "not-included-pending-aligned-source-review"
 }
