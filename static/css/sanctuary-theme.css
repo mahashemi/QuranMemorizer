@@ -601,6 +601,13 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  color: transparent;
+  font-size: 0;
+  letter-spacing: 0;
   border-radius: inherit;
   background-image:
     url("../art/persian-corner-tl.svg"),
