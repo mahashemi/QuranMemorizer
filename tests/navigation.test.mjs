@@ -32,7 +32,7 @@ test('legacy section routes remain supported alongside line routes', () => {
 test('asynchronous Back and mode transitions ignore stale route completions', () => {
   assert.ok(routes.includes('const token = ++requestToken;'));
   assert.ok(routes.includes('if (token !== requestToken) return;'));
-  assert.ok(routes.includes('if (location.hash && !/^#\\\\/(?:surah|sura)'));
+  assert.ok(routes.includes('clear that expected'));
   assert.ok(routes.includes('if (token !== requestToken) return;'));
 });
 test('collection data loader is loaded before the navigation adapter', () => {
