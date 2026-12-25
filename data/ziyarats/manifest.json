@@ -20,7 +20,11 @@
       "sourceStatus": "imported-review-required",
       "sourcePairCount": 140,
       "group": "Karbala visitations",
-      "order": 10
+      "order": 10,
+      "occasion": "",
+      "sourceRecordCount": 74,
+      "recitationLineCount": 174,
+      "canonicalNumber": null
     },
     {
       "id": "ziyarat-jamia-kabira",
@@ -40,7 +44,11 @@
       "sourceStatus": "imported-review-required",
       "sourcePairCount": 412,
       "group": "Comprehensive visitations",
-      "order": 20
+      "order": 20,
+      "occasion": "",
+      "sourceRecordCount": 162,
+      "recitationLineCount": 321,
+      "canonicalNumber": null
     },
     {
       "id": "ziyarat-nahiya",
@@ -61,7 +69,9 @@
       "group": "Karbala visitations",
       "order": 30,
       "canonicalNumber": null,
-      "manifest": "ziyarat-nahiya/manifest.json"
+      "manifest": "ziyarat-nahiya/manifest.json",
+      "sourceRecordCount": 481,
+      "recitationLineCount": 481
     },
     {
       "id": "ziyarat-alqama",
@@ -77,7 +87,7 @@
         "provider": "Thaqalayn public pages",
         "sourceDataset": "adeeb10abbas/shia-library-json",
         "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
-        "crossReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html",
+        "crossReference": "Duas.org Ziyarat Ashura page with Alqama narration context and phrase-level Arabic/transliteration/English: https://www.duas.org/ziyarat-imam-hussain-ashura.html",
         "editorialReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html"
       },
       "sourceStatus": "imported-review-required",
