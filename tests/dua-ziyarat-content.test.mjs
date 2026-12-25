@@ -6,9 +6,10 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
   { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191, expectedSourceRecords: 191 },
+  { collection: 'duas', id: 'dua-nudba', kind: 'dua', sourceUrl: 'https://thaqalayn.net/duas/dua-nudba', minimumSourceRecords: 158, expectedSourceRecords: 158, expectedLineCount: 158, preserveSourceGroups: true },
   { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150, expectedSourceRecords: 169 },
   { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80, expectedSourceRecords: 114 },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectedSourceRecords: 74, expectPhraseGroupIdentity: false }
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectedSourceRecords: 74, expectedLineCount: 74, preserveSourceGroups: true }
 ];
 
 for (const item of cases) {
@@ -34,8 +35,9 @@ for (const item of cases) {
     }
     const phraseAligned = source.records.every(record => record.preserve_source_line_breaks === true);
     if (item.expectPhraseGroupIdentity !== false) assert.ok(phraseAligned, 'imported records must preserve Duas.org phrase boundaries');
-    if (phraseAligned) assert.equal(manifest.recordCount, source.records.length);
+    if (phraseAligned || item.preserveSourceGroups) assert.equal(manifest.recordCount, source.records.length);
     else assert.ok(manifest.recordCount >= source.records.length);
+    if (item.expectedLineCount) assert.equal(manifest.recordCount, item.expectedLineCount);
     const importedPhraseRows = source.records.every(record => record.preserve_source_line_breaks === true);
     if (importedPhraseRows) {
       assert.ok(manifest.recordCount >= item.minimumSourceRecords, item.id + ' should preserve the Duas.org phrase-level line count');
@@ -50,7 +52,7 @@ for (const item of cases) {
     assert.equal(records.length, manifest.recordCount);
     assert.ok(records.every(record => record.arabic_text && /[\u0600-\u06FF]/u.test(record.arabic_text)));
     assert.ok(records.every(record => record.recitation_segment?.id), 'every line needs a stable recording identity');
-    if (item.expectPhraseGroupIdentity !== false) assert.ok(records.every(record => record.translation_group_id), 'every line must retain source phrase-group identity');
+    assert.ok(records.every(record => record.translation_group_id), 'every line must retain source phrase-group identity');
     assert.ok(records.some(record => record.english_text), 'English translation must be available');
   });
 }
@@ -83,7 +85,7 @@ test('offline recitation chunks exactly match the shared line-generation pipelin
   for (const item of cases) {
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
     const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
-    const expected = JSON.parse(JSON.stringify(buildRecitationLines(source.records)));
+    const expected = JSON.parse(JSON.stringify(buildRecitationLines(source.records, { preserveSourceGroups: item.preserveSourceGroups === true })));
     const actual = manifest.chunks.flatMap(chunk =>
       readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file)
     );
@@ -105,4 +107,14 @@ test('source-defined Arabic phrase boundaries are not re-split by the recitation
   assert.equal(lines.length, 1);
   assert.equal(lines[0].arabic_text, phrase);
   assert.equal(lines[0].translation_group_line_count, 1);
+});
+
+
+test('all Thaqalayn readings retain one recitation line per source-defined group', () => {
+  for (const collection of ['duas', 'ziyarats']) {
+    const catalogue = readJson('data/' + collection + '/manifest.json');
+    for (const entry of catalogue.texts.filter(item => item.source?.provider === 'Thaqalayn public pages')) {
+      assert.equal(entry.recitationLineCount, entry.sourceRecordCount, entry.id + ' must preserve Thaqalayn source groups');
+    }
+  }
 });
