@@ -17,4 +17,4 @@ This file is the canonical trigger and documentation for regenerating offline re
 - Dua Tawassul: Duas.org phrase rows.
 - Hadith al-Kisa: the user-selected Duas.org page and its phrase rows.
 
-The reading builder and regression tests enforce this policy. After changing the policy, the GitHub Actions workflow regenerates both Dua and Ziyarat chunks and runs the full test suite.
+The reading builder and regression tests enforce this policy. After changing the policy, the GitHub Actions workflow regenerates both Dua and Ziyarat chunks and runs the full test suite. It uses the repository's existing npm-install convention (there is no npm lockfile).
