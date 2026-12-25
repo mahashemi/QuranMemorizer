@@ -77,7 +77,8 @@
         "provider": "Thaqalayn public pages",
         "sourceDataset": "adeeb10abbas/shia-library-json",
         "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
-        "crossReference": "https://bythedawn.com/karbala/ziyarat-ashura"
+        "crossReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html",
+        "editorialReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html"
       },
       "sourceStatus": "imported-review-required",
       "sourcePairCount": 140,
