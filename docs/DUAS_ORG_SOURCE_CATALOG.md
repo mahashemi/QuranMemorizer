@@ -16,11 +16,11 @@ Duas.org explicitly asks reusers to extend due credit. Preserve a source link an
 | Duas | dua-jawshan-kabir | https://www.duas.org/mobile/ramadan-dua-jawshan-kabeer.html |
 | Duas | dua-alqama | https://www.duas.org/alqama.htm (Dua Alqama / Safwan) |
 | Duas | dua-tawassul | https://www.duas.org/tawassul.htm; https://www.duas.org/ppt/Dua_Tawassul_Eng_Urdu_Hindi.pdf |
-| Duas | hadith-al-kisa | https://www.duas.org/hadis-kisa-desktop.htm; https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf |
+| Duas | hadith-al-kisa | https://www.duas.org/hadis-e-kisa.html; https://www.duas.org/ppt/hadis-e-kisa.htm; https://www.duas.org/pdfs/hadiskisa.pdf |
 | Duas | sahifa-sajjadiya | https://www.duas.org/sajjadiya/sajjadiya-desktop-index.htm; individual supplications are linked from the index |
 | Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm; https://www.duas.org/pdfs/ziarat%20nahiya2.pdf |
 | Ziyarats | ziyarat-ashura | https://www.duas.org/ashura/z_ashura.htm; https://www.duas.org/ereaderpdfs/ziarat_ashura3.pdf |
-| Ziyarats | ziyarat-alqama | https://bythedawn.com/karbala/ziyarat-ashura (Alqama ibn Muhammad al-Hadrami's narration context; the app currently uses the Thaqalayn Ziyarat Ashura edition and exact edition equivalence is unverified) |
+| Ziyarats | ziyarat-alqama | https://www.duas.org/ziyarat-imam-hussain-ashura.html (Ziyarat Ashura with Alqama narration context and phrase-level Arabic/transliteration/English); https://bythedawn.com/karbala/ziyarat-ashura (additional narration context) |
 | Ziyarats | ziyarat-jamia-kabira | https://www.duas.org/ziyarat-jamia-kabira.html |
 
 ## Related indexes
@@ -80,10 +80,10 @@ The importer intentionally checks the Duas.org HTML phrase counts and the two sp
 
 ## Additional source notes — 2026-12-25
 
-- **Dua Tawassul:** Arabic and English source edition: [Duas.org](https://www.duas.org/tawassul.htm). The multilingual PDF includes Urdu and transliteration; the app currently omits those fields until their complete phrase alignment is independently checked. The source's attribution/history notes are preserved in the source JSON.
-- **Hadith al-Kisa:** Arabic and English source edition: [Duas.org](https://www.duas.org/hadis-kisa-desktop.htm). The page identifies the narration as transmitted from Jabir ibn Abd Allah al-Ansari, who heard Lady Fatimah al-Zahra (a). The multilingual PDF includes Urdu and transliteration; these remain pending phrase alignment in the app.
-- **Ziyarat Alqama:** The app label refers to [Ziyarat Ashura as narrated by Alqama ibn Muhammad al-Hadrami](https://bythedawn.com/karbala/ziyarat-ashura). Its recitation text is reused from the [Thaqalayn CC0 dataset](https://github.com/adeeb10abbas/shia-library-json); it is not the separate Dua Alqama (Safwan) and is not presented as a distinct textual recension.
-- All three additions remain review-required. The app must not label them verified until Arabic, tashkeel, punctuation, translations and source variants have been checked by a qualified reviewer.
+- **Dua Tawassul:** Arabic, transliteration and English phrase boundaries: [Duas.org Tawassul page](https://www.duas.org/tawassul.htm) and [Duas.org phrase-by-phrase PDF](https://www.duas.org/ereaderpdfs/Tawassul.pdf). The multilingual PDF includes Urdu; the app currently omits Urdu until complete phrase alignment is independently checked. The source's attribution/history notes are preserved in the source JSON.
+- **Hadith al-Kisa:** Use the user-specified [Duas.org Hadith al-Kisa page](https://www.duas.org/hadis-e-kisa.html), alongside the [readable Duas.org presentation](https://www.duas.org/ppt/hadis-e-kisa.htm) and [Arabic/English PDF](https://www.duas.org/pdfs/hadiskisa.pdf). The narration is introduced through Jabir ibn Abd Allah al-Ansari, who heard Lady Fatimah al-Zahra (a). Urdu and transliteration remain pending phrase alignment in the app.
+- **Ziyarat Alqama:** The app label refers to [Ziyarat Ashura as presented by Duas.org](https://www.duas.org/ziyarat-imam-hussain-ashura.html), whose introductory narration identifies Alqama ibn Muhammad al-Hadrami. The current recitation text is still reused from the [Thaqalayn CC0 dataset](https://github.com/adeeb10abbas/shia-library-json) pending a complete phrase-by-phrase comparison with Duas.org. It is not the separate Dua Alqama (Safwan), and the app must not imply a verified second recension.
+- These readings remain review-required. The source URL updates in this catalogue do not by themselves mean the generated chunks have been fully realigned. Compare every Arabic phrase, tashkeel, punctuation mark, transliteration and English meaning with the cited Duas.org pages, regenerate chunks from canonical source JSON, and keep the Dua Alqama (Safwan) and Ziyarat Alqama identities distinct before closing source-alignment issue #52.
 
 
 ## Merge / deployment status — 2026-12-25
