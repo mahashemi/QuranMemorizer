@@ -38,7 +38,7 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 
 
 test('Persian floral ornaments are used only as restrained home-page framing', () => {
-  for (const asset of ['persian-corner-tl.svg', 'persian-corner-tr.svg', 'persian-corner-bl.svg', 'persian-corner-br.svg', 'persian-floral-divider.svg']) {
+  for (const asset of ['safavid-floral-corner-tl.svg', 'safavid-floral-corner-tr.svg', 'safavid-floral-corner-bl.svg', 'safavid-floral-corner-br.svg', 'persian-floral-divider.svg']) {
     assert.ok(theme.includes(asset), 'missing Persian vector asset reference: ' + asset);
   }
   assert.ok(theme.includes('body:not(.reader-active) .home-page::after { content: none; display: none; }'));
