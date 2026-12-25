@@ -25,7 +25,7 @@ for (const item of cases) {
     assert.equal(manifest.id, item.id);
     assert.equal(manifest.kind, item.kind);
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
-    assert.equal(manifest.sourceRecordCount, source.records.length);
+    assert.equal(manifest.recordCount, source.records.length);
     const importedPhraseRows = source.records.every(record => record.preserve_source_line_breaks === true);
     if (importedPhraseRows) {
       assert.ok(manifest.recordCount >= item.minimumSourceRecords, item.id + ' should preserve the Duas.org phrase-level line count');
