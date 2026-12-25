@@ -31,6 +31,21 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Inspect the Duas.org Ziyarat Ashura phrase PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          curl -fsSL "https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf" -o /tmp/duas-ziyarat-ashura.pdf
+          pdftotext -layout -enc UTF-8 /tmp/duas-ziyarat-ashura.pdf /tmp/duas-ziyarat-ashura.txt
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const pages = readFileSync('/tmp/duas-ziyarat-ashura.txt', 'utf8').split('\\f');
+          console.log('PDF page count:', pages.length - (pages.at(-1)?.trim() ? 0 : 1));
+          for (const index of [...Array(12).keys()].map(n => n + 4).concat([...Array(22).keys()].map(n => n + 123))) {
+            const lines = (pages[index] || '').split('\\n').map(x => x.trim()).filter(x => /[A-Za-z]/.test(x) && !/Ziy[aá]rah A.?ashura|duas.org|Marhumeen|Sūrat al-Fātiḥah/i.test(x));
+            console.log('PDF PAGE', index, JSON.stringify(lines.slice(-6)));
+          }
+          NODE
       - name: Import phrase-aligned Duas.org source records
         run: npm run import:duas-org
       - name: Rebuild offline reading chunks
