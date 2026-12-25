@@ -61,7 +61,6 @@ const el = {
   ayaList: $('ayaList'), ayaColHead: $('ayaColHead'),
 
   reader: $('reader'),
-  reciterSelect: $('reciterSelect'), reciterSub: $('reciterSub'),
   nowPlaying: $('nowPlaying'),
 
   progress: $('progress'), progressFill: $('progressFill'),
@@ -507,14 +506,11 @@ function buildReciterSelects() {
   const opts = RECITERS.map(r =>
     '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'
   ).join('');
-  el.reciterSelect.innerHTML = opts;
   el.mobileReciterSelect.innerHTML = opts;
   syncReciterUI();
 }
 function syncReciterUI() {
-  el.reciterSelect.value = state.reciter;
   el.mobileReciterSelect.value = state.reciter;
-  el.reciterSub.textContent = currentReciter().name;
 }
 function currentReciter() {
   return RECITERS.find(r => r.id === state.reciter) || RECITERS[0];
@@ -607,23 +603,72 @@ function setRecordingActionButton(button, icon, label) {
   button.dataset.icon = icon;
 }
 
+function getReadingHeaderTitle(reading) {
+  const language = String(document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  if (language === 'ar') return reading.arabicTitle || reading.arabicName || reading.title || reading.englishName || '';
+  return reading.title || reading.englishName || reading.arabicTitle || reading.arabicName || '';
+}
+
+async function downloadCollectionText(reading, button) {
+  if (!reading || !reading.collection || !reading.id) return;
+  const status = el.reader.querySelector('[data-reading-download-status]');
+  button.disabled = true;
+  if (status) status.textContent = 'Preparing the complete reading…';
+  try {
+    for (const chunk of reading.chunks || []) {
+      await ensureCollectionSectionLoaded(reading, chunk.start);
+    }
+    const output = [reading.title || reading.id, ''];
+    for (const line of reading.ayas) {
+      if (!line) continue;
+      output.push(String(line.ayaNum) + '. ' + (line.arabic_text || ''));
+      if (line.translation_group_start !== false) {
+        const translation = line.translation_group || line;
+        if (translation.transliteration) output.push(translation.transliteration);
+        if (translation.english_text) output.push(translation.english_text);
+        if (translation.urdu_text) output.push(translation.urdu_text);
+        if (translation.persian_text) output.push(translation.persian_text);
+      }
+      output.push('');
+    }
+    if (reading.attribution) output.push('Source and attribution', reading.attribution);
+    if (reading.source && reading.source.url) output.push('Source: ' + reading.source.url);
+    const blob = new Blob(['\uFEFF' + output.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = reading.id + '.txt';
+    anchor.hidden = true;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (status) status.textContent = 'Text copy downloaded.';
+    toast('Downloaded ' + (reading.title || reading.id) + ' as a text file.');
+  } catch (error) {
+    if (status) status.textContent = 'Download failed: ' + (error.message || 'unknown error');
+    toast('Reading download failed: ' + (error.message || 'unknown error'));
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function renderSura(restoreScrollTop) {
   const s = getCurrentReading();
   if (!s) return;
   const collectionMode = isCollectionReading();
-  const title = s.title || s.englishName;
-  const arabicTitle = s.arabicTitle || s.arabicName || '';
+  const title = getReadingHeaderTitle(s);
   let sourceUrl = '';
   if (collectionMode && s.source && s.source.url) {
     try { const parsed = new URL(s.source.url); if (parsed.protocol === 'https:') sourceUrl = parsed.href; } catch (_) {}
   }
   let html = '<div class="sura-heading">' +
     (collectionMode ? '<button type="button" class="reader-back-catalog" data-back-catalog>← Back to ' + (state.activeCollection === 'duas' ? 'Duas' : 'Ziyarats') + '</button>' : '') +
-    '<h1>' + (collectionMode ? esc(title) : s.number + '. ' + esc(title)) + '</h1>' +
-    '<div class="ar-name" dir="rtl">' + esc(arabicTitle) + '</div>' +
-    '<div class="meta">' + s.ayaCount + (collectionMode ? ' recitation lines' : ' ayat') + '</div>' +
+    '<div class="reader-heading-row"><h1>' + esc(title) + '</h1>' +
+    (collectionMode ? '<button type="button" class="sura-download-btn" data-download-reading title="Download this reading as a text file" aria-label="Download ' + esc(title) + ' as a text file"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></button>' : '<button type="button" class="sura-download-btn" data-download-sura="' + s.number + '" title="Download Surah audio for offline playback" aria-label="Download Surah audio for offline playback"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></button>') +
+    '</div>' +
+    (collectionMode ? '<span class="sura-download-status" data-reading-download-status role="status" aria-live="polite"></span>' : '<span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span>') +
     (collectionMode && (s.attribution || sourceUrl) ? '<details class="reading-attribution"><summary>Source &amp; attribution</summary>' + (s.attribution ? '<p>' + esc(s.attribution) + '</p>' : '') + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc((s.source && s.source.label) || 'Open source') + '</a>' : '') + '</details>' : '') +
-    (collectionMode ? '' : '<div class="sura-download"><button type="button" class="sura-download-btn" data-download-sura="' + s.number + '">Download for offline</button><span class="sura-download-status" data-download-status="' + s.number + '" role="status" aria-live="polite"></span></div>') +
     '</div>';
   let previousTranslationGroup = null;
   let previousVisibleLine = 0;
@@ -698,7 +743,7 @@ function updateAyaUI(scrollReader) {
   if (btn) { btn.classList.add('active'); btn.scrollIntoView({ block: 'nearest' }); }
   markCurrentSura();
   const unit = isCollectionReading() ? 'Line' : 'Aya';
-  const line = (isCollectionReading() ? (s.title || s.englishName) : s.number + '. ' + s.englishName) + '  ·  ' + unit + ' ' + state.aya + ' / ' + s.ayaCount;
+  const line = getReadingHeaderTitle(s) + '  ·  ' + unit + ' ' + state.aya + ' / ' + s.ayaCount;
   el.nowPlaying.textContent = line;
   showMobileHeader();
   updateStatus();
@@ -707,7 +752,7 @@ function updateAyaUI(scrollReader) {
 function showMobileHeader() {
   const s = getCurrentReading();
   if (!s) return;
-  el.mobHdrSura.textContent = s.title || s.englishName;
+  el.mobHdrSura.textContent = getReadingHeaderTitle(s);
   el.mobHdrSub.textContent = (isCollectionReading() ? 'Line ' : 'Aya ') + state.aya + ' of ' + s.ayaCount;
 }
 
@@ -903,20 +948,23 @@ async function saveCachedRecitation(sura, aya, blob) {
 async function downloadSurahAudio(sura, button) {
   const surah = SURA_BY_NUM[sura];
   if (!surah) return;
+  const status = el.reader.querySelector('[data-download-status="' + sura + '"]');
   if (activeSurahDownload) {
     if (activeSurahDownload.sura === sura) {
       activeSurahDownload.cancelled = true;
-      button.textContent = 'Cancelling…';
+      button.setAttribute('aria-label', 'Cancelling Surah audio download');
+      button.title = 'Cancelling download';
+      if (status) status.textContent = 'Cancelling download…';
       return;
     }
     toast('Please wait for the current Surah download to finish or cancel it first.');
     return;
   }
-  const status = el.reader.querySelector('[data-download-status="' + sura + '"]');
   const job = { sura, cancelled: false };
   activeSurahDownload = job;
   button.disabled = false;
-  button.textContent = 'Cancel download';
+  button.setAttribute('aria-label', 'Cancel Surah audio download');
+  button.title = 'Cancel download';
   let completed = 0;
   let bytes = 0;
   try {
@@ -958,7 +1006,8 @@ async function downloadSurahAudio(sura, button) {
     if (activeSurahDownload === job) activeSurahDownload = null;
     if (button.isConnected) {
       button.disabled = false;
-      button.textContent = 'Download for offline';
+      button.setAttribute('aria-label', 'Download Surah audio for offline playback');
+      button.title = 'Download Surah audio for offline playback';
     }
   }
 }
@@ -2664,6 +2713,13 @@ function bindEvents() {
 
   /* --- reader click --- */
   el.reader.addEventListener('click', e => {
+    const readingDownloadButton = e.target.closest('[data-download-reading]');
+    if (readingDownloadButton) {
+      e.preventDefault();
+      e.stopPropagation();
+      downloadCollectionText(state.activeReading, readingDownloadButton);
+      return;
+    }
     const downloadButton = e.target.closest('[data-download-sura]');
     if (downloadButton) {
       e.preventDefault();
@@ -2798,7 +2854,6 @@ function bindEvents() {
   });
 
   /* --- reciter selects --- */
-  el.reciterSelect.addEventListener('change', () => setReciter(el.reciterSelect.value));
   el.mobileReciterSelect.addEventListener('change', () => setReciter(el.mobileReciterSelect.value));
 
   /* --- drawer --- */
