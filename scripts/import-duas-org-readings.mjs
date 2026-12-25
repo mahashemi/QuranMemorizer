@@ -159,9 +159,9 @@ function importParagraphRows($, id, minimum) {
   })).filter(block => block.text);
   const rows = [];
   for (let i = 0; i < blocks.length; i++) {
-    if (blocks[i].tag !== 'p' || !/[\\u0600-\\u06FF]/u.test(blocks[i].text)) continue;
+    if (blocks[i].tag !== 'p' || !/[\u0600-\u06FF]/u.test(blocks[i].text)) continue;
     const transliteration = blocks.slice(i + 1).find(block => block.tag === 'h6');
-    const english = blocks.slice(i + 1).find(block => block.tag === 'p' && !/[\\u0600-\\u06FF]/u.test(block.text));
+    const english = blocks.slice(i + 1).find(block => block.tag === 'p' && !/[\u0600-\u06FF]/u.test(block.text));
     if (transliteration && english) {
       rows.push({ arabic: blocks[i].text, transliteration: transliteration.text, english: english.text });
     }
