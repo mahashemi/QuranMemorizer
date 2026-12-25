@@ -8,10 +8,11 @@
   "source": {
     "provider": "Duas.org",
     "label": "Duas.org — Hadith al-Kisa (Arabic and English)",
-    "url": "https://www.duas.org/hadis-kisa-desktop.htm",
+    "url": "https://www.duas.org/hadis-e-kisa.html",
     "terms_url": "https://www.duas.org/mobile/about-us.html",
     "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
-    "crossReference": "Duas.org — Hadith al-Kisa English/Urdu PDF: https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf"
+    "crossReference": "Duas.org readable presentation: https://www.duas.org/ppt/hadis-e-kisa.htm; English/Arabic PDF: https://www.duas.org/pdfs/hadiskisa.pdf",
+    "editorialReference": "https://www.duas.org/hadis-e-kisa.html"
   },
   "attribution": "Arabic text and a working English rendering based on the Duas.org Hadith al-Kisa edition; which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
   "storageChunkSize": 30,
