@@ -47,7 +47,9 @@ export function splitArabicRecitationLines(arabicText) {
 export function buildRecitationLines(sourceRecords) {
   const output = [];
   sourceRecords.forEach((sourceRecord, sourceIndex) => {
-    const lines = splitArabicRecitationLines(sourceRecord.arabic_text);
+    const lines = sourceRecord.preserve_source_line_breaks
+      ? [String(sourceRecord.arabic_text || '').trim()].filter(Boolean)
+      : splitArabicRecitationLines(sourceRecord.arabic_text);
     if (!lines.length) throw new Error('Source record has no Arabic recitation text: ' + sourceRecord.id);
     const groupId = sourceRecord.id || 'source-' + String(sourceIndex + 1).padStart(3, '0');
     const groupStart = output.length + 1;
