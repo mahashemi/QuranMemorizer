@@ -1,0 +1,54 @@
+name: Refresh requested Duas.org readings
+
+on:
+  push:
+    branches:
+      - feature/dua-source-alignment-persian-ornaments
+    paths:
+      - scripts/import-duas-org-readings.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-source-readings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/dua-source-alignment-persian-ornaments
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Import phrase-aligned Duas.org source records
+        run: npm run import:duas-org
+      - name: Rebuild offline reading chunks
+        run: npm run generate:readings
+      - name: Commit only the four requested readings and their generated chunks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/duas/source/dua-alqama.json \
+            data/duas/source/dua-tawassul.json \
+            data/duas/source/hadith-al-kisa.json \
+            data/ziyarats/source/ziyarat-alqama.json \
+            data/duas/manifest.json \
+            data/ziyarats/manifest.json \
+            data/duas/dua-alqama/ \
+            data/duas/dua-tawassul/ \
+            data/duas/hadith-al-kisa/ \
+            data/ziyarats/ziyarat-alqama/
+          if git diff --cached --quiet; then
+            echo "No source or generated chunk changes."
+            exit 0
+          fi
+          git commit -m "Align requested readings with Duas.org phrase boundaries"
+          git push origin HEAD:feature/dua-source-alignment-persian-ornaments
