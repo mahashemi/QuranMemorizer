@@ -14,12 +14,14 @@ Duas.org explicitly asks reusers to extend due credit. Preserve a source link an
 | Duas | dua-nudba | https://www.duas.org/dua-nudbah.html |
 | Duas | dua-ahad | https://www.duas.org/dua-ahad.html; https://www.duas.org/ereaderpdfs/Ahad2.pdf |
 | Duas | dua-jawshan-kabir | https://www.duas.org/mobile/ramadan-dua-jawshan-kabeer.html |
-| Duas | dua-alqama | https://www.duas.org/alqama.htm |
+| Duas | dua-alqama | https://www.duas.org/alqama.htm (Dua Alqama / Safwan) |
+| Duas | dua-tawassul | https://www.duas.org/tawassul.htm; https://www.duas.org/ppt/Dua_Tawassul_Eng_Urdu_Hindi.pdf |
+| Duas | hadith-al-kisa | https://www.duas.org/hadis-kisa-desktop.htm; https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf |
 | Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm |
 | Duas | sahifa-sajjadiya | https://www.duas.org/sajjadiya/sajjadiya-desktop-index.htm; individual supplications are linked from the index |
 | Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm; https://www.duas.org/pdfs/ziarat%20nahiya2.pdf |
 | Ziyarats | ziyarat-ashura | https://www.duas.org/ashura/z_ashura.htm; https://www.duas.org/ereaderpdfs/ziarat_ashura3.pdf |
-| Ziyarats | ziyarat-alqama | https://www.duas.org/dua-alqama-after-ziyarat-ashura-imam-husain.html |
+| Ziyarats | ziyarat-alqama | https://bythedawn.com/karbala/ziyarat-ashura (Alqama ibn Muhammad al-Hadrami's narration of Ziyarat Ashura; the app entry is a discoverability alias of the standard Ziyarat Ashura text, not a separate recension) |
 | Ziyarats | ziyarat-jamia-kabira | https://www.duas.org/ziyarat-jamia-kabira.html |
 
 ## Related indexes
@@ -36,7 +38,7 @@ Duas.org explicitly asks reusers to extend due credit. Preserve a source link an
 3. Preserve Arabic exactly as published, including diacritics and punctuation. Store transliteration and translation separately when present.
 4. Record the source URL and any edition/translation attribution with each reading.
 5. For Sahifa Sajjadiya, import all supplications and the fifteen Munajat as distinct, named readings; do not create a summary in place of the full text.
-6. Validate source pair counts, first/last passages, sequence continuity, Arabic/transliteration/translation presence, and text continuity against the source before marking a reading complete.
+6. Validate source pair counts where the source exposes aligned pairs, first/last passages, sequence continuity, Arabic and available translation presence, and text continuity against the source before marking a reading complete. Include transliteration only when a complete, aligned source has been checked; never invent it to satisfy a schema.
 7. Do not change any existing Quran JSON files.
 
 
@@ -53,14 +55,14 @@ The following complete source records have been imported to the PR #28 feature b
 
 Source repository commit: `075fe2e9d050bb40bd8147ed516d3592046ebc33`. Each source JSON retains the original source page, CC0 license metadata, source pair range for each recitation record, Arabic, transliteration, and English translation. Review the Arabic, punctuation, translation alignment, and completeness against the linked source pages before marking any reading verified.
 
-Imported on the feature branch: Dua Ahad, Dua Jawshan Kabir, Dua Alqama (191 recitation segments), Ziyarat Nahiya al-Muqaddasa (481 recitation segments), all 54 individually named Sahifa supplications, and all 15 individually named Munajat. The two new readings remain `imported-review-required` pending source-level verification.
+Imported on the feature branch: Dua Ahad, Dua Jawshan Kabir, Dua Alqama (Safwan; 191 recitation segments), Ziyarat Nahiya al-Muqaddasa (481 recitation segments), all 54 individually named Sahifa supplications, and all 15 individually named Munajat. PR #47 additionally imports Dua Tawassul (15 source groups, 83 recitation lines, 3 chunks) and Hadith al-Kisa (16 source groups, 111 recitation lines, 4 chunks) into the Dua library, plus Ziyarat Ashura — Narration of Alqama (74 source records, 174 recitation lines, 6 chunks) into Ziyarats. The Alqama-narration entry is a separately labelled alias of the same Ziyarat Ashura recitation text, not a claim of a different recension. These three entries remain `imported-review-required` pending source-level verification. English is included for the two Duas; Urdu translations and transliteration are available in Duas.org PDFs but have not yet been transcribed and phrase-aligned in the app. No Persian translation is included without a dependable complete edition.
 
 
 ## Reuse terms and editorial caveat
 
 Duas.org states on its [About Us page](https://www.duas.org/mobile/about-us.html) that its content may be freely used and appreciates a reference to the site. The same page warns that Arabic text, punctuation, transliteration and translations may contain errors, and that verifying authenticity or chains of narrators is beyond its scope. The importer preserves this attribution and keeps both new readings review-required.
 
-For Ziyarat Nahiya, the online source separates Arabic, transliteration and English into phrase-level rows. Two split rows were joined to maintain alignment: the English continuation at source pairs 99–100 was appended to the preceding translation, and the Arabic-only continuation at 421–422 was appended to the preceding Arabic phrase (its transliteration and English translation already covered both rows). The final Arabic-only chain-of-transmission note is not part of the recitation and is excluded. This yields 481 repeatable recitation segments covering 483 source phrase rows. Dua Alqama contains 191 aligned phrase rows and is kept as a separate Dua, not appended to Ziyarat Ashura. The catalogue order is explicit: Kumayl (10), Nudba (20), Ahad (30), Jawshan Kabir (40), Alqama (50); Ziyarat Ashura (10), Jamia Kabira (20), and Nahiya (30).
+For Ziyarat Nahiya, the online source separates Arabic, transliteration and English into phrase-level rows. Two split rows were joined to maintain alignment: the English continuation at source pairs 99–100 was appended to the preceding translation, and the Arabic-only continuation at 421–422 was appended to the preceding Arabic phrase (its transliteration and English translation already covered both rows). The final Arabic-only chain-of-transmission note is not part of the recitation and is excluded. This yields 481 repeatable recitation segments covering 483 source phrase rows. Dua Alqama contains 191 aligned phrase rows and is kept as a separate Dua, not appended to Ziyarat Ashura. The catalogue order is explicit: Kumayl (10), Nudba (20), Ahad (30), Tawassul (35), Hadith al-Kisa (36), Jawshan Kabir (40), and Dua Alqama / Safwan (50); Ziyarat Ashura (10), Alqama-narration alias (11), Jamia Kabira (20), and Nahiya (30).
 
 
 ## Reproducing the two phrase imports
@@ -75,3 +77,11 @@ npm test
 ```
 
 The importer intentionally checks the Duas.org HTML phrase counts and the two split-row positions before writing any file. If the source page changes, it stops rather than silently misaligning Arabic, transliteration and English.
+
+
+## Additional source notes — 2026-12-25
+
+- **Dua Tawassul:** Arabic and English source edition: [Duas.org](https://www.duas.org/tawassul.htm). The multilingual PDF includes Urdu and transliteration; the app currently omits those fields until their complete phrase alignment is independently checked. The source's attribution/history notes are preserved in the source JSON.
+- **Hadith al-Kisa:** Arabic and English source edition: [Duas.org](https://www.duas.org/hadis-kisa-desktop.htm). The page identifies the narration as transmitted from Jabir ibn Abd Allah al-Ansari, who heard Lady Fatimah al-Zahra (a). The multilingual PDF includes Urdu and transliteration; these remain pending phrase alignment in the app.
+- **Ziyarat Alqama:** The app label refers to [Ziyarat Ashura as narrated by Alqama ibn Muhammad al-Hadrami](https://bythedawn.com/karbala/ziyarat-ashura). Its recitation text is reused from the [Thaqalayn CC0 dataset](https://github.com/adeeb10abbas/shia-library-json); it is not the separate Dua Alqama (Safwan) and is not presented as a distinct textual recension.
+- All three additions remain review-required. The app must not label them verified until Arabic, tashkeel, punctuation, translations and source variants have been checked by a qualified reviewer.
