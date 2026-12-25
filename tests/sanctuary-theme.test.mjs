@@ -42,9 +42,9 @@ test('rejected corner-vector decoration is not applied to reading surfaces', () 
     assert.ok(theme.includes(asset), 'Persian vector ornament should be referenced: ' + asset);
   }
   for (const selector of ['.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before']) assert.ok(!theme.includes(selector));
-  assert.match(theme, /body:not\\(\\.reader-active\\) \\.home-page::after \\{ content: none/);
+  assert.ok(theme.includes('body:not(.reader-active) .home-page::after { content: none; display: none; }'));
   assert.match(theme, /\.sidebar-top::after, \.topbar::after, \.mobile-header::after/);
-  assert.match(theme, /background: url\\("\\.\\.\/art\/persian-floral-divider\\.svg"\\)/);
+  assert.ok(theme.includes('background: url("../art/persian-floral-divider.svg") center / contain no-repeat;'));
   assert.match(theme, /--sanctuary-green:\s*#0b241d/);
   assert.match(theme, /--sanctuary-line:/);
   assert.ok(theme.includes('.collection-card::after { content: none; }'));
