@@ -41,7 +41,9 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 
 test('Persian geometric SVG ornaments replace right-angle rules and remain behind content', () => {
   assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
-  assert.match(ornament, /<svg[^>]+viewBox=\"0 0 1000 600\"/);\n  assert.equal((ornament.match(/<use href=\"#corner\"/g) || []).length, 4, 'four independently oriented corner motifs are required');\n  assert.match(theme, /background-image:\s*url\("\.\.\/art\/persian-corner-ornament\.svg"\)/);
+  assert.match(ornament, /<svg[^>]+viewBox="0 0 1000 600"/);
+  assert.equal((ornament.match(/<use href="#corner"/g) || []).length, 4, 'four independently oriented corner motifs are required');
+  assert.match(theme, /background-image:\s*url\("\.\.\/art\/persian-corner-ornament\.svg"\)/);
   assert.match(theme, /background-size:\s*100% 100%/);
   assert.match(theme, /border-radius:\s*inherit/);
   assert.match(theme, /pointer-events:\s*none/);
