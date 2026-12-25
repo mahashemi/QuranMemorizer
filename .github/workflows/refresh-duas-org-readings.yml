@@ -35,7 +35,17 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils
-          curl -fsSL "https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf" -o /tmp/duas-ziyarat-ashura.pdf
+          curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf" -o /tmp/duas-ziyarat-ashura.pdf
+          echo "Primary PDF download:"
+          file /tmp/duas-ziyarat-ashura.pdf
+          ls -lh /tmp/duas-ziyarat-ashura.pdf
+          head -c 24 /tmp/duas-ziyarat-ashura.pdf | xxd
+          if ! file /tmp/duas-ziyarat-ashura.pdf | grep -qi 'PDF document'; then
+            curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "https://www.duas.org/ashura/ziyaratashura.pdf" -o /tmp/duas-ziyarat-ashura.pdf
+            echo "Alternate PDF download:"
+            file /tmp/duas-ziyarat-ashura.pdf
+            ls -lh /tmp/duas-ziyarat-ashura.pdf
+          fi
           pdftotext -layout -enc UTF-8 /tmp/duas-ziyarat-ashura.pdf /tmp/duas-ziyarat-ashura.txt
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
