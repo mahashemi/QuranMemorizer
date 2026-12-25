@@ -13,7 +13,7 @@ When multiple Thaqalayn presentations of the same text are available, compare th
 
 ## Current source examples
 
-- Dua Nudba: Thaqalayn.com and the legacy Thaqalayn.net URL both show the same 222 numbered verses; preserve all 222 as separate recitation groups. The previous 158-record app source had merged adjacent source pairs.
+- Dua Nudba: Thaqalayn.com and the legacy Thaqalayn.net URL both show the same 222 numbered verses; preserve all 222 as separate recitation groups. The previous 158-record app source had merged adjacent source pairs. (Regression test: canonical URL is thaqalayn.com.)
 - Ziyarat Ashura and its Alqama-narration catalogue entry: Thaqalayn, 74 source records / 74 recitation groups.
 - Dua Alqama (Safwan): Duas.org phrase rows.
 - Dua Tawassul: Duas.org phrase rows.
