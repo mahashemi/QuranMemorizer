@@ -32,9 +32,20 @@ function rememberedCollectionRoute(collection) {
     return '#/' + COLLECTIONS[collection].kind + '/' + saved.id + '/line/' + Number(saved.section);
   } catch (_) { return null; }
 }
+async function loadSearchCatalogs() {
+  if (!searchCatalogsPromise) {
+    searchCatalogsPromise = Promise.all(['duas', 'ziyarats'].map(async collection =>
+      [collection, validateCatalog(collection, await fetchJson('data/' + collection + '/manifest.json'))]
+    )).then(entries => new Map(entries)).catch(error => {
+      searchCatalogsPromise = null;
+      throw error;
+    });
+  }
+  return searchCatalogsPromise;
+}
 function normalizeSearch(value) {
-  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
-    .replace(/[\\u064B-\\u065F\\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase().trim();
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u064B-\u065F\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase().trim();
 }
 
 const reader = $('#reader');

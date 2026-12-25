@@ -3002,7 +3002,7 @@ window.QuranMemorizerReader = Object.freeze({
   getActiveReading: () => state.activeReading,
   getState: () => ({ collection: state.activeCollection, readingId: state.activeReading && state.activeReading.id, section: state.aya }),
   searchSurahs(query) {
-    const normalize = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[\\u064B-\\u065F\\u0670]/g, '').toLowerCase();
+    const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u064B-\u065F\u0670]/g, '').toLowerCase();
     const q = normalize(query).trim();
     if (!q) return [];
     return SURAS.filter(s => normalize(s.number + ' ' + s.englishName + ' ' + s.arabicName).includes(q))

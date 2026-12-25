@@ -57,7 +57,7 @@ test('library switching resumes the last Dua or Ziyarat reading and line', () =>
 test('landing-page search searches all libraries and opens results directly', () => {
   assert.ok(html.includes('id="homeGlobalSearch"'));
   assert.ok(html.includes('id="homeGlobalSearchResults"'));
-  assert.ok(routes.includes('loadSearchCatalogs'));
+  assert.ok(routes.includes('async function loadSearchCatalogs()'));
   assert.ok(routes.includes('window.QuranMemorizerReader.searchSurahs(query)'));
   assert.ok(routes.includes('data-global-search-result'));
   assert.ok(routes.includes('openSurah(searchResult.dataset.sura, 1)'));
