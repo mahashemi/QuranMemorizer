@@ -259,11 +259,13 @@ async function handleRoute() {
         await window.QuranMemorizerReader.exitCollection();
       }
       // A newer route may arrive while the reader is asynchronously exiting.
-      if (token !== requestToken || location.hash) return;
+      // Exiting a collection may write the saved Qur’an route; clear that expected
+      // synchronization so the explicit Back-to-home action still reaches home.
+      if (token !== requestToken) return;
+      if (location.hash && !/^#\/(?:surah|sura)\/\d+(?:\/(?:ayah|aya)\/\d+)?\/?$/i.test(location.hash)) return;
       document.body.classList.remove('reader-active', 'collection-active', 'collection-reading');
       if (home) home.removeAttribute('aria-hidden');
       setDomain('quran');
-      // exitCollection may synchronize a Qur’an route; home is the empty-hash route.
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     }
     return;
