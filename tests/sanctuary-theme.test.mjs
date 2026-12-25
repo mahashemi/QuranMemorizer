@@ -40,7 +40,12 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 
 test('Persian geometric SVG ornaments replace right-angle rules and remain behind content', () => {
   assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
+  assert.match(theme, /background-image:\s*url\("\.\.\/art\/persian-corner-ornament\.svg"\)/);
+  assert.match(theme, /background-size:\s*100% 100%/);
+  assert.match(theme, /border-radius:\s*inherit/);
   assert.match(theme, /pointer-events:\s*none/);
+  assert.match(theme, /\.collection-card::after \{ content: none; \}/);
+  assert.doesNotMatch(theme.slice(theme.indexOf('/* Persian manuscript geometry')), /linear-gradient\(var\(--sanctuary-gold\), var\(--sanctuary-gold\)\) left top/);
   assert.match(theme, /@media\s*\(max-width:\s*600px\)/);
   assert.match(theme, /@media\s*\(prefers-contrast:\s*more\)/);
   assert.doesNotMatch(theme, /content:\s*["'][^"']*(?:الله|محمد|بسم الله|الحمد لله)/);
