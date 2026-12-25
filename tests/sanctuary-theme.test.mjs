@@ -4,6 +4,7 @@ import test from 'node:test';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const theme = readFileSync(new URL('../static/css/sanctuary-theme.css', import.meta.url), 'utf8');
+const ornament = readFileSync(new URL('../static/art/persian-corner-ornament.svg', import.meta.url), 'utf8');
 
 test('Sanctuary theme loads after the base stylesheet without replacing reader styles', () => {
   const base = html.indexOf('static/css/styles.css');
@@ -40,7 +41,7 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 
 test('Persian geometric SVG ornaments replace right-angle rules and remain behind content', () => {
   assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
-  assert.match(theme, /background-image:\s*url\("\.\.\/art\/persian-corner-ornament\.svg"\)/);
+  assert.match(ornament, /<svg[^>]+viewBox=\"0 0 1000 600\"/);\n  assert.equal((ornament.match(/<use href=\"#corner\"/g) || []).length, 4, 'four independently oriented corner motifs are required');\n  assert.match(theme, /background-image:\s*url\("\.\.\/art\/persian-corner-ornament\.svg"\)/);
   assert.match(theme, /background-size:\s*100% 100%/);
   assert.match(theme, /border-radius:\s*inherit/);
   assert.match(theme, /pointer-events:\s*none/);
