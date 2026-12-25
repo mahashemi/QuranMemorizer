@@ -11,7 +11,8 @@
     "url": "https://www.duas.org/tawassul.htm",
     "terms_url": "https://www.duas.org/mobile/about-us.html",
     "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
-    "crossReference": "Mafatihuljinan — Dua Tawassul: https://mafatihuljinan.org/dua-english/dua-tawassul/"
+    "crossReference": "Duas.org phrase-by-phrase English/Arabic PDF: https://www.duas.org/ereaderpdfs/Tawassul.pdf",
+    "editorialReference": "https://www.duas.org/tawassul.htm"
   },
   "attribution": "Arabic text and a working English rendering based on Duas.org's Dua Tawassul edition; the translation wording is adapted for readability and requires editorial review. The source attributes the supplication to reports from Muhammad ibn Babawayh as cited by al-Majlisi. Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Transliteration and Urdu/Persian translations are not included in this import because phrase-level alignment has not yet been independently verified. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
   "storageChunkSize": 30,
