@@ -150,6 +150,25 @@ function assertAlignedSource(id, arabic, transliteration, english, minimum) {
   }
   return counts;
 }
+function importParagraphRows($, id, minimum) {
+  // Current Duas.org pages render a source phrase as Arabic paragraph,
+  // transliteration heading, then English meaning paragraph.
+  const blocks = $('p, h6').toArray().map(node => ({
+    tag: node.tagName.toLowerCase(),
+    text: normalize($(node).text())
+  })).filter(block => block.text);
+  const rows = [];
+  for (let i = 0; i < blocks.length; i++) {
+    if (blocks[i].tag !== 'p' || !/[\\u0600-\\u06FF]/u.test(blocks[i].text)) continue;
+    const transliteration = blocks.slice(i + 1).find(block => block.tag === 'h6');
+    const english = blocks.slice(i + 1).find(block => block.tag === 'p' && !/[\\u0600-\\u06FF]/u.test(block.text));
+    if (transliteration && english) {
+      rows.push({ arabic: blocks[i].text, transliteration: transliteration.text, english: english.text });
+    }
+  }
+  if (rows.length < minimum) throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
+  return rows;
+}
 function importTableRows($, id, minimum) {
   const rows = [];
   $('tr').each((_, row) => {
@@ -172,11 +191,19 @@ function importTableRows($, id, minimum) {
 async function importTawassul() {
   const url = 'https://www.duas.org/tawassul.htm';
   const $ = await fetchSource(url);
-  const arabic = values($, 'a1');
-  const transliteration = values($, 't2');
-  const english = values($, 't1');
-  const counts = assertAlignedSource('Dua Tawassul', arabic, transliteration, english, 150);
-  const records = arabic.map((text, index) => record(index + 1, text, transliteration[index], english[index], index + 1));
+  let arabic = values($, 'a1');
+  let transliteration = values($, 't2');
+  let english = values($, 't1');
+  let counts;
+  let records;
+  if (arabic.length && arabic.length === transliteration.length && arabic.length === english.length) {
+    counts = assertAlignedSource('Dua Tawassul', arabic, transliteration, english, 150);
+    records = arabic.map((text, index) => record(index + 1, text, transliteration[index], english[index], index + 1));
+  } else {
+    const rows = importParagraphRows($, 'Dua Tawassul', 150);
+    counts = { arabic: rows.length, transliteration: rows.length, english: rows.length };
+    records = rows.map((row, index) => record(index + 1, row.arabic, row.transliteration, row.english, index + 1));
+  }
   return {
     id: 'dua-tawassul', title: 'Dua Tawassul', arabicTitle: 'دُعَاءُ التَّوَسُّل',
     description: 'The supplication of seeking nearness to Allah through the Prophet and the Ahl al-Bayt (عليهم السلام).',
@@ -204,11 +231,17 @@ async function importHadithKisa() {
     try {
       rows = importTableRows(preferred, 'Hadith al-Kisa', 80);
     } catch {
-      // The requested mobile page is authoritative. Its companion readable
-      // presentation is used only when the mobile markup does not expose
-      // aligned phrase columns to the importer.
-      const presentation = await fetchSource('https://www.duas.org/ppt/hadis-e-kisa.htm');
-      rows = importTableRows(presentation, 'Hadith al-Kisa presentation', 80);
+      // The requested mobile page remains the primary editorial reference.
+      // The desktop table is the same Duas.org reading rendered as aligned
+      // Arabic/transliteration/English phrase rows; use it for extraction
+      // only if the mobile page's markup is not machine-readable.
+      try {
+        const desktop = await fetchSource('https://www.duas.org/hadis-kisa-desktop.htm');
+        rows = importTableRows(desktop, 'Hadith al-Kisa desktop table', 80);
+      } catch {
+        const presentation = await fetchSource('https://www.duas.org/ppt/hadis-e-kisa.htm');
+        rows = importParagraphRows(presentation, 'Hadith al-Kisa presentation', 80);
+      }
     }
   }
   if (rows.length < 80 || rows.some(row => !row.arabic || !row.transliteration || !row.english)) {
