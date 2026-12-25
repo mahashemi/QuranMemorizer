@@ -4,6 +4,7 @@ import { load } from 'cheerio';
 const USER_AGENT = 'QuranMemorizer-content-import/1.0 (+https://github.com/mahashemi/QuranMemorizer)';
 const TERMS_URL = 'https://www.duas.org/mobile/about-us.html';
 const sourceTerms = 'Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.';
+// Canonical source importer: keep phrase rows intact so their Arabic, transliteration and meanings stay aligned.
 const sourceCaveat = 'Duas.org notes that errors may exist in Arabic text, punctuation, transliteration and translation, and that verifying authenticity or chains of narrators is beyond its scope. This import therefore remains review-required.';
 const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
 
