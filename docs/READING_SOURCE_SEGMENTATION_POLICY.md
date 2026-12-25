@@ -5,7 +5,7 @@ This file is the canonical trigger and documentation for regenerating offline re
 ## Source-first recitation boundaries
 
 - **Thaqalayn public-page dataset:** each source record is one recitation group. Keep that group intact. Do not apply heuristic conjunction or punctuation splitting to Thaqalayn records.
-- **Duas.org:** preserve its source phrase/line rows, with Arabic, transliteration and English meaning aligned to the same row.
+- **Duas.org:** preserve its source phrase/line rows, with Arabic, transliteration and English meaning aligned to the same row. This also applies to the Duas.org-sourced Nahiya text and Munajat entries.
 - **Other sources:** retain explicit `preserve_source_line_breaks` metadata when supplied; otherwise use the shared conservative recitation-line builder.
 - **Storage chunks:** the 30-record chunk size is only for offline loading. It must never change recitation boundaries.
 
