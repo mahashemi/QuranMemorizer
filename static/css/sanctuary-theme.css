@@ -586,7 +586,7 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 }
 
 /* Landing-page search: one fast entry point for all three reading libraries. */
-.home-global-search { position: relative; width: min(100%, 720px); margin: 24px auto 28px; text-align: left; }
+.home-global-search { position: relative; width: min(100%, 720px); margin: -10px auto 28px; text-align: left; }
 .home-global-search-label { display: block; margin: 0 0 9px 3px; color: #e8cb87; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .home-global-search-input { width: 100%; min-height: 54px; padding: 14px 18px; border: 1px solid rgba(224,196,127,.42); border-radius: 15px; color: #f4efdf; background: rgba(5,24,18,.82); box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.04); font-size: 15px; outline: none; }
 .home-global-search-input::placeholder { color: #aaa991; }
@@ -600,4 +600,4 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 .home-search-result-main small { color: #c9c6b1; font-size: 11px; }
 .home-search-result-domain { flex: 0 0 auto; padding: 4px 8px; border: 1px solid rgba(224,196,127,.22); border-radius: 999px; color: #e8cb87; font-size: 10px; }
 .home-search-message { padding: 14px 12px; color: #d3c9ad; font-size: 13px; }
-@media (max-width: 600px) { .home-global-search { margin: 18px auto 22px; } .home-global-search-input { min-height: 50px; font-size: 14px; } .home-search-result { padding: 10px 9px; } }
+@media (max-width: 600px) { .home-global-search { margin: -6px auto 22px; } .home-global-search-input { min-height: 50px; font-size: 14px; } .home-search-result { padding: 10px 9px; } }
