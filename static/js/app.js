@@ -633,7 +633,7 @@ async function downloadCollectionText(reading, button) {
     }
     if (reading.attribution) output.push('Source and attribution', reading.attribution);
     if (reading.source && reading.source.url) output.push('Source: ' + reading.source.url);
-    const blob = new Blob(['\\uFEFF' + output.join('\\n')], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + output.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -642,7 +642,7 @@ async function downloadCollectionText(reading, button) {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     if (status) status.textContent = 'Text copy downloaded.';
     toast('Downloaded ' + (reading.title || reading.id) + ' as a text file.');
   } catch (error) {
