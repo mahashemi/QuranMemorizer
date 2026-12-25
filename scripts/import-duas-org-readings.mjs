@@ -341,21 +341,23 @@ async function importZiyaratAlqama() {
 const alqama = await importAlqama();
 const tawassul = await importTawassul();
 const kisa = await importHadithKisa();
-const ziyaratAlqama = await importZiyaratAlqama();
+const skipZiyaratAlqama = process.argv.includes('--skip-ziyarat-alqama');
+const ziyaratAlqama = skipZiyaratAlqama ? null : await importZiyaratAlqama();
 const nahiya = await importNahiya();
 await writeFile('data/duas/source/dua-alqama.json', JSON.stringify(alqama, null, 2) + '\n');
 await writeFile('data/duas/source/dua-tawassul.json', JSON.stringify(tawassul, null, 2) + '\n');
 await writeFile('data/duas/source/hadith-al-kisa.json', JSON.stringify(kisa, null, 2) + '\n');
-await writeFile('data/ziyarats/source/ziyarat-alqama.json', JSON.stringify(ziyaratAlqama, null, 2) + '\n');
+if (ziyaratAlqama) await writeFile('data/ziyarats/source/ziyarat-alqama.json', JSON.stringify(ziyaratAlqama, null, 2) + '\n');
 await writeFile('data/ziyarats/source/ziyarat-nahiya.json', JSON.stringify(nahiya, null, 2) + '\n');
 console.log(JSON.stringify({
   imported: [
     { id: alqama.id, records: alqama.records.length, sourcePairs: alqama.sourcePairCount },
     { id: tawassul.id, records: tawassul.records.length, sourcePairs: tawassul.sourcePairCount },
     { id: kisa.id, records: kisa.records.length, sourcePairs: kisa.sourcePairCount },
-    { id: ziyaratAlqama.id, records: ziyaratAlqama.records.length, sourcePairs: ziyaratAlqama.sourcePairCount },
+    ...(ziyaratAlqama ? [{ id: ziyaratAlqama.id, records: ziyaratAlqama.records.length, sourcePairs: ziyaratAlqama.sourcePairCount }] : []),
     { id: nahiya.id, records: nahiya.records.length, sourcePairs: nahiya.sourcePairCount }
   ],
+  skipped: skipZiyaratAlqama ? ['ziyarat-alqama: source markup is image-based; pending safe phrase alignment'] : [],
   termsUrl: TERMS_URL,
   sourceStatus: 'imported-review-required'
 }, null, 2));
