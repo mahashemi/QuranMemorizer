@@ -13,7 +13,7 @@
     "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
     "crossReference": "Duas.org — Hadith al-Kisa English/Urdu PDF: https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf"
   },
-  "attribution": "Arabic text and English translation transcribed from the Duas.org Hadith al-Kisa edition, which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
+  "attribution": "Arabic text and a working English rendering based on the Duas.org Hadith al-Kisa edition; which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
   "storageChunkSize": 30,
   "sourceStatus": "imported-review-required",
   "segmentationMethod": "Complete Arabic source text grouped into natural phrase passages; the shared build pipeline generates fine-grained recitation lines without splitting translation alignment.",
@@ -115,5 +115,6 @@
       "english_text": "Ali, peace be upon him, said, “Then, by Allah, we have won and attained happiness, and so have our followers. They have won and attained happiness in this world and the Hereafter, by the Lord of the Ka'bah.” O Allah, bless Muhammad and the family of Muhammad."
     }
   ],
-  "transliterationStatus": "not-included-pending-aligned-source-review"
+  "transliterationStatus": "not-included-pending-aligned-source-review",
+  "englishTranslationStatus": "working-rendering-review-required"
 }
