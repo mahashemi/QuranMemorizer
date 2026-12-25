@@ -7,7 +7,6 @@ const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.me
 const cases = [
   { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceRecords: 15, lines: 83, sourceUrl: 'https://www.duas.org/tawassul.htm' },
   { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceRecords: 16, lines: 111, sourceUrl: 'https://www.duas.org/hadis-e-kisa.html' },
-  { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceRecords: 191, lines: 191, sourceUrl: 'https://www.duas.org/alqama.htm' },
   { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceRecords: 74, lines: 174, editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html' }
 ];
 
@@ -49,8 +48,18 @@ test('Hadith al-Kisa is an intentional Dua-library exception, not a separate lib
 test('Dua Alqama (Safwan) and Ziyarat Alqama retain separate source identities', () => {
   const duas = readJson('data/duas/manifest.json');
   const ziyarats = readJson('data/ziyarats/manifest.json');
-  assert.ok(duas.texts.some(x => x.id === 'dua-alqama' && /Safwan/.test(x.title)));
-  assert.ok(ziyarats.texts.some(x => x.id === 'ziyarat-alqama' && /Alqama/.test(x.title)));
+  const duaAlqama = duas.texts.find(x => x.id === 'dua-alqama');
+  const ziyaratAlqama = ziyarats.texts.find(x => x.id === 'ziyarat-alqama');
+  assert.ok(duaAlqama && /Safwan/.test(duaAlqama.title));
+  assert.ok(ziyaratAlqama && /Alqama/.test(ziyaratAlqama.title));
+  assert.equal(duaAlqama.source.url, 'https://www.duas.org/alqama.htm');
+  assert.equal(ziyaratAlqama.source.editorialReference, 'https://www.duas.org/ziyarat-imam-hussain-ashura.html');
+  const source = readJson('data/duas/source/dua-alqama.json');
+  const manifest = readJson('data/duas/dua-alqama/manifest.json');
+  assert.equal(source.records.length, 191);
+  assert.equal(manifest.recordCount, 191);
+  assert.equal(source.records[0].source_pair_start, 1);
+  assert.equal(source.records.at(-1).source_pair_end, 191);
 });
 
 
