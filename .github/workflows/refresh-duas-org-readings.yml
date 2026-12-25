@@ -70,7 +70,7 @@ jobs:
           }
           NODE
       - name: Import phrase-aligned Duas.org source records
-        run: npm run import:duas-org
+        run: npm run import:duas-org -- --skip-ziyarat-alqama
       - name: Rebuild offline reading chunks
         run: npm run generate:readings
       - name: Commit only the four requested readings and their generated chunks
