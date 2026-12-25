@@ -11,7 +11,8 @@
     "provider": "Thaqalayn public pages",
     "sourceDataset": "adeeb10abbas/shia-library-json",
     "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
-    "crossReference": "https://bythedawn.com/karbala/ziyarat-ashura"
+    "crossReference": "Duas.org Ziyarat Ashura page with Alqama narration context and phrase-level Arabic/transliteration/English: https://www.duas.org/ziyarat-imam-hussain-ashura.html",
+    "editorialReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html"
   },
   "sourceStatus": "imported-review-required",
   "sourcePairCount": 140,
@@ -1204,5 +1205,5 @@
   ],
   "group": "Karbala visitations",
   "order": 11,
-  "variantNote": "This catalogue entry is labelled for the Alqama narration and uses the Thaqalayn Ziyarat Ashura text. It is not presented as a verified second recension or as an exact match to the By the Dawn edition; compare the source editions before declaring textual equivalence."
+  "variantNote": "This catalogue entry is labelled for the Alqama narration of Ziyarat Ashura. The Duas.org Ziyarat Ashura page is the requested editorial reference for phrase boundaries and English meanings. The current imported text remains the Thaqalayn CC0 edition until a complete phrase-by-phrase comparison is finished; do not treat this metadata update as confirmation of textual equivalence. This is distinct from Dua Alqama (Safwan)."
 }
