@@ -99,7 +99,7 @@ test('all Dua and Ziyarat source records preserve Arabic text and translation gr
   }
 });
 
-test('the Dua catalogue includes all 54 Sahifa supplications, 15 Munajat, Ahad, and Jawshan Kabir', () => {
+test('the Dua catalogue retains its core collections and includes the requested new readings', () => {
   assert.equal(duas.texts.length, 76);
   const sahifa = duas.texts.filter(item => item.group === 'Sahifa Sajjadiya — 54 Supplications');
   const munajat = duas.texts.filter(item => item.group === '15 Munajat');
@@ -123,7 +123,7 @@ test('catalogue order keeps the major Duas and Karbala Ziyarats in a deliberate 
   assert.deepEqual(sortedZiyarats.map(item => item.order), [10, 11, 20, 30]);
 });
 
-test('the current Ziyarat catalogue contains the two imported readings', () => {
+test('the current Ziyarat catalogue contains the standard readings and the Alqama-narration entry', () => {
   assert.equal(ziyarats.texts.length, 4);
   assert.deepEqual(ziyarats.texts.map(item => item.id).sort(), ['ziyarat-alqama', 'ziyarat-ashura', 'ziyarat-jamia-kabira', 'ziyarat-nahiya']);
 });
@@ -171,7 +171,7 @@ test('Nahiya and Alqama source ranges are continuous and recitation segments are
   assert.equal(alqamaManifest.chunks.at(-1).end, 191);
 });
 
-test('all imported source records have non-empty Arabic, transliteration, and English fields', () => {
+test('all imported source records have Arabic and English; transliteration is included only when reliably aligned', () => {
   for (const [collection, manifest] of [['duas', duas], ['ziyarats', ziyarats]]) {
     const sourceDir = new URL('../data/' + collection + '/source/', import.meta.url);
     for (const filename of readdirSync(sourceDir).filter(name => name.endsWith('.json'))) {
