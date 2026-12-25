@@ -24,8 +24,7 @@ test('Sanctuary theme styles home, Quran, collection, and mobile reading surface
   for (const selector of [
     '.home-mode-card', '.sura-heading', '.aya.active', '.player',
     '.collection-card', '.collection-heading', '.aya', '.mobile-domain-nav',
-    '.reader-heading-row', '.sura-heading::after', '.mobile-header::after',
-    '.sidebar-top::after', '.brand:focus-visible'
+    '.reader-heading-row', '.brand:focus-visible', '.home-footer::before'
   ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
   assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
   assert.match(theme, /@media\s*\(max-width:\s*380px\)/);
@@ -38,12 +37,14 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 });
 
 
-test('rejected corner-vector decoration is not applied to reading surfaces', () => {
-  for (const asset of ['persian-corner-tl.svg', 'persian-corner-tr.svg', 'persian-corner-bl.svg', 'persian-corner-br.svg']) {
-    assert.ok(!theme.includes(asset), 'rejected ornament must not be referenced: ' + asset);
+test('Persian floral ornaments are used only as restrained home-page framing', () => {
+  for (const asset of ['safavid-floral-corner-tl.svg', 'safavid-floral-corner-tr.svg', 'safavid-floral-corner-bl.svg', 'safavid-floral-corner-br.svg', 'persian-floral-divider.svg']) {
+    assert.ok(theme.includes(asset), 'missing Persian vector asset reference: ' + asset);
   }
-  for (const selector of ['.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before']) assert.ok(!theme.includes(selector));
-  assert.match(theme, /--sanctuary-green:\s*#0b241d/);
-  assert.match(theme, /--sanctuary-line:/);
+  assert.ok(theme.includes('body:not(.reader-active) .home-page::after { content: none; display: none; }'));
+  assert.ok(theme.includes('.sidebar-top::after, .topbar::after, .mobile-header::after'));
+  assert.ok(theme.includes('background: url("../art/persian-floral-divider.svg") center / contain no-repeat;'));
+  assert.ok(theme.includes('--sanctuary-green: #0b241d'));
+  assert.ok(theme.includes('--sanctuary-line:'));
   assert.ok(theme.includes('.collection-card::after { content: none; }'));
 });
