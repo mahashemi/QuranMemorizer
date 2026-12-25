@@ -17,7 +17,6 @@ Duas.org explicitly asks reusers to extend due credit. Preserve a source link an
 | Duas | dua-alqama | https://www.duas.org/alqama.htm (Dua Alqama / Safwan) |
 | Duas | dua-tawassul | https://www.duas.org/tawassul.htm; https://www.duas.org/ppt/Dua_Tawassul_Eng_Urdu_Hindi.pdf |
 | Duas | hadith-al-kisa | https://www.duas.org/hadis-kisa-desktop.htm; https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf |
-| Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm |
 | Duas | sahifa-sajjadiya | https://www.duas.org/sajjadiya/sajjadiya-desktop-index.htm; individual supplications are linked from the index |
 | Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm; https://www.duas.org/pdfs/ziarat%20nahiya2.pdf |
 | Ziyarats | ziyarat-ashura | https://www.duas.org/ashura/z_ashura.htm; https://www.duas.org/ereaderpdfs/ziarat_ashura3.pdf |
@@ -60,7 +59,7 @@ Imported on the feature branch: Dua Ahad, Dua Jawshan Kabir, Dua Alqama (Safwan;
 
 ## Reuse terms and editorial caveat
 
-Duas.org states on its [About Us page](https://www.duas.org/mobile/about-us.html) that its content may be freely used and appreciates a reference to the site. The same page warns that Arabic text, punctuation, transliteration and translations may contain errors, and that verifying authenticity or chains of narrators is beyond its scope. The importer preserves this attribution and keeps both new readings review-required.
+Duas.org states on its [About Us page](https://www.duas.org/mobile/about-us.html) that its content may be freely used and appreciates a reference to the site. The same page warns that Arabic text, punctuation, transliteration and translations may contain errors, and that verifying authenticity or chains of narrators is beyond its scope. The importer preserves this attribution and keeps all newly imported Duas.org readings review-required until source-level editorial verification is complete.
 
 For Ziyarat Nahiya, the online source separates Arabic, transliteration and English into phrase-level rows. Two split rows were joined to maintain alignment: the English continuation at source pairs 99–100 was appended to the preceding translation, and the Arabic-only continuation at 421–422 was appended to the preceding Arabic phrase (its transliteration and English translation already covered both rows). The final Arabic-only chain-of-transmission note is not part of the recitation and is excluded. This yields 481 repeatable recitation segments covering 483 source phrase rows. Dua Alqama contains 191 aligned phrase rows and is kept as a separate Dua, not appended to Ziyarat Ashura. The catalogue order is explicit: Kumayl (10), Nudba (20), Ahad (30), Tawassul (35), Hadith al-Kisa (36), Jawshan Kabir (40), and Dua Alqama / Safwan (50); Ziyarat Ashura (10), Alqama-narration alias (11), Jamia Kabira (20), and Nahiya (30).
 
