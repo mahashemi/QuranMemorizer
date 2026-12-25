@@ -16,6 +16,26 @@ let activeManifest = null;
 let activeCatalog = null;
 let requestToken = 0;
 const readingManifestCache = new Map();
+const LAST_COLLECTION_ROUTE_PREFIX = 'quranPlayer.lastCollectionRoute.';
+let searchCatalogsPromise = null;
+let globalSearchRequest = 0;
+function rememberCollectionRoute(collection, id, section) {
+  if (!COLLECTIONS[collection] || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(id || '')) ||
+      !Number.isSafeInteger(Number(section)) || Number(section) < 1) return;
+  try { localStorage.setItem(LAST_COLLECTION_ROUTE_PREFIX + collection, JSON.stringify({ id: String(id), section: Number(section) })); } catch (_) {}
+}
+function rememberedCollectionRoute(collection) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAST_COLLECTION_ROUTE_PREFIX + collection) || 'null');
+    if (!saved || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(saved.id || '')) ||
+        !Number.isSafeInteger(Number(saved.section)) || Number(saved.section) < 1) return null;
+    return '#/' + COLLECTIONS[collection].kind + '/' + saved.id + '/line/' + Number(saved.section);
+  } catch (_) { return null; }
+}
+function normalizeSearch(value) {
+  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\\u064B-\\u065F\\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase().trim();
+}
 
 const reader = $('#reader');
 const topbar = $('.topbar');
@@ -205,6 +225,7 @@ async function openText(collection, id, section = 1, legacy = false) {
     const targetLine = legacy && Array.isArray(manifest.sourceGroups) && manifest.sourceGroups[section - 1]
       ? manifest.sourceGroups[section - 1].lineStart
       : section;
+    rememberCollectionRoute(collection, id, targetLine);
     await window.QuranMemorizerReader.openCollection(collection, id, targetLine, textMeta, activeCatalog, manifest);
   } catch (error) {
     if (token !== requestToken) return;
@@ -256,20 +277,31 @@ async function handleRoute() {
 domainNavs.forEach(container => container.addEventListener('click', async event => {
   const button = event.target.closest('[data-domain]');
   if (!button) return;
-  if (button.dataset.domain === 'quran') {
+  const domain = button.dataset.domain;
+  if (domain === 'quran') {
     const token = ++requestToken;
     await window.QuranMemorizerReader.exitCollection();
     if (token !== requestToken) return;
     setDomain('quran');
-  } else {
-    const next = '#/' + button.dataset.domain;
-    if (location.hash !== next) location.hash = next;
+    return;
   }
+  const next = rememberedCollectionRoute(domain) || '#/' + domain;
+  if (location.hash !== next) location.hash = next;
 }));
 document.addEventListener('click', async event => {
+  const searchResult = event.target.closest('[data-global-search-result]');
+  if (searchResult) {
+    if (globalSearchInput) globalSearchInput.blur();
+    if (globalSearchResults) globalSearchResults.hidden = true;
+    const domain = searchResult.dataset.resultDomain;
+    if (domain === 'quran') await window.QuranMemorizerReader.openSurah(searchResult.dataset.sura, 1);
+    else writeRoute(domain, searchResult.dataset.readingId, 1);
+    return;
+  }
   const homeButton = event.target.closest('[data-open-domain]');
   if (homeButton) {
     if (homeButton.dataset.openDomain === 'quran') {
+      if (await window.QuranMemorizerReader.resumeQuran()) return;
       const welcome = $('#homeWelcome');
       const picker = $('#homeSuraPicker');
       if (welcome) welcome.hidden = true;
@@ -279,7 +311,8 @@ document.addEventListener('click', async event => {
       $('#homePage')?.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const next = '#/' + homeButton.dataset.openDomain;
+    const domain = homeButton.dataset.openDomain;
+    const next = rememberedCollectionRoute(domain) || '#/' + domain;
     if (location.hash !== next) location.hash = next;
     return;
   }
@@ -297,6 +330,47 @@ document.addEventListener('click', async event => {
     if (location.hash) location.hash = '';
   }
 });
+const globalSearchInput = $('#homeGlobalSearch');
+const globalSearchResults = $('#homeGlobalSearchResults');
+async function renderGlobalSearch(query) {
+  const token = ++globalSearchRequest;
+  const q = normalizeSearch(query);
+  if (!globalSearchResults) return;
+  if (!q) { globalSearchResults.hidden = true; globalSearchResults.replaceChildren(); return; }
+  globalSearchResults.hidden = false;
+  globalSearchResults.innerHTML = '<div class="home-search-message">Searching all libraries…</div>';
+  try {
+    const catalogs = await loadSearchCatalogs();
+    if (token !== globalSearchRequest) return;
+    const matches = [];
+    window.QuranMemorizerReader.searchSurahs(query).forEach(item =>
+      matches.push({ domain: 'quran', title: item.title, subtitle: item.arabicTitle + ' · ' + item.detail, number: item.number })
+    );
+    for (const collection of ['duas', 'ziyarats']) {
+      const config = COLLECTIONS[collection];
+      for (const item of orderedTexts(catalogs.get(collection))) {
+        const haystack = normalizeSearch([item.title, item.arabicTitle, item.description, item.group, item.id].join(' '));
+        if (haystack.includes(q)) matches.push({ domain: collection, title: item.title, subtitle: config.title.slice(0, -1) + (item.arabicTitle ? ' · ' + item.arabicTitle : ''), id: item.id });
+      }
+    }
+    const shown = matches.slice(0, 12);
+    if (!shown.length) {
+      globalSearchResults.innerHTML = '<div class="home-search-message">No matching Surah, Dua, or Ziyarat found.</div>';
+      return;
+    }
+    globalSearchResults.innerHTML = shown.map(item =>
+      '<button type="button" class="home-search-result" role="option" data-global-search-result data-result-domain="' + item.domain + '" ' +
+      (item.domain === 'quran' ? 'data-sura="' + item.number + '"' : 'data-reading-id="' + esc(item.id) + '"') + '>' +
+      '<span class="home-search-result-main"><strong>' + esc(item.title) + '</strong><small>' + esc(item.subtitle) + '</small></span>' +
+      '<span class="home-search-result-domain">' + esc(item.domain === 'quran' ? 'Qur’an' : item.domain === 'duas' ? 'Dua' : 'Ziyarat') + '</span></button>'
+    ).join('');
+  } catch (error) {
+    if (token !== globalSearchRequest) return;
+    globalSearchResults.innerHTML = '<div class="home-search-message">Search could not be loaded. Please try again.</div>';
+    console.warn('Global reading search failed.', error);
+  }
+}
+if (globalSearchInput) globalSearchInput.addEventListener('input', () => renderGlobalSearch(globalSearchInput.value));
 window.addEventListener('hashchange', handleRoute);
 async function resolveRecordingIdentity(collection, readingId, section) {
   const config = COLLECTIONS[collection];

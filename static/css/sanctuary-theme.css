@@ -585,70 +585,19 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
   .sura-heading { padding: 10px 11px; }
 }
 
-
-/* Persian manuscript geometry: four independent, proportion-preserving vector corners. */
-.aya, .collection-record, .collection-card,
-.sura-heading, .collection-heading, .collection-reading-heading,
-.topbar, .mobile-header, .sidebar-top {
-  position: relative;
-  isolation: isolate;
-}
-.aya::before, .collection-record::before, .collection-card::before,
-.sura-heading::before, .collection-heading::before, .collection-reading-heading::before,
-.topbar::before, .mobile-header::before, .sidebar-top::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  display: block;
-  width: auto;
-  height: auto;
-  margin: 0;
-  color: transparent;
-  font-size: 0;
-  letter-spacing: 0;
-  border-radius: inherit;
-  background-image:
-    url("../art/persian-corner-tl.svg"),
-    url("../art/persian-corner-tr.svg"),
-    url("../art/persian-corner-bl.svg"),
-    url("../art/persian-corner-br.svg");
-  background-position: left top, right top, left bottom, right bottom;
-  background-repeat: no-repeat;
-  background-size: clamp(74px, 12vw, 144px) clamp(74px, 12vw, 144px);
-  opacity: .78;
-}
-.aya::before { opacity: .66; }
-.collection-record::before, .collection-card::before { opacity: .74; }
-.sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
-  opacity: .52;
-}
-.topbar::before, .mobile-header::before, .sidebar-top::before { opacity: .32; }
-.aya > *, .collection-record > *, .collection-card > *,
-.sura-heading > *, .collection-heading > *, .collection-reading-heading > *,
-.topbar > *, .mobile-header > *, .sidebar-top > * {
-  position: relative;
-  z-index: 1;
-}
-/* The previous inner rectangle competed with the ornament and is intentionally removed. */
-.collection-card::after { content: none; }
-@media (max-width: 900px) {
-  .aya::before, .collection-record::before, .collection-card::before { opacity: .58; }
-  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before { opacity: .42; }
-  .topbar::before, .mobile-header::before, .sidebar-top::before { opacity: .24; }
-}
-@media (max-width: 430px) {
-  .aya::before, .collection-record::before, .collection-card::before { opacity: .48; }
-  .aya::before, .collection-record::before, .collection-card::before,
-  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before,
-  .topbar::before, .mobile-header::before, .sidebar-top::before {
-    background-size: 74px 74px;
-  }
-}
-@media (prefers-contrast: more) {
-  .aya::before, .collection-record::before, .collection-card::before,
-  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
-    opacity: .95;
-  }
-}
+/* Landing-page search: one fast entry point for all three reading libraries. */
+.home-global-search { position: relative; width: min(100%, 720px); margin: 24px auto 28px; text-align: left; }
+.home-global-search-label { display: block; margin: 0 0 9px 3px; color: #e8cb87; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.home-global-search-input { width: 100%; min-height: 54px; padding: 14px 18px; border: 1px solid rgba(224,196,127,.42); border-radius: 15px; color: #f4efdf; background: rgba(5,24,18,.82); box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.04); font-size: 15px; outline: none; }
+.home-global-search-input::placeholder { color: #aaa991; }
+.home-global-search-input:focus { border-color: #e8cb87; box-shadow: 0 0 0 3px rgba(224,196,127,.12), 0 12px 30px rgba(0,0,0,.18); }
+.home-global-search-results { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0; max-height: min(55vh, 430px); overflow-y: auto; padding: 7px; border: 1px solid rgba(224,196,127,.32); border-radius: 15px; background: #0b241d; box-shadow: 0 20px 55px rgba(0,0,0,.42); }
+.home-search-result { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; color: #f4ead5; text-align: left; cursor: pointer; }
+.home-search-result + .home-search-result { border-top: 1px solid rgba(224,196,127,.10); }
+.home-search-result:hover, .home-search-result:focus-visible { background: rgba(224,196,127,.12); outline: none; }
+.home-search-result-main { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.home-search-result-main strong { font-size: 14px; font-weight: 650; }
+.home-search-result-main small { color: #c9c6b1; font-size: 11px; }
+.home-search-result-domain { flex: 0 0 auto; padding: 4px 8px; border: 1px solid rgba(224,196,127,.22); border-radius: 999px; color: #e8cb87; font-size: 10px; }
+.home-search-message { padding: 14px 12px; color: #d3c9ad; font-size: 13px; }
+@media (max-width: 600px) { .home-global-search { margin: 18px auto 22px; } .home-global-search-input { min-height: 50px; font-size: 14px; } .home-search-result { padding: 10px 9px; } }
