@@ -176,7 +176,8 @@ export function buildReadingCollection(rootDir, collection) {
     const chunkSize = source.storageChunkSize ?? DEFAULT_STORAGE_CHUNK_SIZE;
     // Thaqalayn's structured records are already meaningful source-defined recitation groups.
     // Do not heuristically split them again; Duas.org phrase rows use their explicit preservation flag.
-    const preserveSourceGroups = source.source?.provider === 'Thaqalayn public pages';
+    const sourceProvider = source.source?.provider || source.source?.label || '';
+    const preserveSourceGroups = /^(Thaqalayn public pages|Duas\\.org)/u.test(sourceProvider);
     const readerRecords = buildRecitationLines(source.records, { preserveSourceGroups });
     const sourceGroups = source.records.map((record, index) => ({
       id: record.id || 'source-' + String(index + 1).padStart(3, '0'),
