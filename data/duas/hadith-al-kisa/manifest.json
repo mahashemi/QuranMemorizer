@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "id": "hadith-al-kisa",
+  "title": "Hadith al-Kisa (Hadith-e-Kisa)",
+  "kind": "dua",
+  "recordCount": 111,
+  "chunkSize": 30,
+  "chunks": [
+    {
+      "start": 1,
+      "end": 30,
+      "file": "segments_001_030.json"
+    },
+    {
+      "start": 31,
+      "end": 60,
+      "file": "segments_031_060.json"
+    },
+    {
+      "start": 61,
+      "end": 90,
+      "file": "segments_061_090.json"
+    },
+    {
+      "start": 91,
+      "end": 111,
+      "file": "segments_091_111.json"
+    }
+  ],
+  "sourceRecordCount": 16,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 4,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 5,
+      "lineEnd": 7,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 8,
+      "lineEnd": 13,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 14,
+      "lineEnd": 17,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 18,
+      "lineEnd": 25,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-006",
+      "sourceSequence": 6,
+      "lineStart": 26,
+      "lineEnd": 29,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-007",
+      "sourceSequence": 7,
+      "lineStart": 30,
+      "lineEnd": 35,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-008",
+      "sourceSequence": 8,
+      "lineStart": 36,
+      "lineEnd": 43,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-009",
+      "sourceSequence": 9,
+      "lineStart": 44,
+      "lineEnd": 53,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-010",
+      "sourceSequence": 10,
+      "lineStart": 54,
+      "lineEnd": 65,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-011",
+      "sourceSequence": 11,
+      "lineStart": 66,
+      "lineEnd": 70,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-012",
+      "sourceSequence": 12,
+      "lineStart": 71,
+      "lineEnd": 84,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-013",
+      "sourceSequence": 13,
+      "lineStart": 85,
+      "lineEnd": 86,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-014",
+      "sourceSequence": 14,
+      "lineStart": 87,
+      "lineEnd": 93,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-015",
+      "sourceSequence": 15,
+      "lineStart": 94,
+      "lineEnd": 105,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    },
+    {
+      "id": "passage-016",
+      "sourceSequence": 16,
+      "lineStart": 106,
+      "lineEnd": 111,
+      "sourcePairStart": null,
+      "sourcePairEnd": null
+    }
+  ]
+}
