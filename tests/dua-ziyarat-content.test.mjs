@@ -7,8 +7,8 @@ const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.me
 const cases = [
   { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191 },
   { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150 },
-  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 74, expectPhraseGroupIdentity: false },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 80 }
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80 },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectPhraseGroupIdentity: false }
 ];
 
 for (const item of cases) {
