@@ -17,7 +17,6 @@
   "storageChunkSize": 30,
   "sourceStatus": "imported-review-required",
   "segmentationMethod": "Complete Arabic source text grouped into natural phrase passages; the shared build pipeline generates fine-grained recitation lines without splitting translation alignment.",
-  "sourcePairCount": 15,
   "records": [
     {
       "id": "passage-001",
