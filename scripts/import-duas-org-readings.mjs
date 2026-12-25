@@ -150,6 +150,32 @@ function assertAlignedSource(id, arabic, transliteration, english, minimum) {
   }
   return counts;
 }
+function importStackedRows($, id, minimum) {
+  // Duas.org's responsive pages put Arabic as text between h6 blocks;
+  // each following h6 contains an italic transliteration and English meaning.
+  const firstTransliteration = $('i').filter((_, node) => /[a-z]{3}/i.test($(node).text())).first();
+  if (!firstTransliteration.length) throw new Error(id + ' has no transliteration phrase nodes.');
+  const container = firstTransliteration.parent().parent();
+  const rows = [];
+  let pendingArabic = '';
+  for (const node of container.contents().toArray()) {
+    if (node.type === 'text') {
+      const value = normalize(node.data);
+      if (/[\\u0600-\\u06FF]/u.test(value)) pendingArabic = normalize(pendingArabic + ' ' + value);
+      continue;
+    }
+    if (node.tagName?.toLowerCase() !== 'h6') continue;
+    const transliteration = normalize($(node).find('i').first().text());
+    if (!transliteration || !pendingArabic) continue;
+    const english = normalize($(node).clone().find('i').remove().end().text());
+    if (english) {
+      rows.push({ arabic: pendingArabic, transliteration, english });
+      pendingArabic = '';
+    }
+  }
+  if (rows.length < minimum) throw new Error(id + ' stacked phrase parser found too few aligned rows: ' + rows.length);
+  return rows;
+}
 function importParagraphRows($, id, minimum) {
   // Current Duas.org pages render a source phrase as Arabic paragraph,
   // transliteration heading, then English meaning paragraph.
@@ -222,7 +248,7 @@ async function importTawassul() {
     counts = assertAlignedSource('Dua Tawassul', arabic, transliteration, english, 150);
     records = arabic.map((text, index) => record(index + 1, text, transliteration[index], english[index], index + 1));
   } else {
-    const rows = importParagraphRows($, 'Dua Tawassul', 150);
+    const rows = importStackedRows($, 'Dua Tawassul', 150);
     counts = { arabic: rows.length, transliteration: rows.length, english: rows.length };
     records = rows.map((row, index) => record(index + 1, row.arabic, row.transliteration, row.english, index + 1));
   }
@@ -295,7 +321,11 @@ async function importZiyaratAlqama() {
     try {
       rows = importTableRows($, 'Ziyarat Ashura / Alqama', 80);
     } catch {
-      rows = importParagraphRows($, 'Ziyarat Ashura / Alqama', 80);
+      try {
+        rows = importStackedRows($, 'Ziyarat Ashura / Alqama', 80);
+      } catch {
+        rows = importParagraphRows($, 'Ziyarat Ashura / Alqama', 80);
+      }
     }
     arabic = rows.map(row => row.arabic);
     transliteration = rows.map(row => row.transliteration);
