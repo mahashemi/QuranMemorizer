@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
@@ -47,4 +48,17 @@ test('Ziyarat Alqama is not confused with Dua Alqama (Safwan)', () => {
   const ziyarats = readJson('data/ziyarats/manifest.json');
   assert.ok(duas.texts.some(x => x.id === 'dua-alqama' && /Safwan/.test(x.title)));
   assert.ok(ziyarats.texts.some(x => x.id === 'ziyarat-alqama' && /Alqama/.test(x.title)));
+});
+
+
+test('offline recitation chunks exactly match the shared line-generation pipeline', () => {
+  for (const item of cases) {
+    const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
+    const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
+    const expected = buildRecitationLines(source.records);
+    const actual = manifest.chunks.flatMap(chunk =>
+      readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file)
+    );
+    assert.deepEqual(actual, expected, item.id + ' generated chunks diverge from the shared builder');
+  }
 });
