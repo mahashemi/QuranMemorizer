@@ -2,7 +2,7 @@
 
 Primary cross-check and discovery catalogue for the Dua and Ziyarat reading library: https://www.duas.org/
 
-Some complete texts currently imported into the feature branch use the structured [Thaqalayn public-page dataset](https://github.com/adeeb10abbas/shia-library-json), which declares CC0 1.0 Universal. Its source URLs point to individual Thaqalayn public pages. Preserve both the exact source-page URL and the dataset license/provenance in every imported reading. Do not assume that a source import has been independently verified against a printed edition.
+The library follows a source-first segmentation rule: when a reading is sourced from the structured [Thaqalayn public-page dataset](https://github.com/adeeb10abbas/shia-library-json) (CC0 1.0 Universal), preserve each Thaqalayn source record as one recitation group and do not heuristically split it. When a reading is sourced from Duas.org, preserve its own phrase/line boundaries and keep Arabic, transliteration and meaning aligned to those rows. Preserve the exact source-page URL and provenance on every reading. A source import is not, by itself, independent scholarly verification against a printed edition.
 
 Duas.org explicitly asks reusers to extend due credit. Preserve a source link and attribution on every imported reading. Keep source text, transliteration, and translation as separate fields; never silently normalize or rewrite the Arabic source. Record edition/variant notes when multiple versions are offered.
 
@@ -20,7 +20,7 @@ Duas.org explicitly asks reusers to extend due credit. Preserve a source link an
 | Duas | sahifa-sajjadiya | https://www.duas.org/sajjadiya/sajjadiya-desktop-index.htm; individual supplications are linked from the index |
 | Ziyarats | ziyarat-nahiya | https://www.duas.org/ziaratnahiya.htm; https://www.duas.org/pdfs/ziarat%20nahiya2.pdf |
 | Ziyarats | ziyarat-ashura | https://www.duas.org/ashura/z_ashura.htm; https://www.duas.org/ereaderpdfs/ziarat_ashura3.pdf |
-| Ziyarats | ziyarat-alqama | https://www.duas.org/ziyarat-imam-hussain-ashura.html (Alqama narration context); https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf (scanned phrase-by-phrase Arabic/transliteration/English presentation); https://bythedawn.com/karbala/ziyarat-ashura (additional narration context). **Not yet aligned:** spot-checking shows an opening-sequence variant difference from the current Thaqalayn text; do not claim equivalence until manually reconciled. 
+| Ziyarats | ziyarat-alqama | https://thaqalayn.net/duas/ziyarat-ashura (selected text and source-defined phrase groups); https://www.duas.org/ziyarat-imam-hussain-ashura.html (supplementary Alqama narration context). The app deliberately keeps the Thaqalayn edition and its 74 source groups; no edition replacement or OCR transcription is required.
 | Ziyarats | ziyarat-jamia-kabira | https://www.duas.org/ziyarat-jamia-kabira.html |
 
 ## Related indexes
@@ -82,8 +82,9 @@ The importer intentionally checks the Duas.org HTML phrase counts and the two sp
 
 - **Dua Tawassul:** Arabic, transliteration and English phrase boundaries: [Duas.org Tawassul page](https://www.duas.org/tawassul.htm) and [Duas.org phrase-by-phrase PDF](https://www.duas.org/ereaderpdfs/Tawassul.pdf). The multilingual PDF includes Urdu; the app currently omits Urdu until complete phrase alignment is independently checked. The source's attribution/history notes are preserved in the source JSON.
 - **Hadith al-Kisa:** Use the user-specified [Duas.org Hadith al-Kisa page](https://www.duas.org/hadis-e-kisa.html), alongside the [readable Duas.org presentation](https://www.duas.org/ppt/hadis-e-kisa.htm) and [Arabic/English PDF](https://www.duas.org/pdfs/hadiskisa.pdf). The 114 imported phrase rows now keep Arabic, transliteration and English meanings in their correct columns. Urdu remains pending phrase alignment in the app.
-- **Ziyarat Alqama:** The [Duas.org Ziyarat Ashura page](https://www.duas.org/ziyarat-imam-hussain-ashura.html) supplies the Alqama narration context, and its [scanned Arabic/transliteration/English PDF](https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf) is the phrase-level comparison source. A spot-check finds a different opening sequence from the current [Thaqalayn CC0 text](https://github.com/adeeb10abbas/shia-library-json). Keep the current edition attributed to Thaqalayn until the full Duas.org edition is manually transcribed and reconciled; do not treat OCR or the two editions as interchangeable. This is not the separate Dua Alqama (Safwan).
-- Dua Alqama, Dua Tawassul and Hadith al-Kisa have phrase-aligned Duas.org source records and regenerated chunks, but remain review-required. Ziyarat Alqama remains a separate unresolved edition comparison. Issue #52 stays open until the Duas.org Ziyarat text can be reconciled safely and the full source review is complete.
+- **Ziyarat Alqama:** The app uses the [Thaqalayn CC0 Ziyarat Ashura text](https://thaqalayn.net/duas/ziyarat-ashura) and preserves its 74 source-defined recitation groups. The [Duas.org page](https://www.duas.org/ziyarat-imam-hussain-ashura.html) is supplementary narration context only. No replacement with the scanned Duas.org edition is planned. This is not the separate Dua Alqama (Safwan).
+- Dua Alqama, Dua Tawassul and Hadith al-Kisa use Duas.org phrase rows and regenerated chunks; each remains review-required.
+- Dua Nudba, Ziyarat Ashura / Ziyarat Alqama and the other Thaqalayn-sourced readings preserve their original Thaqalayn source groups. Dua Nudba has 158 source groups; Ziyarat Ashura / Alqama has 74. The builder no longer heuristically splits these source groups.
 
 
 ## Merge / deployment status — 2026-12-25
@@ -99,3 +100,10 @@ PR #47 is merged into `main` at `10f04d7e2edd1f49748bd9e670103e80fc0fc518`. Its 
 - Ziyarat Alqama: not yet re-imported from Duas.org. The scanned PDF and current Thaqalayn text have a material opening-sequence difference; manual edition reconciliation is required before replacement.
 
 The web validation and Android build must be checked against the final PR head before merge. PR #53 remains draft, and issue #52 remains open.
+
+
+## Source-defined segmentation policy
+
+- **Thaqalayn:** one recitation group per source record, preserving the dataset's grouping and source-pair ranges. This applies to Dua Kumayl, Dua Nudba, the imported Sahifa supplications, Ziyarat Ashura / Alqama, and Ziyarat Jamia Kabira.
+- **Duas.org:** preserve its phrase/line rows where available, keeping Arabic, transliteration and English meaning aligned. This applies to Dua Alqama (Safwan), Dua Tawassul and Hadith al-Kisa.
+- Generated storage chunks (currently 30 records each) are a storage concern only and must never redefine recitation boundaries.
