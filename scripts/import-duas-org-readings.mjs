@@ -204,12 +204,10 @@ function importTableRows($, id, minimum) {
     if (arabicIndex < 0) return;
     const arabic = cells[arabicIndex];
     const remaining = cells.filter((_, index) => index !== arabicIndex);
-    // Duas.org's Hadith-e-Kisa desktop table is ordered English | transliteration | Arabic.
-    // Identify transliteration by its compact romanized form; preserve the other cell as English.
-    const transliteration = remaining.find(value => value.length < 180 &&
-      /^[a-z]/.test(value) && !/[A-Z]/.test(value) &&
-      /[a-z]/.test(value));
-    const english = remaining.find(value => value !== transliteration);
+    // Duas.org's Hadith-e-Kisa table is ordered English | transliteration | Arabic.
+    // Keep the original column order; lexical heuristics can mistake "Allah" in
+    // an English meaning for a transliteration marker.
+    const [english, transliteration] = remaining;
     if (arabic && transliteration && english) rows.push({ arabic, transliteration, english });
   });
   if (rows.length < minimum) throw new Error(id + ' table parser found too few aligned rows: ' + rows.length);
