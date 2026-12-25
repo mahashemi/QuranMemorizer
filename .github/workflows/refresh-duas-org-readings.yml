@@ -6,6 +6,7 @@ on:
       - feature/dua-source-alignment-persian-ornaments
     paths:
       - scripts/import-duas-org-readings.mjs
+      - .github/workflows/refresh-duas-org-readings.yml
   workflow_dispatch:
 
 permissions:
