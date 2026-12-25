@@ -26,6 +26,10 @@ for (const item of cases) {
     assert.equal(manifest.kind, item.kind);
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
     assert.ok(source.records.length >= item.minimumSourceRecords, 'canonical source phrase count is below the expected minimum');
+    if (item.id === 'hadith-al-kisa') {
+      assert.match(source.records[0].transliteration, /^[a-z]/, 'Kisa transliteration must not contain the English meaning');
+      assert.match(source.records[0].english_text, /^[A-Z]/, 'Kisa English meaning must not contain transliteration');
+    }
     const phraseAligned = source.records.every(record => record.preserve_source_line_breaks === true);
     if (item.expectPhraseGroupIdentity !== false) assert.ok(phraseAligned, 'imported records must preserve Duas.org phrase boundaries');
     if (phraseAligned) assert.equal(manifest.recordCount, source.records.length);
