@@ -302,7 +302,19 @@ async function importZiyaratAlqama() {
       try {
         rows = importStackedRows($, 'Ziyarat Ashura / Alqama', 80);
       } catch {
-        rows = importParagraphRows($, 'Ziyarat Ashura / Alqama', 80);
+        try {
+          rows = importParagraphRows($, 'Ziyarat Ashura / Alqama', 80);
+        } catch (error) {
+          const bodyText = normalize($('body').text()).slice(0, 5000);
+          const blocks = $('body *').toArray().filter(node => $(node).children().length === 0)
+            .map(node => ({ tag: node.tagName, className: $(node).attr('class') || '',
+              text: normalize($(node).text()).slice(0, 240) }))
+            .filter(node => node.text).slice(0, 100);
+          console.log('Ziyarat Ashura Duas.org DOM diagnostics: ' + JSON.stringify({
+            title: $('title').text(), bodyText, blocks, h6: $('h6').slice(0, 15).map((_, node) => normalize($(node).text())).get()
+          }));
+          throw error;
+        }
       }
     }
     arabic = rows.map(row => row.arabic);
