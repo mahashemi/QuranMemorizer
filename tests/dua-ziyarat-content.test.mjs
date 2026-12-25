@@ -5,9 +5,10 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
+  { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191 },
   { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150 },
   { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80 },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 80 }
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 80 }
 ];
 
 for (const item of cases) {
