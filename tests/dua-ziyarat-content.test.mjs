@@ -27,14 +27,15 @@ for (const item of cases) {
     assert.equal(manifest.kind, item.kind);
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
     assert.ok(source.records.length >= item.minimumSourceRecords, 'canonical source phrase count is below the expected minimum');
-    if (item.expectedSourceRecords) assert.equal(source.records.length, item.expectedSourceRecords, 'Duas.org source phrase count changed; review before updating');
+    if (item.expectedSourceRecords) assert.equal(source.records.length, item.expectedSourceRecords, 'reviewed source record count changed; inspect the source before updating the expectation');
     assert.ok(source.records.every(record => record.arabic_text && record.transliteration && record.english_text), 'every source phrase must have aligned Arabic, transliteration and English');
     if (item.id === 'hadith-al-kisa') {
       assert.match(source.records[0].transliteration, /^[a-z]/, 'Kisa transliteration must not contain the English meaning');
       assert.match(source.records[0].english_text, /^[A-Z]/, 'Kisa English meaning must not contain transliteration');
     }
     const phraseAligned = source.records.every(record => record.preserve_source_line_breaks === true);
-    if (item.expectPhraseGroupIdentity !== false) assert.ok(phraseAligned, 'imported records must preserve Duas.org phrase boundaries');
+    if (item.preserveSourceGroups) assert.equal(source.source?.provider, 'Thaqalayn public pages');
+    else assert.ok(phraseAligned, 'Duas.org phrase rows must preserve their source boundaries');
     if (phraseAligned || item.preserveSourceGroups) assert.equal(manifest.recordCount, source.records.length);
     else assert.ok(manifest.recordCount >= source.records.length);
     if (item.expectedLineCount) assert.equal(manifest.recordCount, item.expectedLineCount);
