@@ -16,10 +16,10 @@
     </g>
   </defs>
   <g opacity=".95">
-    <use href="#corner" xlink:href="#corner" transform="translate(0 0)"/>
-    <use href="#corner" xlink:href="#corner" transform="translate(1000 0) scale(-1 1)"/>
-    <use href="#corner" xlink:href="#corner" transform="translate(0 600) scale(1 -1)"/>
-    <use href="#corner" xlink:href="#corner" transform="translate(1000 600) scale(-1 -1)"/>
+    <use href="#corner" transform="translate(0 0)"/>
+    <use href="#corner" transform="translate(1000 0) scale(-1 1)"/>
+    <use href="#corner" transform="translate(0 600) scale(1 -1)"/>
+    <use href="#corner" transform="translate(1000 600) scale(-1 -1)"/>
   </g>
   <g stroke="#dfc17a" stroke-width="1" opacity=".28">
     <path d="M215 22H785M215 578H785"/>
