@@ -37,6 +37,15 @@ test('Surah offline download remains an accessible icon action with live status'
   assert.match(app, /downloadSurahAudio/);
 });
 
+
+test('Dua and Ziyarat download icons export every recitation line as UTF-8 text', () => {
+  assert.match(app, /data-download-reading/);
+  assert.match(app, /async function downloadCollectionText\(reading, button\)/);
+  assert.match(app, /await ensureCollectionSectionLoaded\(reading, chunk\.start\)/);
+  assert.match(app, /anchor\.download = reading\.id \+ '\.txt'/);
+  assert.match(app, /data-reading-download-status/);
+});
+
 test('Sanctuary header ornamentation and compact mobile controls are responsive and accessible', () => {
   for (const selector of ['.reader-heading-row', '.sura-heading::after', '.mobile-header::after', '.sidebar-top::after', '.brand:focus-visible']) {
     assert.ok(theme.includes(selector), 'missing ' + selector);
