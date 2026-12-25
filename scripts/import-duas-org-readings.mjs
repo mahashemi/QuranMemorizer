@@ -161,7 +161,7 @@ function importStackedRows($, id, minimum) {
   for (const node of container.contents().toArray()) {
     if (node.type === 'text') {
       const value = normalize(node.data);
-      if (/[\\u0600-\\u06FF]/u.test(value)) pendingArabic = normalize(pendingArabic + ' ' + value);
+      if (/[\u0600-\u06FF]/u.test(value)) pendingArabic = normalize(pendingArabic + ' ' + value);
       continue;
     }
     if (node.tagName?.toLowerCase() !== 'h6') continue;
@@ -192,29 +192,7 @@ function importParagraphRows($, id, minimum) {
       rows.push({ arabic: blocks[i].text, transliteration: transliteration.text, english: english.text });
     }
   }
-  if (rows.length < minimum) {
-    const leaves = $('body *').toArray().filter(node => $(node).children().length === 0)
-      .map(node => ({ tag: node.tagName, className: $(node).attr('class') || '',
-        text: normalize($(node).text()).slice(0, 180) }))
-      .filter(node => node.text)
-      .slice(0, 120);
-    const tables = $('tr').slice(0, 8).toArray().map(row => $(row).find('td').toArray().map(cell => ({
-      text: normalize($(cell).text()).slice(0, 140),
-      html: ($(cell).html() || '').slice(0, 260)
-    })));
-    const images = $('img').slice(0, 25).toArray().map(node => ({
-      alt: $(node).attr('alt') || '', title: $(node).attr('title') || '',
-      src: ($(node).attr('src') || '').slice(0, 120)
-    }));
-    const ancestry = [];
-    let current = $('i').filter((_, node) => /allahumma/i.test($(node).text())).first();
-    for (let depth = 0; depth < 6 && current.length; depth++, current = current.parent()) {
-      ancestry.push({ tag: current[0].tagName, className: current.attr('class') || '',
-        text: normalize(current.text()).slice(0, 900), html: (current.html() || '').slice(0, 1400) });
-    }
-    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify({ leaves, tables, images, tableCount: $('tr').length, ancestry }));
-    throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
-  }
+  if (rows.length < minimum) throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
   return rows;
 }
 function importTableRows($, id, minimum) {
