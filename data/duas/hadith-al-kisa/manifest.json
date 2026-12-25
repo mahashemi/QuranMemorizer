@@ -3,7 +3,7 @@
   "id": "hadith-al-kisa",
   "title": "Hadith al-Kisa (Hadith-e-Kisa)",
   "kind": "dua",
-  "recordCount": 114,
+  "recordCount": 112,
   "chunkSize": 30,
   "chunks": [
     {
@@ -23,11 +23,11 @@
     },
     {
       "start": 91,
-      "end": 114,
-      "file": "segments_091_114.json"
+      "end": 112,
+      "file": "segments_091_112.json"
     }
   ],
-  "sourceRecordCount": 114,
+  "sourceRecordCount": 112,
   "segmentation": "phrase-lines-v1",
   "sourceGroups": [
     {
@@ -925,22 +925,6 @@
       "lineEnd": 112,
       "sourcePairStart": 112,
       "sourcePairEnd": 112
-    },
-    {
-      "id": "passage-113",
-      "sourceSequence": 113,
-      "lineStart": 113,
-      "lineEnd": 113,
-      "sourcePairStart": 113,
-      "sourcePairEnd": 113
-    },
-    {
-      "id": "passage-114",
-      "sourceSequence": 114,
-      "lineStart": 114,
-      "lineEnd": 114,
-      "sourcePairStart": 114,
-      "sourcePairEnd": 114
     }
   ]
 }
