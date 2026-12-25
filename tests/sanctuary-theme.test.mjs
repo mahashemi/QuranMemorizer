@@ -43,6 +43,7 @@ test('Persian geometric SVG ornaments replace right-angle rules and remain behin
   assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
   assert.equal(ornaments.length, 4);
   assert.ok(ornaments.every(svg => /<svg[^>]+viewBox="0 0 220 220"/.test(svg)), 'each corner must be a square vector asset');
+  assert.ok(ornaments.every(svg => /scale\(\.82\)/.test(svg)), 'corner geometry must stay inset beyond the rounded-card clipping radius');
   assert.match(theme, /persian-corner-tl\.svg/);
   assert.match(theme, /persian-corner-tr\.svg/);
   assert.match(theme, /persian-corner-bl\.svg/);
