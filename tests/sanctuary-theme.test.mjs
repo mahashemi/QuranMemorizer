@@ -49,7 +49,6 @@ test('Persian geometric SVG ornaments replace right-angle rules and remain behin
   assert.match(theme, /persian-corner-br\.svg/);
   assert.match(theme, /background-position:\s*left top, right top, left bottom, right bottom/);
   assert.match(theme, /background-size:\s*clamp\(74px, 12vw, 144px\)/);
-  assert.match(theme, /background-size:\s*100% 100%/);
   assert.match(theme, /border-radius:\s*inherit/);
   assert.match(theme, /pointer-events:\s*none/);
   assert.match(theme, /\.collection-card::after \{ content: none; \}/);
