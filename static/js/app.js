@@ -907,7 +907,9 @@ async function downloadSurahAudio(sura, button) {
   if (activeSurahDownload) {
     if (activeSurahDownload.sura === sura) {
       activeSurahDownload.cancelled = true;
-      button.textContent = 'Cancelling…';
+      button.setAttribute('aria-label', 'Cancelling Surah audio download');
+      button.title = 'Cancelling download';
+      if (status) status.textContent = 'Cancelling download…';
       return;
     }
     toast('Please wait for the current Surah download to finish or cancel it first.');
@@ -917,7 +919,8 @@ async function downloadSurahAudio(sura, button) {
   const job = { sura, cancelled: false };
   activeSurahDownload = job;
   button.disabled = false;
-  button.textContent = 'Cancel download';
+  button.setAttribute('aria-label', 'Cancel Surah audio download');
+  button.title = 'Cancel download';
   let completed = 0;
   let bytes = 0;
   try {
@@ -959,7 +962,8 @@ async function downloadSurahAudio(sura, button) {
     if (activeSurahDownload === job) activeSurahDownload = null;
     if (button.isConnected) {
       button.disabled = false;
-      button.textContent = 'Download for offline';
+      button.setAttribute('aria-label', 'Download Surah audio for offline playback');
+      button.title = 'Download Surah audio for offline playback';
     }
   }
 }
