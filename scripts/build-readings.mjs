@@ -44,10 +44,10 @@ export function splitArabicRecitationLines(arabicText) {
   return lines;
 }
 
-export function buildRecitationLines(sourceRecords) {
+export function buildRecitationLines(sourceRecords, { preserveSourceGroups = false } = {}) {
   const output = [];
   sourceRecords.forEach((sourceRecord, sourceIndex) => {
-    const lines = sourceRecord.preserve_source_line_breaks
+    const lines = (preserveSourceGroups || sourceRecord.preserve_source_line_breaks)
       ? [String(sourceRecord.arabic_text || '').trim()].filter(Boolean)
       : splitArabicRecitationLines(sourceRecord.arabic_text);
     if (!lines.length) throw new Error('Source record has no Arabic recitation text: ' + sourceRecord.id);
@@ -174,7 +174,10 @@ export function buildReadingCollection(rootDir, collection) {
     rmSync(outputDir, { recursive: true, force: true });
     mkdirSync(outputDir, { recursive: true });
     const chunkSize = source.storageChunkSize ?? DEFAULT_STORAGE_CHUNK_SIZE;
-    const readerRecords = buildRecitationLines(source.records);
+    // Thaqalayn's structured records are already meaningful source-defined recitation groups.
+    // Do not heuristically split them again; Duas.org phrase rows use their explicit preservation flag.
+    const preserveSourceGroups = source.source?.provider === 'Thaqalayn public pages';
+    const readerRecords = buildRecitationLines(source.records, { preserveSourceGroups });
     const sourceGroups = source.records.map((record, index) => ({
       id: record.id || 'source-' + String(index + 1).padStart(3, '0'),
       sourceSequence: record.sequence ?? index + 1,
