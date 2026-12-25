@@ -1514,6 +1514,54 @@
       "order": 50,
       "canonicalNumber": null,
       "manifest": "dua-alqama/manifest.json"
+    },
+    {
+      "id": "dua-tawassul",
+      "title": "Dua Tawassul",
+      "arabicTitle": "دُعَاءُ التَّوَسُّل",
+      "description": "The supplication of seeking nearness to Allah through the Prophet and the Ahl al-Bayt (عليهم السلام).",
+      "occasion": "",
+      "attribution": "Arabic text and English translation transcribed from Duas.org's Dua Tawassul edition. The source attributes the supplication to reports from Muhammad ibn Babawayh as cited by al-Majlisi. Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Transliteration and Urdu/Persian translations are not included in this import because phrase-level alignment has not yet been independently verified.",
+      "source": {
+        "provider": "Duas.org",
+        "label": "Duas.org — Dua Tawassul (Arabic, transliteration and English)",
+        "url": "https://www.duas.org/tawassul.htm",
+        "terms_url": "https://www.duas.org/mobile/about-us.html",
+        "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
+        "crossReference": "Mafatihuljinan — Dua Tawassul: https://mafatihuljinan.org/dua-english/dua-tawassul/"
+      },
+      "sourceStatus": "imported-review-required",
+      "sourcePairCount": 15,
+      "sourceRecordCount": 15,
+      "recitationLineCount": 83,
+      "group": "Core Duas",
+      "order": 35,
+      "canonicalNumber": null,
+      "manifest": "dua-tawassul/manifest.json"
+    },
+    {
+      "id": "hadith-al-kisa",
+      "title": "Hadith al-Kisa (Hadith-e-Kisa)",
+      "arabicTitle": "حَدِيثُ الْكِسَاءِ",
+      "description": "The narration of the Cloak, related from Lady Fatimah al-Zahra (عليها السلام) and transmitted through Jabir ibn Abd Allah al-Ansari.",
+      "occasion": "",
+      "attribution": "Arabic text and English translation transcribed from the Duas.org Hadith al-Kisa edition, which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet.",
+      "source": {
+        "provider": "Duas.org",
+        "label": "Duas.org — Hadith al-Kisa (Arabic and English)",
+        "url": "https://www.duas.org/hadis-kisa-desktop.htm",
+        "terms_url": "https://www.duas.org/mobile/about-us.html",
+        "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
+        "crossReference": "Duas.org — Hadith al-Kisa English/Urdu PDF: https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf"
+      },
+      "sourceStatus": "imported-review-required",
+      "sourcePairCount": 11,
+      "sourceRecordCount": 16,
+      "recitationLineCount": 111,
+      "group": "Core Duas",
+      "order": 36,
+      "canonicalNumber": null,
+      "manifest": "hadith-al-kisa/manifest.json"
     }
   ]
 }
