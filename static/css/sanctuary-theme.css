@@ -586,7 +586,7 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 }
 
 
-/* Persian manuscript geometry: one reusable, four-corner vector frame. */
+/* Persian manuscript geometry: four independent, proportion-preserving vector corners. */
 .aya, .collection-record, .collection-card,
 .sura-heading, .collection-heading, .collection-reading-heading,
 .topbar, .mobile-header, .sidebar-top {
@@ -601,18 +601,15 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  display: block;
-  width: auto;
-  height: auto;
-  margin: 0;
-  color: transparent;
-  font-size: 0;
-  letter-spacing: 0;
   border-radius: inherit;
-  background-image: url("../art/persian-corner-ornament.svg");
-  background-position: center;
+  background-image:
+    url("../art/persian-corner-tl.svg"),
+    url("../art/persian-corner-tr.svg"),
+    url("../art/persian-corner-bl.svg"),
+    url("../art/persian-corner-br.svg");
+  background-position: left top, right top, left bottom, right bottom;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: clamp(74px, 12vw, 144px) clamp(74px, 12vw, 144px);
   opacity: .78;
 }
 .aya::before { opacity: .66; }
@@ -620,9 +617,7 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 .sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
   opacity: .52;
 }
-.topbar::before, .mobile-header::before, .sidebar-top::before {
-  opacity: .32;
-}
+.topbar::before, .mobile-header::before, .sidebar-top::before { opacity: .32; }
 .aya > *, .collection-record > *, .collection-card > *,
 .sura-heading > *, .collection-heading > *, .collection-reading-heading > *,
 .topbar > *, .mobile-header > *, .sidebar-top > * {
@@ -638,8 +633,12 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 }
 @media (max-width: 430px) {
   .aya::before, .collection-record::before, .collection-card::before { opacity: .48; }
+  .aya::before, .collection-record::before, .collection-card::before,
+  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before,
+  .topbar::before, .mobile-header::before, .sidebar-top::before {
+    background-size: 74px 74px;
+  }
 }
-/* SVG geometry is drawn inside its own safe inset, so rounded cards do not crop its motifs. */
 @media (prefers-contrast: more) {
   .aya::before, .collection-record::before, .collection-card::before,
   .sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
