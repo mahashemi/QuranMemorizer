@@ -269,7 +269,12 @@ async function importZiyaratAlqama() {
   let transliteration = values($, 't2');
   let english = values($, 't1');
   if (arabic.length < 80 || arabic.length !== transliteration.length || arabic.length !== english.length) {
-    const rows = importTableRows($, 'Ziyarat Ashura / Alqama', 80);
+    let rows;
+    try {
+      rows = importTableRows($, 'Ziyarat Ashura / Alqama', 80);
+    } catch {
+      rows = importParagraphRows($, 'Ziyarat Ashura / Alqama', 80);
+    }
     arabic = rows.map(row => row.arabic);
     transliteration = rows.map(row => row.transliteration);
     english = rows.map(row => row.english);
