@@ -114,7 +114,7 @@ test('source-defined Arabic phrase boundaries are not re-split by the recitation
 test('Thaqalayn and Duas.org readings retain one recitation line per source-defined group', () => {
   for (const collection of ['duas', 'ziyarats']) {
     const catalogue = readJson('data/' + collection + '/manifest.json');
-    for (const entry of catalogue.texts.filter(item => /^(Thaqalayn public pages|Duas\\.org)/u.test(item.source?.provider || item.source?.label || ''))) {
+    for (const entry of catalogue.texts.filter(item => /^(Thaqalayn public pages|Duas\.org)/u.test(item.source?.provider || item.source?.label || ''))) {
       assert.equal(entry.recitationLineCount, entry.sourceRecordCount, entry.id + ' must preserve Thaqalayn source groups');
     }
   }
