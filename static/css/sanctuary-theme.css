@@ -619,10 +619,10 @@ body:not(.reader-active) .home-page::before {
   border-radius: 0;
   box-shadow: none;
   background-image:
-    url("../art/persian-corner-tl.svg"),
-    url("../art/persian-corner-tr.svg"),
-    url("../art/persian-corner-bl.svg"),
-    url("../art/persian-corner-br.svg");
+    url("../art/safavid-floral-corner-tl.svg"),
+    url("../art/safavid-floral-corner-tr.svg"),
+    url("../art/safavid-floral-corner-bl.svg"),
+    url("../art/safavid-floral-corner-br.svg");
   background-position: left top, right top, left bottom, right bottom;
   background-repeat: no-repeat;
   background-size: clamp(112px, 17vw, 190px) auto;
