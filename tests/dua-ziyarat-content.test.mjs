@@ -5,9 +5,9 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
-  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceRecords: 15, lines: 83, sourceUrl: 'https://www.duas.org/tawassul.htm' },
-  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceRecords: 16, lines: 111, sourceUrl: 'https://www.duas.org/hadis-e-kisa.html' },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceRecords: 74, lines: 174, editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html' }
+  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150 },
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80 },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 80 }
 ];
 
 for (const item of cases) {
@@ -23,8 +23,11 @@ for (const item of cases) {
     const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
     assert.equal(manifest.id, item.id);
     assert.equal(manifest.kind, item.kind);
-    assert.equal(manifest.recordCount, item.lines);
-    assert.equal(manifest.sourceRecordCount, item.sourceRecords);
+    assert.ok(manifest.recordCount >= item.minimumSourceRecords, item.id + ' should preserve the Duas.org phrase-level line count');
+    const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
+    assert.equal(manifest.sourceRecordCount, source.records.length);
+    assert.ok(source.records.every(record => record.preserve_source_line_breaks === true), 'source-defined phrase breaks must be preserved');
+    assert.ok(source.records.every(record => record.transliteration && record.english_text), 'each Arabic source phrase must retain its matching transliteration and English meaning');
 
     const records = manifest.chunks.flatMap(chunk => {
       const chunkRecords = readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file);
@@ -73,4 +76,20 @@ test('offline recitation chunks exactly match the shared line-generation pipelin
     );
     assert.deepEqual(actual, expected, item.id + ' generated chunks diverge from the shared builder');
   }
+});
+
+
+test('source-defined Arabic phrase boundaries are not re-split by the recitation builder', () => {
+  const phrase = 'اَللَّهُمَّ إِنِّي أَسْأَلُكَ وَأَتَوَجَّهُ إِلَيْكَ';
+  const lines = buildRecitationLines([{
+    id: 'source-phrase-001',
+    sequence: 1,
+    arabic_text: phrase,
+    transliteration: 'allahumma inni as aluka wa atawajjahu ilayka',
+    english_text: 'O Allah, I beseech You and turn towards You.',
+    preserve_source_line_breaks: true
+  }]);
+  assert.equal(lines.length, 1);
+  assert.equal(lines[0].arabic_text, phrase);
+  assert.equal(lines[0].translation_group_line_count, 1);
 });
