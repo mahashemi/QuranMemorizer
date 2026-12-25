@@ -116,5 +116,6 @@
     }
   ],
   "transliterationStatus": "not-included-pending-aligned-source-review",
-  "englishTranslationStatus": "working-rendering-review-required"
+  "englishTranslationStatus": "working-rendering-review-required",
+  "urduTranslationStatus": "available-in-source-pdf-not-yet-transcribed-and-aligned"
 }
