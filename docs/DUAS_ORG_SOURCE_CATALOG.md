@@ -84,7 +84,7 @@ The importer intentionally checks the Duas.org HTML phrase counts and the two sp
 - **Hadith al-Kisa:** Use the user-specified [Duas.org Hadith al-Kisa page](https://www.duas.org/hadis-e-kisa.html), alongside the [readable Duas.org presentation](https://www.duas.org/ppt/hadis-e-kisa.htm) and [Arabic/English PDF](https://www.duas.org/pdfs/hadiskisa.pdf). The 114 imported phrase rows now keep Arabic, transliteration and English meanings in their correct columns. Urdu remains pending phrase alignment in the app.
 - **Ziyarat Alqama:** The app uses the [Thaqalayn CC0 Ziyarat Ashura text](https://thaqalayn.net/duas/ziyarat-ashura) and preserves its 74 source-defined recitation groups. The [Duas.org page](https://www.duas.org/ziyarat-imam-hussain-ashura.html) is supplementary narration context only. No replacement with the scanned Duas.org edition is planned. This is not the separate Dua Alqama (Safwan).
 - Dua Alqama, Dua Tawassul and Hadith al-Kisa use Duas.org phrase rows and regenerated chunks; each remains review-required.
-- Dua Nudba, Ziyarat Ashura / Ziyarat Alqama and the other Thaqalayn-sourced readings preserve their original Thaqalayn source groups. Dua Nudba has 158 source groups; Ziyarat Ashura / Alqama has 74. The builder no longer heuristically splits these source groups.
+- Dua Nudba, Ziyarat Ashura / Ziyarat Alqama and the other Thaqalayn-sourced readings preserve their original Thaqalayn source groups. Dua Nudba has 222 source groups; Ziyarat Ashura / Alqama has 74. The builder no longer heuristically splits these source groups.
 
 
 ## Merge / deployment status — 2026-12-25
@@ -97,7 +97,7 @@ PR #47 is merged into `main` at `10f04d7e2edd1f49748bd9e670103e80fc0fc518`. Its 
 - Dua Alqama (Safwan): 191 Duas.org phrase rows; Arabic, transliteration and English remain aligned.
 - Dua Tawassul: 169 Duas.org phrase rows; Arabic, transliteration and English remain aligned.
 - Hadith al-Kisa: 114 Duas.org phrase rows; the exact user-requested `https://www.duas.org/hadis-e-kisa.html` is the primary reference.
-- Dua Nudba: existing Thaqalayn edition retained, with 158 source groups and 158 recitation groups.
+- Dua Nudba: Thaqalayn.com and the legacy Thaqalayn.net URL show the same 222 numbered verses; the source file now preserves all 222 as individual recitation groups. The previous 158 records had incorrectly combined adjacent numbered pairs.
 - Ziyarat Alqama: existing Thaqalayn Ziyarat Ashura edition retained, with 74 source groups and 74 recitation groups. Duas.org remains supplementary narration context only; no edition replacement or OCR transcription is required.
 - The shared builder now preserves source-record boundaries for every Thaqalayn and Duas.org reading, including the 54 Thaqalayn Sahifa supplications, Duas.org Munajat, and Ziyarat Nahiya. The Sibtayn-sourced Jawshan entry remains governed by its existing source grouping.
 - Offline chunks have been regenerated and the complete `npm test` suite passed in the regeneration workflow.
@@ -110,3 +110,8 @@ PR #53 now follows the user's source-selection rule: preserve Thaqalayn's source
 - **Thaqalayn:** one recitation group per source record, preserving the dataset's grouping and source-pair ranges. This applies to Dua Kumayl, Dua Nudba, the imported Sahifa supplications, Ziyarat Ashura / Alqama, and Ziyarat Jamia Kabira.
 - **Duas.org:** preserve its phrase/line rows where available, keeping Arabic, transliteration and English meaning aligned. This applies to Dua Alqama (Safwan), Dua Tawassul and Hadith al-Kisa.
 - Generated storage chunks (currently 30 records each) are a storage concern only and must never redefine recitation boundaries.
+
+
+## Comparing multiple Thaqalayn presentations
+
+For the same text, compare the actual wording/edition and numbered source-unit count across available Thaqalayn pages. Select the matching presentation with the greater number of meaningful source splits, and preserve each numbered unit separately. Do not count a redirect as a second independent edition. If Thaqalayn is not the selected source, preserve Duas.org's own phrase/line boundaries.
