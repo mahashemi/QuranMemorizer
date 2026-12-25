@@ -181,7 +181,7 @@ function importParagraphRows($, id, minimum) {
       src: ($(node).attr('src') || '').slice(0, 120)
     }));
     const ancestry = [];
-    let current = $('i').first();
+    let current = $('i').filter((_, node) => /allahumma/i.test($(node).text())).first();
     for (let depth = 0; depth < 6 && current.length; depth++, current = current.parent()) {
       ancestry.push({ tag: current[0].tagName, className: current.attr('class') || '',
         text: normalize(current.text()).slice(0, 900), html: (current.html() || '').slice(0, 1400) });
