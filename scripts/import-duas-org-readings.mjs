@@ -25,6 +25,7 @@ function record(sequence, arabic, transliteration, english, sourceStart, sourceE
     english_text: english,
     source_pair_start: sourceStart,
     source_pair_end: sourceEnd,
+    preserve_source_line_breaks: true,
     recitation_segment: {
       id: 'segment-' + number,
       title: 'Recitation segment ' + sequence,
@@ -139,13 +140,109 @@ async function importNahiya() {
     records
   };
 }
+
+function assertAlignedSource(id, arabic, transliteration, english, minimum) {
+  const counts = { arabic: arabic.length, transliteration: transliteration.length, english: english.length };
+  if (arabic.length < minimum || arabic.length !== transliteration.length || arabic.length !== english.length ||
+      arabic.some((value, index) => !value || !transliteration[index] || !english[index])) {
+    throw new Error(id + ' source phrase columns are incomplete or misaligned: ' + JSON.stringify(counts));
+  }
+  return counts;
+}
+function importTableRows($, id, minimum) {
+  const rows = [];
+  $('tr').each((_, row) => {
+    const cells = $(row).find('td').toArray().map(cell => normalize($(cell).text()));
+    if (cells.length < 3) return;
+    const arabic = cells.find(value => /[\u0600-\u06FF]/u.test(value));
+    const remaining = cells.filter(value => value && value !== arabic);
+    const transliteration = remaining.find(value => /[a-z]/i.test(value) && !/[.!?]$/.test(value) && value.length < 260);
+    const english = remaining.find(value => value !== transliteration);
+    if (arabic && transliteration && english) rows.push({ arabic, transliteration, english });
+  });
+  if (rows.length < minimum) throw new Error(id + ' table parser found too few aligned rows: ' + rows.length);
+  return rows;
+}
+async function importTawassul() {
+  const url = 'https://www.duas.org/tawassul.htm';
+  const $ = await fetchSource(url);
+  const arabic = values($, 'a1');
+  const transliteration = values($, 't2');
+  const english = values($, 't1');
+  const counts = assertAlignedSource('Dua Tawassul', arabic, transliteration, english, 150);
+  const records = arabic.map((text, index) => record(index + 1, text, transliteration[index], english[index], index + 1));
+  return {
+    id: 'dua-tawassul', title: 'Dua Tawassul', arabicTitle: 'دُعَاءُ التَّوَسُّل',
+    description: 'The supplication of seeking nearness to Allah through the Prophet and the Ahl al-Bayt (عليهم السلام).',
+    group: 'Core Duas', order: 35,
+    source: sourceMeta('Duas.org — Dua Tawassul (Arabic, transliteration and English)', url),
+    attribution: 'Arabic text, transliteration and English phrase meanings are aligned to the individual phrase rows on Duas.org. ' + sourceTerms + ' ' + sourceCaveat,
+    sourceStatus: 'imported-review-required', sourcePairCount: counts.arabic,
+    storageChunkSize: 30,
+    segmentationMethod: 'One Duas.org Arabic phrase row per recitation segment; transliteration and English meaning remain aligned to that exact source row.',
+    records
+  };
+}
+async function importHadithKisa() {
+  const url = 'https://www.duas.org/hadis-kisa-desktop.htm';
+  const $ = await fetchSource(url);
+  const rows = importTableRows($, 'Hadith al-Kisa', 80);
+  const records = rows.map((row, index) => record(index + 1, row.arabic, row.transliteration, row.english, index + 1));
+  return {
+    id: 'hadith-al-kisa', title: 'Hadith al-Kisa (Hadith-e-Kisa)', arabicTitle: 'حَدِيثُ الْكِسَاءِ',
+    description: 'The narration of the Cloak, related from Lady Fatimah al-Zahra (عليها السلام) and transmitted through Jabir ibn Abd Allah al-Ansari.',
+    group: 'Core Duas', order: 36,
+    source: { ...sourceMeta('Duas.org — Hadith al-Kisa (Arabic, transliteration and English)', 'https://www.duas.org/hadis-e-kisa.html'),
+      crossReference: url, editorialReference: 'https://www.duas.org/hadis-e-kisa.html' },
+    attribution: 'Arabic text, transliteration and English phrase meanings are aligned to the individual rows on the Duas.org Hadith al-Kisa desktop page. The requested mobile page is retained as the primary editorial reference. ' + sourceTerms + ' ' + sourceCaveat,
+    sourceStatus: 'imported-review-required', sourcePairCount: records.length,
+    storageChunkSize: 30,
+    segmentationMethod: 'One Duas.org table row per recitation segment; the English and transliteration remain attached to the matching Arabic row.',
+    records
+  };
+}
+async function importZiyaratAlqama() {
+  const url = 'https://www.duas.org/ziyarat-imam-hussain-ashura.html';
+  const $ = await fetchSource(url);
+  let arabic = values($, 'a1');
+  let transliteration = values($, 't2');
+  let english = values($, 't1');
+  if (arabic.length < 80 || arabic.length !== transliteration.length || arabic.length !== english.length) {
+    const rows = importTableRows($, 'Ziyarat Ashura / Alqama', 80);
+    arabic = rows.map(row => row.arabic);
+    transliteration = rows.map(row => row.transliteration);
+    english = rows.map(row => row.english);
+  }
+  const counts = assertAlignedSource('Ziyarat Ashura / Alqama', arabic, transliteration, english, 80);
+  const records = arabic.map((text, index) => record(index + 1, text, transliteration[index], english[index], index + 1));
+  return {
+    id: 'ziyarat-alqama', title: 'Ziyarat Alqama (Ziyarat Ashura)', arabicTitle: 'زيارة عاشوراء',
+    description: 'Ziyarat Ashura presented with the Alqama ibn Muhammad al-Hadrami narration context. Distinct from Dua Alqama (Safwan).',
+    group: 'Karbala visitations', order: 20,
+    source: { ...sourceMeta('Duas.org — Ziyarat Ashura (Alqama narration)', url),
+      crossReference: 'https://www.duas.org/alqama.htm',
+      editorialReference: url },
+    attribution: 'Arabic text, transliteration and English phrase meanings are aligned to the phrase rows on Duas.org. The narration context identifies Alqama ibn Muhammad al-Hadrami. This is the Ziyarat, not the separate Dua Alqama (Safwan). ' + sourceTerms + ' ' + sourceCaveat,
+    sourceStatus: 'imported-review-required', sourcePairCount: counts.arabic,
+    storageChunkSize: 30,
+    segmentationMethod: 'One Duas.org Arabic phrase row per recitation segment; transliteration and English meaning remain aligned to that exact source row.',
+    records
+  };
+}
+
 const alqama = await importAlqama();
+const tawassul = await importTawassul();
+const kisa = await importHadithKisa();
+const ziyaratAlqama = await importZiyaratAlqama();
 const nahiya = await importNahiya();
 await writeFile('data/duas/source/dua-alqama.json', JSON.stringify(alqama, null, 2) + '\n');
 await writeFile('data/ziyarats/source/ziyarat-nahiya.json', JSON.stringify(nahiya, null, 2) + '\n');
 console.log(JSON.stringify({
   imported: [
     { id: alqama.id, records: alqama.records.length, sourcePairs: alqama.sourcePairCount },
+    { id: tawassul.id, records: tawassul.records.length, sourcePairs: tawassul.sourcePairCount },
+    { id: kisa.id, records: kisa.records.length, sourcePairs: kisa.sourcePairCount },
+    { id: ziyaratAlqama.id, records: ziyaratAlqama.records.length, sourcePairs: ziyaratAlqama.sourcePairCount },
     { id: nahiya.id, records: nahiya.records.length, sourcePairs: nahiya.sourcePairCount }
   ],
   termsUrl: TERMS_URL,
