@@ -43,8 +43,6 @@ function setDomain(domain) {
     button.setAttribute('aria-pressed', String(selected));
   }));
   const domainTitle = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
-  const title = $('#brandTitle');
-  if (title) title.textContent = domainTitle;
   // In catalogue view the mobile header must identify the active library,
   // rather than retaining the title of the last Quran Surah.
   if (domain !== 'quran') {
