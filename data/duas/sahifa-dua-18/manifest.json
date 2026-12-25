@@ -11,5 +11,49 @@
       "end": 5,
       "file": "segments_001_005.json"
     }
+  ],
+  "sourceRecordCount": 5,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 1,
+      "sourcePairStart": 1,
+      "sourcePairEnd": 2
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 2,
+      "lineEnd": 2,
+      "sourcePairStart": 3,
+      "sourcePairEnd": 4
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 3,
+      "lineEnd": 3,
+      "sourcePairStart": 5,
+      "sourcePairEnd": 7
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 4,
+      "lineEnd": 4,
+      "sourcePairStart": 8,
+      "sourcePairEnd": 9
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 5,
+      "lineEnd": 5,
+      "sourcePairStart": 10,
+      "sourcePairEnd": 10
+    }
   ]
 }

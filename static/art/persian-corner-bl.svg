@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <g transform="translate(0 220) scale(1 -1) translate(20 20) scale(.82)" stroke="#dfc17a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 192V76Q28 28 76 28H192"/>
+    <path d="M28 154L55 127L82 154L109 127L136 154L163 127L190 154"/>
+    <path d="M66 28L93 55L66 82L93 109L66 136L93 163L66 190"/>
+    <path d="M28 76L76 28L124 76L76 124Z" opacity=".8"/>
+    <path d="M76 28V124M28 76H124" opacity=".45"/>
+    <path d="M76 47L105 76L76 105L47 76Z"/>
+    <path d="M76 58L94 76L76 94L58 76Z" fill="#dfc17a" fill-opacity=".12"/>
+    <circle cx="76" cy="76" r="5" fill="#dfc17a" fill-opacity=".55" stroke="none"/>
+    <path d="M28 28H48M28 28V48M105 28H125M125 28V48M28 105V125M28 125H48"/>
+    <path d="M28 192L49 171L70 192L91 171L112 192"/>
+    <path d="M192 28L171 49L192 70L171 91L192 112"/>
+    <path d="M42 42L55 55M55 42L42 55" opacity=".7"/>
+    <path d="M112 28Q140 28 140 56M28 112Q28 140 56 140" opacity=".55"/>
+  </g>
+</svg>

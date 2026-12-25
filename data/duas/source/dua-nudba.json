@@ -2546,5 +2546,6 @@
     }
   ],
   "group": "Core Duas",
-  "order": 20
+  "order": 20,
+  "segmentationMethod": "Preserve each Thaqalayn source record as one recitation group; retain its source-pair range without heuristic re-splitting."
 }

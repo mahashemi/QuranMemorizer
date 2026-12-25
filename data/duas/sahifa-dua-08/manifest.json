@@ -11,5 +11,97 @@
       "end": 11,
       "file": "segments_001_011.json"
     }
+  ],
+  "sourceRecordCount": 11,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 1,
+      "sourcePairStart": 1,
+      "sourcePairEnd": 4
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 2,
+      "lineEnd": 2,
+      "sourcePairStart": 5,
+      "sourcePairEnd": 8
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 3,
+      "lineEnd": 3,
+      "sourcePairStart": 9,
+      "sourcePairEnd": 12
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 4,
+      "lineEnd": 4,
+      "sourcePairStart": 13,
+      "sourcePairEnd": 14
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 5,
+      "lineEnd": 5,
+      "sourcePairStart": 15,
+      "sourcePairEnd": 16
+    },
+    {
+      "id": "passage-006",
+      "sourceSequence": 6,
+      "lineStart": 6,
+      "lineEnd": 6,
+      "sourcePairStart": 17,
+      "sourcePairEnd": 19
+    },
+    {
+      "id": "passage-007",
+      "sourceSequence": 7,
+      "lineStart": 7,
+      "lineEnd": 7,
+      "sourcePairStart": 20,
+      "sourcePairEnd": 20
+    },
+    {
+      "id": "passage-008",
+      "sourceSequence": 8,
+      "lineStart": 8,
+      "lineEnd": 8,
+      "sourcePairStart": 21,
+      "sourcePairEnd": 22
+    },
+    {
+      "id": "passage-009",
+      "sourceSequence": 9,
+      "lineStart": 9,
+      "lineEnd": 9,
+      "sourcePairStart": 23,
+      "sourcePairEnd": 25
+    },
+    {
+      "id": "passage-010",
+      "sourceSequence": 10,
+      "lineStart": 10,
+      "lineEnd": 10,
+      "sourcePairStart": 26,
+      "sourcePairEnd": 28
+    },
+    {
+      "id": "passage-011",
+      "sourceSequence": 11,
+      "lineStart": 11,
+      "lineEnd": 11,
+      "sourcePairStart": 29,
+      "sourcePairEnd": 29
+    }
   ]
 }

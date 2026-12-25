@@ -11,5 +11,137 @@
       "end": 16,
       "file": "segments_001_016.json"
     }
+  ],
+  "sourceRecordCount": 16,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 1,
+      "sourcePairStart": 1,
+      "sourcePairEnd": 4
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 2,
+      "lineEnd": 2,
+      "sourcePairStart": 5,
+      "sourcePairEnd": 5
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 3,
+      "lineEnd": 3,
+      "sourcePairStart": 6,
+      "sourcePairEnd": 8
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 4,
+      "lineEnd": 4,
+      "sourcePairStart": 9,
+      "sourcePairEnd": 12
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 5,
+      "lineEnd": 5,
+      "sourcePairStart": 13,
+      "sourcePairEnd": 16
+    },
+    {
+      "id": "passage-006",
+      "sourceSequence": 6,
+      "lineStart": 6,
+      "lineEnd": 6,
+      "sourcePairStart": 17,
+      "sourcePairEnd": 20
+    },
+    {
+      "id": "passage-007",
+      "sourceSequence": 7,
+      "lineStart": 7,
+      "lineEnd": 7,
+      "sourcePairStart": 21,
+      "sourcePairEnd": 24
+    },
+    {
+      "id": "passage-008",
+      "sourceSequence": 8,
+      "lineStart": 8,
+      "lineEnd": 8,
+      "sourcePairStart": 25,
+      "sourcePairEnd": 28
+    },
+    {
+      "id": "passage-009",
+      "sourceSequence": 9,
+      "lineStart": 9,
+      "lineEnd": 9,
+      "sourcePairStart": 29,
+      "sourcePairEnd": 32
+    },
+    {
+      "id": "passage-010",
+      "sourceSequence": 10,
+      "lineStart": 10,
+      "lineEnd": 10,
+      "sourcePairStart": 33,
+      "sourcePairEnd": 34
+    },
+    {
+      "id": "passage-011",
+      "sourceSequence": 11,
+      "lineStart": 11,
+      "lineEnd": 11,
+      "sourcePairStart": 35,
+      "sourcePairEnd": 38
+    },
+    {
+      "id": "passage-012",
+      "sourceSequence": 12,
+      "lineStart": 12,
+      "lineEnd": 12,
+      "sourcePairStart": 39,
+      "sourcePairEnd": 42
+    },
+    {
+      "id": "passage-013",
+      "sourceSequence": 13,
+      "lineStart": 13,
+      "lineEnd": 13,
+      "sourcePairStart": 43,
+      "sourcePairEnd": 43
+    },
+    {
+      "id": "passage-014",
+      "sourceSequence": 14,
+      "lineStart": 14,
+      "lineEnd": 14,
+      "sourcePairStart": 44,
+      "sourcePairEnd": 46
+    },
+    {
+      "id": "passage-015",
+      "sourceSequence": 15,
+      "lineStart": 15,
+      "lineEnd": 15,
+      "sourcePairStart": 47,
+      "sourcePairEnd": 47
+    },
+    {
+      "id": "passage-016",
+      "sourceSequence": 16,
+      "lineStart": 16,
+      "lineEnd": 16,
+      "sourcePairStart": 48,
+      "sourcePairEnd": 48
+    }
   ]
 }

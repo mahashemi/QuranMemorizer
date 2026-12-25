@@ -26,5 +26,809 @@
       "end": 100,
       "file": "segments_091_100.json"
     }
+  ],
+  "sourceRecordCount": 100,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 1,
+      "sourcePairStart": 1,
+      "sourcePairEnd": 1
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 2,
+      "lineEnd": 2,
+      "sourcePairStart": 2,
+      "sourcePairEnd": 2
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 3,
+      "lineEnd": 3,
+      "sourcePairStart": 3,
+      "sourcePairEnd": 3
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 4,
+      "lineEnd": 4,
+      "sourcePairStart": 4,
+      "sourcePairEnd": 5
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 5,
+      "lineEnd": 5,
+      "sourcePairStart": 6,
+      "sourcePairEnd": 7
+    },
+    {
+      "id": "passage-006",
+      "sourceSequence": 6,
+      "lineStart": 6,
+      "lineEnd": 6,
+      "sourcePairStart": 8,
+      "sourcePairEnd": 8
+    },
+    {
+      "id": "passage-007",
+      "sourceSequence": 7,
+      "lineStart": 7,
+      "lineEnd": 7,
+      "sourcePairStart": 9,
+      "sourcePairEnd": 9
+    },
+    {
+      "id": "passage-008",
+      "sourceSequence": 8,
+      "lineStart": 8,
+      "lineEnd": 8,
+      "sourcePairStart": 10,
+      "sourcePairEnd": 11
+    },
+    {
+      "id": "passage-009",
+      "sourceSequence": 9,
+      "lineStart": 9,
+      "lineEnd": 9,
+      "sourcePairStart": 12,
+      "sourcePairEnd": 15
+    },
+    {
+      "id": "passage-010",
+      "sourceSequence": 10,
+      "lineStart": 10,
+      "lineEnd": 10,
+      "sourcePairStart": 16,
+      "sourcePairEnd": 16
+    },
+    {
+      "id": "passage-011",
+      "sourceSequence": 11,
+      "lineStart": 11,
+      "lineEnd": 11,
+      "sourcePairStart": 17,
+      "sourcePairEnd": 20
+    },
+    {
+      "id": "passage-012",
+      "sourceSequence": 12,
+      "lineStart": 12,
+      "lineEnd": 12,
+      "sourcePairStart": 21,
+      "sourcePairEnd": 23
+    },
+    {
+      "id": "passage-013",
+      "sourceSequence": 13,
+      "lineStart": 13,
+      "lineEnd": 13,
+      "sourcePairStart": 24,
+      "sourcePairEnd": 25
+    },
+    {
+      "id": "passage-014",
+      "sourceSequence": 14,
+      "lineStart": 14,
+      "lineEnd": 14,
+      "sourcePairStart": 26,
+      "sourcePairEnd": 29
+    },
+    {
+      "id": "passage-015",
+      "sourceSequence": 15,
+      "lineStart": 15,
+      "lineEnd": 15,
+      "sourcePairStart": 30,
+      "sourcePairEnd": 33
+    },
+    {
+      "id": "passage-016",
+      "sourceSequence": 16,
+      "lineStart": 16,
+      "lineEnd": 16,
+      "sourcePairStart": 34,
+      "sourcePairEnd": 34
+    },
+    {
+      "id": "passage-017",
+      "sourceSequence": 17,
+      "lineStart": 17,
+      "lineEnd": 17,
+      "sourcePairStart": 35,
+      "sourcePairEnd": 36
+    },
+    {
+      "id": "passage-018",
+      "sourceSequence": 18,
+      "lineStart": 18,
+      "lineEnd": 18,
+      "sourcePairStart": 37,
+      "sourcePairEnd": 40
+    },
+    {
+      "id": "passage-019",
+      "sourceSequence": 19,
+      "lineStart": 19,
+      "lineEnd": 19,
+      "sourcePairStart": 41,
+      "sourcePairEnd": 42
+    },
+    {
+      "id": "passage-020",
+      "sourceSequence": 20,
+      "lineStart": 20,
+      "lineEnd": 20,
+      "sourcePairStart": 43,
+      "sourcePairEnd": 44
+    },
+    {
+      "id": "passage-021",
+      "sourceSequence": 21,
+      "lineStart": 21,
+      "lineEnd": 21,
+      "sourcePairStart": 45,
+      "sourcePairEnd": 45
+    },
+    {
+      "id": "passage-022",
+      "sourceSequence": 22,
+      "lineStart": 22,
+      "lineEnd": 22,
+      "sourcePairStart": 46,
+      "sourcePairEnd": 47
+    },
+    {
+      "id": "passage-023",
+      "sourceSequence": 23,
+      "lineStart": 23,
+      "lineEnd": 23,
+      "sourcePairStart": 48,
+      "sourcePairEnd": 48
+    },
+    {
+      "id": "passage-024",
+      "sourceSequence": 24,
+      "lineStart": 24,
+      "lineEnd": 24,
+      "sourcePairStart": 49,
+      "sourcePairEnd": 52
+    },
+    {
+      "id": "passage-025",
+      "sourceSequence": 25,
+      "lineStart": 25,
+      "lineEnd": 25,
+      "sourcePairStart": 53,
+      "sourcePairEnd": 53
+    },
+    {
+      "id": "passage-026",
+      "sourceSequence": 26,
+      "lineStart": 26,
+      "lineEnd": 26,
+      "sourcePairStart": 54,
+      "sourcePairEnd": 55
+    },
+    {
+      "id": "passage-027",
+      "sourceSequence": 27,
+      "lineStart": 27,
+      "lineEnd": 27,
+      "sourcePairStart": 56,
+      "sourcePairEnd": 58
+    },
+    {
+      "id": "passage-028",
+      "sourceSequence": 28,
+      "lineStart": 28,
+      "lineEnd": 28,
+      "sourcePairStart": 59,
+      "sourcePairEnd": 60
+    },
+    {
+      "id": "passage-029",
+      "sourceSequence": 29,
+      "lineStart": 29,
+      "lineEnd": 29,
+      "sourcePairStart": 61,
+      "sourcePairEnd": 63
+    },
+    {
+      "id": "passage-030",
+      "sourceSequence": 30,
+      "lineStart": 30,
+      "lineEnd": 30,
+      "sourcePairStart": 64,
+      "sourcePairEnd": 65
+    },
+    {
+      "id": "passage-031",
+      "sourceSequence": 31,
+      "lineStart": 31,
+      "lineEnd": 31,
+      "sourcePairStart": 66,
+      "sourcePairEnd": 69
+    },
+    {
+      "id": "passage-032",
+      "sourceSequence": 32,
+      "lineStart": 32,
+      "lineEnd": 32,
+      "sourcePairStart": 70,
+      "sourcePairEnd": 71
+    },
+    {
+      "id": "passage-033",
+      "sourceSequence": 33,
+      "lineStart": 33,
+      "lineEnd": 33,
+      "sourcePairStart": 72,
+      "sourcePairEnd": 73
+    },
+    {
+      "id": "passage-034",
+      "sourceSequence": 34,
+      "lineStart": 34,
+      "lineEnd": 34,
+      "sourcePairStart": 74,
+      "sourcePairEnd": 75
+    },
+    {
+      "id": "passage-035",
+      "sourceSequence": 35,
+      "lineStart": 35,
+      "lineEnd": 35,
+      "sourcePairStart": 76,
+      "sourcePairEnd": 79
+    },
+    {
+      "id": "passage-036",
+      "sourceSequence": 36,
+      "lineStart": 36,
+      "lineEnd": 36,
+      "sourcePairStart": 80,
+      "sourcePairEnd": 83
+    },
+    {
+      "id": "passage-037",
+      "sourceSequence": 37,
+      "lineStart": 37,
+      "lineEnd": 37,
+      "sourcePairStart": 84,
+      "sourcePairEnd": 87
+    },
+    {
+      "id": "passage-038",
+      "sourceSequence": 38,
+      "lineStart": 38,
+      "lineEnd": 38,
+      "sourcePairStart": 88,
+      "sourcePairEnd": 90
+    },
+    {
+      "id": "passage-039",
+      "sourceSequence": 39,
+      "lineStart": 39,
+      "lineEnd": 39,
+      "sourcePairStart": 91,
+      "sourcePairEnd": 92
+    },
+    {
+      "id": "passage-040",
+      "sourceSequence": 40,
+      "lineStart": 40,
+      "lineEnd": 40,
+      "sourcePairStart": 93,
+      "sourcePairEnd": 96
+    },
+    {
+      "id": "passage-041",
+      "sourceSequence": 41,
+      "lineStart": 41,
+      "lineEnd": 41,
+      "sourcePairStart": 97,
+      "sourcePairEnd": 99
+    },
+    {
+      "id": "passage-042",
+      "sourceSequence": 42,
+      "lineStart": 42,
+      "lineEnd": 42,
+      "sourcePairStart": 100,
+      "sourcePairEnd": 102
+    },
+    {
+      "id": "passage-043",
+      "sourceSequence": 43,
+      "lineStart": 43,
+      "lineEnd": 43,
+      "sourcePairStart": 103,
+      "sourcePairEnd": 103
+    },
+    {
+      "id": "passage-044",
+      "sourceSequence": 44,
+      "lineStart": 44,
+      "lineEnd": 44,
+      "sourcePairStart": 104,
+      "sourcePairEnd": 107
+    },
+    {
+      "id": "passage-045",
+      "sourceSequence": 45,
+      "lineStart": 45,
+      "lineEnd": 45,
+      "sourcePairStart": 108,
+      "sourcePairEnd": 109
+    },
+    {
+      "id": "passage-046",
+      "sourceSequence": 46,
+      "lineStart": 46,
+      "lineEnd": 46,
+      "sourcePairStart": 110,
+      "sourcePairEnd": 110
+    },
+    {
+      "id": "passage-047",
+      "sourceSequence": 47,
+      "lineStart": 47,
+      "lineEnd": 47,
+      "sourcePairStart": 111,
+      "sourcePairEnd": 111
+    },
+    {
+      "id": "passage-048",
+      "sourceSequence": 48,
+      "lineStart": 48,
+      "lineEnd": 48,
+      "sourcePairStart": 112,
+      "sourcePairEnd": 113
+    },
+    {
+      "id": "passage-049",
+      "sourceSequence": 49,
+      "lineStart": 49,
+      "lineEnd": 49,
+      "sourcePairStart": 114,
+      "sourcePairEnd": 115
+    },
+    {
+      "id": "passage-050",
+      "sourceSequence": 50,
+      "lineStart": 50,
+      "lineEnd": 50,
+      "sourcePairStart": 116,
+      "sourcePairEnd": 117
+    },
+    {
+      "id": "passage-051",
+      "sourceSequence": 51,
+      "lineStart": 51,
+      "lineEnd": 51,
+      "sourcePairStart": 118,
+      "sourcePairEnd": 118
+    },
+    {
+      "id": "passage-052",
+      "sourceSequence": 52,
+      "lineStart": 52,
+      "lineEnd": 52,
+      "sourcePairStart": 119,
+      "sourcePairEnd": 120
+    },
+    {
+      "id": "passage-053",
+      "sourceSequence": 53,
+      "lineStart": 53,
+      "lineEnd": 53,
+      "sourcePairStart": 121,
+      "sourcePairEnd": 121
+    },
+    {
+      "id": "passage-054",
+      "sourceSequence": 54,
+      "lineStart": 54,
+      "lineEnd": 54,
+      "sourcePairStart": 122,
+      "sourcePairEnd": 122
+    },
+    {
+      "id": "passage-055",
+      "sourceSequence": 55,
+      "lineStart": 55,
+      "lineEnd": 55,
+      "sourcePairStart": 123,
+      "sourcePairEnd": 123
+    },
+    {
+      "id": "passage-056",
+      "sourceSequence": 56,
+      "lineStart": 56,
+      "lineEnd": 56,
+      "sourcePairStart": 124,
+      "sourcePairEnd": 124
+    },
+    {
+      "id": "passage-057",
+      "sourceSequence": 57,
+      "lineStart": 57,
+      "lineEnd": 57,
+      "sourcePairStart": 125,
+      "sourcePairEnd": 125
+    },
+    {
+      "id": "passage-058",
+      "sourceSequence": 58,
+      "lineStart": 58,
+      "lineEnd": 58,
+      "sourcePairStart": 126,
+      "sourcePairEnd": 126
+    },
+    {
+      "id": "passage-059",
+      "sourceSequence": 59,
+      "lineStart": 59,
+      "lineEnd": 59,
+      "sourcePairStart": 127,
+      "sourcePairEnd": 127
+    },
+    {
+      "id": "passage-060",
+      "sourceSequence": 60,
+      "lineStart": 60,
+      "lineEnd": 60,
+      "sourcePairStart": 128,
+      "sourcePairEnd": 128
+    },
+    {
+      "id": "passage-061",
+      "sourceSequence": 61,
+      "lineStart": 61,
+      "lineEnd": 61,
+      "sourcePairStart": 129,
+      "sourcePairEnd": 130
+    },
+    {
+      "id": "passage-062",
+      "sourceSequence": 62,
+      "lineStart": 62,
+      "lineEnd": 62,
+      "sourcePairStart": 131,
+      "sourcePairEnd": 132
+    },
+    {
+      "id": "passage-063",
+      "sourceSequence": 63,
+      "lineStart": 63,
+      "lineEnd": 63,
+      "sourcePairStart": 133,
+      "sourcePairEnd": 134
+    },
+    {
+      "id": "passage-064",
+      "sourceSequence": 64,
+      "lineStart": 64,
+      "lineEnd": 64,
+      "sourcePairStart": 135,
+      "sourcePairEnd": 136
+    },
+    {
+      "id": "passage-065",
+      "sourceSequence": 65,
+      "lineStart": 65,
+      "lineEnd": 65,
+      "sourcePairStart": 137,
+      "sourcePairEnd": 137
+    },
+    {
+      "id": "passage-066",
+      "sourceSequence": 66,
+      "lineStart": 66,
+      "lineEnd": 66,
+      "sourcePairStart": 138,
+      "sourcePairEnd": 138
+    },
+    {
+      "id": "passage-067",
+      "sourceSequence": 67,
+      "lineStart": 67,
+      "lineEnd": 67,
+      "sourcePairStart": 139,
+      "sourcePairEnd": 140
+    },
+    {
+      "id": "passage-068",
+      "sourceSequence": 68,
+      "lineStart": 68,
+      "lineEnd": 68,
+      "sourcePairStart": 141,
+      "sourcePairEnd": 141
+    },
+    {
+      "id": "passage-069",
+      "sourceSequence": 69,
+      "lineStart": 69,
+      "lineEnd": 69,
+      "sourcePairStart": 142,
+      "sourcePairEnd": 142
+    },
+    {
+      "id": "passage-070",
+      "sourceSequence": 70,
+      "lineStart": 70,
+      "lineEnd": 70,
+      "sourcePairStart": 143,
+      "sourcePairEnd": 144
+    },
+    {
+      "id": "passage-071",
+      "sourceSequence": 71,
+      "lineStart": 71,
+      "lineEnd": 71,
+      "sourcePairStart": 145,
+      "sourcePairEnd": 146
+    },
+    {
+      "id": "passage-072",
+      "sourceSequence": 72,
+      "lineStart": 72,
+      "lineEnd": 72,
+      "sourcePairStart": 147,
+      "sourcePairEnd": 147
+    },
+    {
+      "id": "passage-073",
+      "sourceSequence": 73,
+      "lineStart": 73,
+      "lineEnd": 73,
+      "sourcePairStart": 148,
+      "sourcePairEnd": 149
+    },
+    {
+      "id": "passage-074",
+      "sourceSequence": 74,
+      "lineStart": 74,
+      "lineEnd": 74,
+      "sourcePairStart": 150,
+      "sourcePairEnd": 151
+    },
+    {
+      "id": "passage-075",
+      "sourceSequence": 75,
+      "lineStart": 75,
+      "lineEnd": 75,
+      "sourcePairStart": 152,
+      "sourcePairEnd": 154
+    },
+    {
+      "id": "passage-076",
+      "sourceSequence": 76,
+      "lineStart": 76,
+      "lineEnd": 76,
+      "sourcePairStart": 155,
+      "sourcePairEnd": 157
+    },
+    {
+      "id": "passage-077",
+      "sourceSequence": 77,
+      "lineStart": 77,
+      "lineEnd": 77,
+      "sourcePairStart": 158,
+      "sourcePairEnd": 159
+    },
+    {
+      "id": "passage-078",
+      "sourceSequence": 78,
+      "lineStart": 78,
+      "lineEnd": 78,
+      "sourcePairStart": 160,
+      "sourcePairEnd": 163
+    },
+    {
+      "id": "passage-079",
+      "sourceSequence": 79,
+      "lineStart": 79,
+      "lineEnd": 79,
+      "sourcePairStart": 164,
+      "sourcePairEnd": 164
+    },
+    {
+      "id": "passage-080",
+      "sourceSequence": 80,
+      "lineStart": 80,
+      "lineEnd": 80,
+      "sourcePairStart": 165,
+      "sourcePairEnd": 168
+    },
+    {
+      "id": "passage-081",
+      "sourceSequence": 81,
+      "lineStart": 81,
+      "lineEnd": 81,
+      "sourcePairStart": 169,
+      "sourcePairEnd": 172
+    },
+    {
+      "id": "passage-082",
+      "sourceSequence": 82,
+      "lineStart": 82,
+      "lineEnd": 82,
+      "sourcePairStart": 173,
+      "sourcePairEnd": 174
+    },
+    {
+      "id": "passage-083",
+      "sourceSequence": 83,
+      "lineStart": 83,
+      "lineEnd": 83,
+      "sourcePairStart": 175,
+      "sourcePairEnd": 178
+    },
+    {
+      "id": "passage-084",
+      "sourceSequence": 84,
+      "lineStart": 84,
+      "lineEnd": 84,
+      "sourcePairStart": 179,
+      "sourcePairEnd": 179
+    },
+    {
+      "id": "passage-085",
+      "sourceSequence": 85,
+      "lineStart": 85,
+      "lineEnd": 85,
+      "sourcePairStart": 180,
+      "sourcePairEnd": 183
+    },
+    {
+      "id": "passage-086",
+      "sourceSequence": 86,
+      "lineStart": 86,
+      "lineEnd": 86,
+      "sourcePairStart": 184,
+      "sourcePairEnd": 187
+    },
+    {
+      "id": "passage-087",
+      "sourceSequence": 87,
+      "lineStart": 87,
+      "lineEnd": 87,
+      "sourcePairStart": 188,
+      "sourcePairEnd": 191
+    },
+    {
+      "id": "passage-088",
+      "sourceSequence": 88,
+      "lineStart": 88,
+      "lineEnd": 88,
+      "sourcePairStart": 192,
+      "sourcePairEnd": 192
+    },
+    {
+      "id": "passage-089",
+      "sourceSequence": 89,
+      "lineStart": 89,
+      "lineEnd": 89,
+      "sourcePairStart": 193,
+      "sourcePairEnd": 195
+    },
+    {
+      "id": "passage-090",
+      "sourceSequence": 90,
+      "lineStart": 90,
+      "lineEnd": 90,
+      "sourcePairStart": 196,
+      "sourcePairEnd": 197
+    },
+    {
+      "id": "passage-091",
+      "sourceSequence": 91,
+      "lineStart": 91,
+      "lineEnd": 91,
+      "sourcePairStart": 198,
+      "sourcePairEnd": 201
+    },
+    {
+      "id": "passage-092",
+      "sourceSequence": 92,
+      "lineStart": 92,
+      "lineEnd": 92,
+      "sourcePairStart": 202,
+      "sourcePairEnd": 202
+    },
+    {
+      "id": "passage-093",
+      "sourceSequence": 93,
+      "lineStart": 93,
+      "lineEnd": 93,
+      "sourcePairStart": 203,
+      "sourcePairEnd": 203
+    },
+    {
+      "id": "passage-094",
+      "sourceSequence": 94,
+      "lineStart": 94,
+      "lineEnd": 94,
+      "sourcePairStart": 204,
+      "sourcePairEnd": 206
+    },
+    {
+      "id": "passage-095",
+      "sourceSequence": 95,
+      "lineStart": 95,
+      "lineEnd": 95,
+      "sourcePairStart": 207,
+      "sourcePairEnd": 208
+    },
+    {
+      "id": "passage-096",
+      "sourceSequence": 96,
+      "lineStart": 96,
+      "lineEnd": 96,
+      "sourcePairStart": 209,
+      "sourcePairEnd": 210
+    },
+    {
+      "id": "passage-097",
+      "sourceSequence": 97,
+      "lineStart": 97,
+      "lineEnd": 97,
+      "sourcePairStart": 211,
+      "sourcePairEnd": 212
+    },
+    {
+      "id": "passage-098",
+      "sourceSequence": 98,
+      "lineStart": 98,
+      "lineEnd": 98,
+      "sourcePairStart": 213,
+      "sourcePairEnd": 216
+    },
+    {
+      "id": "passage-099",
+      "sourceSequence": 99,
+      "lineStart": 99,
+      "lineEnd": 99,
+      "sourcePairStart": 217,
+      "sourcePairEnd": 218
+    },
+    {
+      "id": "passage-100",
+      "sourceSequence": 100,
+      "lineStart": 100,
+      "lineEnd": 100,
+      "sourcePairStart": 219,
+      "sourcePairEnd": 222
+    }
   ]
 }

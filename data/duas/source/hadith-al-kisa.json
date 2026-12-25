@@ -7,115 +7,1956 @@
   "order": 36,
   "source": {
     "provider": "Duas.org",
-    "label": "Duas.org — Hadith al-Kisa (Arabic and English)",
-    "url": "https://www.duas.org/hadis-kisa-desktop.htm",
+    "label": "Duas.org — Hadith al-Kisa (Arabic, English and phrase alignment)",
+    "url": "https://www.duas.org/hadis-e-kisa.html",
     "terms_url": "https://www.duas.org/mobile/about-us.html",
     "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
-    "crossReference": "Duas.org — Hadith al-Kisa English/Urdu PDF: https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf"
+    "crossReference": "https://www.duas.org/ppt/hadis-e-kisa.htm; https://www.duas.org/pdfs/hadiskisa.pdf",
+    "editorialReference": "https://www.duas.org/hadis-e-kisa.html"
   },
-  "attribution": "Arabic text and a working English rendering based on the Duas.org Hadith al-Kisa edition; which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
-  "storageChunkSize": 30,
+  "attribution": "Arabic phrase boundaries and aligned English meanings are imported from the user-specified Duas.org Hadith al-Kisa page. The readable presentation is used only as a markup fallback if the primary page does not expose aligned phrase columns. Duas.org states that its content may be freely used without copyright and appreciates a reference to the site. Duas.org notes that errors may exist in Arabic text, punctuation, transliteration and translation, and that verifying authenticity or chains of narrators is beyond its scope. This import therefore remains review-required.",
   "sourceStatus": "imported-review-required",
-  "segmentationMethod": "Complete Arabic source text grouped into natural phrase passages; the shared build pipeline generates fine-grained recitation lines without splitting translation alignment.",
+  "sourcePairCount": 114,
+  "storageChunkSize": 30,
+  "segmentationMethod": "One Duas.org source phrase row per recitation segment; Arabic, transliteration and English remain aligned to the same source row.",
   "records": [
     {
       "id": "passage-001",
       "sequence": 1,
-      "arabic_text": "اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ عَنْ فَاطِمَةَ الزَّهْرَاءِ عَلَيْهَا السَّلَامُ بِنْتِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ أَنَّهَا قَالَتْ دَخَلَ عَلَيَّ أَبِي رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فِي بَعْضِ الْأَيَّامِ فَقَالَ السَّلَامُ عَلَيْكِ يَا فَاطِمَةُ فَقُلْتُ عَلَيْكَ السَّلَامُ قَالَ إِنِّي أَجِدُ فِي بَدَنِي ضَعْفًا فَقُلْتُ لَهُ أُعِيذُكَ بِاللَّهِ يَا أَبَتَاهُ مِنَ الضَّعْفِ",
-      "english_text": "O Allah, bless Muhammad and the family of Muhammad. In the name of Allah, the All-beneficent, the All-merciful. It is related from Fatimah al-Zahra, daughter of the Messenger of Allah, that she said: My father, the Messenger of Allah, came to me one day and said, “Peace be upon you, Fatimah.” I replied, “And upon you be peace.” He said, “I feel weakness in my body.” I said, “May Allah protect you, my father, from weakness.”"
+      "arabic_text": "اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ",
+      "transliteration": "allahumma salli ala muhammadin wa ali muhammad",
+      "english_text": "O' Allāh send Your blessings on Muhammad and the family of Muhammad.",
+      "source_pair_start": 1,
+      "source_pair_end": 1,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-001",
+        "title": "Recitation segment 1",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-002",
       "sequence": 2,
-      "arabic_text": "فَقَالَ يَا فَاطِمَةُ ائْتِينِي بِالْكِسَاءِ الْيَمَانِيِّ فَغَطِّينِي بِهِ فَأَتَيْتُهُ بِالْكِسَاءِ الْيَمَانِيِّ فَغَطَّيْتُهُ بِهِ وَصِرْتُ أَنْظُرُ إِلَيْهِ وَإِذَا وَجْهُهُ يَتَلَأْلَأُ كَأَنَّهُ الْبَدْرُ فِي لَيْلَةِ تَمَامِهِ وَكَمَالِهِ",
-      "english_text": "He said, “Fatimah, bring me the Yemeni cloak and cover me with it.” I brought him the Yemeni cloak and covered him with it. I looked at him and saw his face shining like the full moon on a night of its perfection."
+      "arabic_text": "بِسْمِ ٱللَّـهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "transliteration": "bismi allahi alrrahmini alrrahimi",
+      "english_text": "In the Name of Allāh,the All-beneficent, the All-merciful",
+      "source_pair_start": 2,
+      "source_pair_end": 2,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-002",
+        "title": "Recitation segment 2",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-003",
       "sequence": 3,
-      "arabic_text": "فَمَا كَانَتْ إِلَّا سَاعَةً وَإِذَا بِوَلَدِيَ الْحَسَنِ قَدْ أَقْبَلَ وَقَالَ السَّلَامُ عَلَيْكِ يَا أُمَّاهُ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي فَقَالَ يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ جَدِّي رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فَقُلْتُ نَعَمْ إِنَّ جَدَّكَ تَحْتَ الْكِسَاءِ",
-      "english_text": "After a while, my son al-Hasan came in and greeted me. I replied, “Peace be upon you, O delight of my eyes and fruit of my heart.” He said, “Mother, I smell a beautiful fragrance, as though it were the fragrance of my grandfather, the Messenger of Allah.” I replied, “Yes, your grandfather is beneath the cloak.”"
+      "arabic_text": "عَنْ فاطِمَةَ الزَّهْراءِ عَلَيْهَا اَلسلام بِنْتِ رَسُول ِاللّه صَلَّى اللهُ عَلَيْهِ وَآلِهِ أَنَّها قالَتْ :",
+      "transliteration": "an faat'imataz-zah-raaa-i (alayhas-salaam) binti rasoolil-laahi (S) qaalat :",
+      "english_text": "Fatimatuz-Zahra, the daughter of the Prophet (s), peace be on them, is to have thus related ( an event ) :",
+      "source_pair_start": 3,
+      "source_pair_end": 3,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-003",
+        "title": "Recitation segment 3",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-004",
       "sequence": 4,
-      "arabic_text": "فَأَقْبَلَ الْحَسَنُ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا جَدَّاهُ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَدْخُلَ مَعَكَ تَحْتَ الْكِسَاءِ فَقَالَ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا صَاحِبَ حَوْضِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ مَعَهُ تَحْتَ الْكِسَاءِ",
-      "english_text": "Al-Hasan approached the cloak and said, “Peace be upon you, my grandfather, O Messenger of Allah. Will you allow me to enter beneath the cloak with you?” He replied, “Peace be upon you, my son and the keeper of my Pond. I give you permission.” Al-Hasan entered beneath the cloak with him."
+      "arabic_text": "دَخَلَ عَلَيَّ أَبِي رَسُولُ اللّهِ صَلَّى اللهُ عَلَيْهِ وَآلِهِ فِي بَعْضِ الاْيَّامِ فَقالَ:",
+      "transliteration": "dakhala a'lay-ya abee rasoolul-laahi (S) fee baa'-z'il ay-yaami faqaala :",
+      "english_text": "My father, the Prophet (s) of Allah, came to my house one day and said to me:",
+      "source_pair_start": 4,
+      "source_pair_end": 4,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-004",
+        "title": "Recitation segment 4",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-005",
       "sequence": 5,
-      "arabic_text": "فَمَا كَانَتْ إِلَّا سَاعَةً وَإِذَا بِوَلَدِيَ الْحُسَيْنِ قَدْ أَقْبَلَ وَقَالَ السَّلَامُ عَلَيْكِ يَا أُمَّاهُ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي فَقَالَ لِي يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ جَدِّي رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فَقُلْتُ نَعَمْ إِنَّ جَدَّكَ وَأَخَاكَ تَحْتَ الْكِسَاءِ",
-      "english_text": "After a while, my son al-Husayn came in and greeted me. I replied, “Peace be upon you, my son, O delight of my eyes and fruit of my heart.” He said, “Mother, I smell a beautiful fragrance, as though it were the fragrance of my grandfather, the Messenger of Allah.” I replied, “Yes, your grandfather and your brother are beneath the cloak.”"
+      "arabic_text": "السَّلامُ عَلَيْكِ يَا فاطِمَةُ",
+      "transliteration": "as-salaamu a'lay-ki yaa faat'imah",
+      "english_text": "\"Peace be on you, Fatimah\"",
+      "source_pair_start": 5,
+      "source_pair_end": 5,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-005",
+        "title": "Recitation segment 5",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-006",
       "sequence": 6,
-      "arabic_text": "فَدَنَا الْحُسَيْنُ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا جَدَّاهُ السَّلَامُ عَلَيْكَ يَا مَنِ اخْتَارَهُ اللَّهُ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمَا تَحْتَ الْكِسَاءِ فَقَالَ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا شَافِعَ أُمَّتِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ مَعَهُمَا تَحْتَ الْكِسَاءِ",
-      "english_text": "Al-Husayn approached the cloak and said, “Peace be upon you, my grandfather, whom Allah chose. May I be with you beneath the cloak?” He replied, “Peace be upon you, my son and intercessor for my community. I give you permission.” Al-Husayn entered beneath the cloak with them."
+      "arabic_text": "فَقُلْتُ: عَلَيْكَ السَّلامُ",
+      "transliteration": "faqul-tu : a'lay-kas-salaam",
+      "english_text": "I replied : \"And upon you be peace\"",
+      "source_pair_start": 6,
+      "source_pair_end": 6,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-006",
+        "title": "Recitation segment 6",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-007",
       "sequence": 7,
-      "arabic_text": "فَأَقْبَلَ عِنْدَ ذَلِكَ أَبُو الْحَسَنِ عَلِيُّ بْنُ أَبِي طَالِبٍ وَقَالَ السَّلَامُ عَلَيْكِ يَا بِنْتَ رَسُولِ اللَّهِ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا أَبَا الْحَسَنِ وَيَا أَمِيرَ الْمُؤْمِنِينَ فَقَالَ يَا فَاطِمَةُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ أَخِي وَابْنِ عَمِّي رَسُولِ اللَّهِ فَقُلْتُ نَعَمْ هَا هُوَ مَعَ وَلَدَيْكَ تَحْتَ الْكِسَاءِ",
-      "english_text": "Then Abu al-Hasan Ali ibn Abi Talib came and greeted me, “Peace be upon you, daughter of the Messenger of Allah.” I replied, “And upon you be peace, O Abu al-Hasan and Commander of the Faithful.” He said, “Fatimah, I smell a beautiful fragrance, as though it were the fragrance of my brother and cousin, the Messenger of Allah.” I replied, “Yes, he is beneath the cloak with your two sons.”"
+      "arabic_text": "قالَ: إِنِّي أَجِدُ فِي بَدَنِي ضُعْفا",
+      "transliteration": "qaala : in-neee ajidu fee badanee z'ua'-faan'",
+      "english_text": "Then he said : \"I feel weakness in my body\"",
+      "source_pair_start": 7,
+      "source_pair_end": 7,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-007",
+        "title": "Recitation segment 7",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-008",
       "sequence": 8,
-      "arabic_text": "فَأَقْبَلَ عَلِيٌّ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِسَاءِ فَقَالَ لَهُ وَعَلَيْكَ السَّلَامُ يَا أَخِي وَيَا وَصِيِّي وَخَلِيفَتِي وَصَاحِبَ لِوَائِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ عَلِيٌّ تَحْتَ الْكِسَاءِ ثُمَّ أَتَيْتُ نَحْوَ الْكِسَاءِ وَقُلْتُ السَّلَامُ عَلَيْكَ يَا أَبَتَاهُ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِسَاءِ قَالَ وَعَلَيْكِ السَّلَامُ يَا بِنْتِي وَيَا بَضْعَتِي قَدْ أَذِنْتُ لَكِ فَدَخَلْتُ تَحْتَ الْكِسَاءِ",
-      "english_text": "Ali approached the cloak and asked permission to join them. The Prophet replied, “Peace be upon you, my brother, my successor, my vicegerent and bearer of my standard. I give you permission.” Ali entered beneath the cloak. I then approached and asked, “Peace be upon you, my father, O Messenger of Allah. May I be with you beneath the cloak?” He replied, “Peace be upon you, my daughter and part of myself. I give you permission.” I entered beneath the cloak."
+      "arabic_text": "فَقُلْتُ لَهُ: أُعِيذُكَ بِاللّهِ يَا أَبَتاهُ مِنَ الضُّعْفِ",
+      "transliteration": "faqul-tu lahooo : ue'ed'uka bil-laahi yaa abataahoo manaz'-z'ua'fi",
+      "english_text": "I said : \"May Allah protect you from weakness, father\"",
+      "source_pair_start": 8,
+      "source_pair_end": 8,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-008",
+        "title": "Recitation segment 8",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-009",
       "sequence": 9,
-      "arabic_text": "فَلَمَّا اكْتَمَلْنَا جَمِيعًا تَحْتَ الْكِسَاءِ أَخَذَ أَبِي رَسُولُ اللَّهِ بِطَرَفَيِ الْكِسَاءِ وَأَوْمَأَ بِيَدِهِ الْيُمْنَى إِلَى السَّمَاءِ وَقَالَ اللَّهُمَّ إِنَّ هَؤُلَاءِ أَهْلُ بَيْتِي وَخَاصَّتِي وَحَامَّتِي لَحْمُهُمْ لَحْمِي وَدَمُهُمْ دَمِي يُؤْلِمُنِي مَا يُؤْلِمُهُمْ وَيَحْزُنُنِي مَا يَحْزُنُهُمْ أَنَا حَرْبٌ لِمَنْ حَارَبَهُمْ وَسِلْمٌ لِمَنْ سَالَمَهُمْ وَعَدُوٌّ لِمَنْ عَادَاهُمْ وَمُحِبٌّ لِمَنْ أَحَبَّهُمْ إِنَّهُمْ مِنِّي وَأَنَا مِنْهُمْ",
-      "english_text": "When we had all gathered beneath the cloak, my father, the Messenger of Allah, took its two ends, raised his right hand towards the heavens and prayed: “O Allah, these are the people of my Household, my special ones and my close supporters. Their flesh is my flesh and their blood is my blood. What pains them pains me; what grieves them grieves me. I am at war with those who fight them, at peace with those who are at peace with them, an enemy of those who oppose them and a friend of those who love them. They are from me and I am from them.”"
+      "arabic_text": "فَقَالَ: �يَا فَاطِمَةُ! ٱئْتِينِي بِٱلْكِسَاءِ ٱلْيَمَانِيِّ فَغَطِّينِي بِهِ.",
+      "transliteration": "faqaala : yaa faat'imatu ee-teenee bil-kasaaa-il-yamaanee faghat-teenee bihi",
+      "english_text": "He said : \"Fatimah, please bring the Yemeni cloak and cover me with it\"",
+      "source_pair_start": 9,
+      "source_pair_end": 9,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-009",
+        "title": "Recitation segment 9",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-010",
       "sequence": 10,
-      "arabic_text": "فَاجْعَلْ صَلَوَاتِكَ وَبَرَكَاتِكَ وَرَحْمَتَكَ وَغُفْرَانَكَ وَرِضْوَانَكَ عَلَيَّ وَعَلَيْهِمْ وَأَذْهِبْ عَنْهُمُ الرِّجْسَ وَطَهِّرْهُمْ تَطْهِيرًا فَقَالَ اللَّهُ عَزَّ وَجَلَّ يَا مَلَائِكَتِي وَيَا سُكَّانَ سَمَاوَاتِي إِنِّي مَا خَلَقْتُ سَمَاءً مَبْنِيَّةً وَلَا أَرْضًا مَدْحِيَّةً وَلَا قَمَرًا مُنِيرًا وَلَا شَمْسًا مُضِيئَةً وَلَا فَلَكًا يَدُورُ وَلَا بَحْرًا يَجْرِي وَلَا فُلْكًا يَسْرِي إِلَّا فِي مَحَبَّةِ هَؤُلَاءِ الْخَمْسَةِ الَّذِينَ هُمْ تَحْتَ الْكِسَاءِ",
-      "english_text": "“Bestow Your blessings, benedictions, mercy, forgiveness and pleasure upon me and upon them, and remove impurity from them and purify them thoroughly.” Then Allah, the Almighty, said: “O My angels and inhabitants of My heavens! I did not create the raised sky, the spread-out earth, the shining moon, the radiant sun, the revolving sphere, the flowing sea or the sailing ships except for the love of these Five who are beneath the cloak.”"
+      "arabic_text": "فَأَتَيْتُهُ بالْكِساءِ الْـيَمانِي فَغَطَّيْتُهُ بِهِ",
+      "transliteration": "fa atay-tuhoo bil-kisaaa-il-yamaanee faghat-tay-tuhoo bihi",
+      "english_text": "So, I brought the Yemeni cloak and covered him with it.",
+      "source_pair_start": 10,
+      "source_pair_end": 10,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-010",
+        "title": "Recitation segment 10",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-011",
       "sequence": 11,
-      "arabic_text": "فَقَالَ الْأَمِينُ جَبْرَائِيلُ يَا رَبِّ وَمَنْ تَحْتَ الْكِسَاءِ فَقَالَ عَزَّ وَجَلَّ هُمْ أَهْلُ بَيْتِ النُّبُوَّةِ وَمَعْدِنُ الرِّسَالَةِ هُمْ فَاطِمَةُ وَأَبُوهَا وَبَعْلُهَا وَبَنُوهَا فَقَالَ جَبْرَائِيلُ يَا رَبِّ أَتَأْذَنُ لِي أَنْ أَهْبِطَ إِلَى الْأَرْضِ لِأَكُونَ مَعَهُمْ سَادِسًا فَقَالَ اللَّهُ نَعَمْ قَدْ أَذِنْتُ لَكَ",
-      "english_text": "Gabriel, the trusted angel, asked, “My Lord, who is beneath the cloak?” Allah replied, “They are the Household of Prophethood and the source of the Message: Fatimah, her father, her husband and her two sons.” Gabriel asked, “My Lord, do You permit me to descend to the earth and be the sixth with them?” Allah said, “Yes, I have given you permission.”"
+      "arabic_text": "وَصرْتُ أَنْظُرُ إِلَيْهِ وَإِذا وَجْهُهُ يَتَلَأَلَؤُ",
+      "transliteration": "wa s'ur-tu anz'uru ilay-hee wa id'aa waj-hahoo yatal-lau",
+      "english_text": "Then, I looked at him and saw that his face was shining",
+      "source_pair_start": 11,
+      "source_pair_end": 11,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-011",
+        "title": "Recitation segment 11",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-012",
       "sequence": 12,
-      "arabic_text": "فَهَبَطَ الْأَمِينُ جَبْرَائِيلُ وَقَالَ السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ الْعَلِيُّ الْأَعْلَى يُقْرِئُكَ السَّلَامَ وَيَخُصُّكَ بِالتَّحِيَّةِ وَالْإِكْرَامِ وَيَقُولُ لَكَ وَعِزَّتِي وَجَلَالِي إِنِّي مَا خَلَقْتُ سَمَاءً مَبْنِيَّةً وَلَا أَرْضًا مَدْحِيَّةً وَلَا قَمَرًا مُنِيرًا وَلَا شَمْسًا مُضِيئَةً وَلَا فَلَكًا يَدُورُ وَلَا بَحْرًا يَجْرِي وَلَا فُلْكًا يَسْرِي إِلَّا لِأَجْلِكُمْ وَمَحَبَّتِكُمْ وَقَدْ أَذِنَ لِي أَنْ أَدْخُلَ مَعَكُمْ فَهَلْ تَأْذَنُ لِي يَا رَسُولَ اللَّهِ فَقَالَ رَسُولُ اللَّهِ وَعَلَيْكَ السَّلَامُ يَا أَمِينَ وَحْيِ اللَّهِ نَعَمْ قَدْ أَذِنْتُ لَكَ فَدَخَلَ جَبْرَائِيلُ مَعَنَا تَحْتَ الْكِسَاءِ",
-      "english_text": "Gabriel descended and said, “Peace be upon you, O Messenger of Allah. The Most High conveys His peace and greetings to you and says: By My might and majesty, I did not create the raised sky, the spread-out earth, the shining moon, the radiant sun, the revolving sphere, the flowing sea or the sailing ships except for your sake and love. I have been permitted to enter with you; will you allow me, O Messenger of Allah?” The Messenger of Allah replied, “Peace be upon you, O trusted bearer of Allah's revelation. Yes, I give you permission.” Gabriel entered beneath the cloak with us."
+      "arabic_text": "كَأَنَّهُ الْبَدْرُ فِي لَيْلَة تَمامِهِ وَكَمالِهِ",
+      "transliteration": "kaan-nahul-bad-ru fee lay-lati tamaamihee wa kamaalih",
+      "english_text": "like a full moon with its glory and splendor",
+      "source_pair_start": 12,
+      "source_pair_end": 12,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-012",
+        "title": "Recitation segment 12",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-013",
       "sequence": 13,
-      "arabic_text": "فَقَالَ جَبْرَائِيلُ لِأَبِي إِنَّ اللَّهَ قَدْ أَوْحَى إِلَيْكُمْ يَقُولُ إِنَّمَا يُرِيدُ اللَّهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا",
-      "english_text": "Gabriel said to my father, “Allah has revealed to you: ‘Indeed Allah desires to remove impurity from you, O People of the Household, and to purify you completely.’”"
+      "arabic_text": "فَمَا كانَتْ إِلاّ ساعَةً وَإِذا بِوَلَدِيَ الْحَسَنِ عليه السلام قَدْ أَقْبَلَ",
+      "transliteration": "famaa kaanat il-laa saaa'taw-wa id'aa biwaladiyal-h'asani (alayhis-salaam) qad aq-bala",
+      "english_text": "After a while, my son Hasan came in",
+      "source_pair_start": 13,
+      "source_pair_end": 13,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-013",
+        "title": "Recitation segment 13",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-014",
       "sequence": 14,
-      "arabic_text": "فَقَالَ عَلِيٌّ لِأَبِي يَا رَسُولَ اللَّهِ أَخْبِرْنِي مَا لِجُلُوسِنَا هَذَا تَحْتَ الْكِسَاءِ مِنَ الْفَضْلِ عِنْدَ اللَّهِ فَقَالَ النَّبِيُّ وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيًّا وَاصْطَفَانِي بِالرِّسَالَةِ نَجِيًّا مَا ذُكِرَ خَبَرُنَا هَذَا فِي مَحْفِلٍ مِنْ مَحَافِلِ أَهْلِ الْأَرْضِ وَفِيهِ جَمْعٌ مِنْ شِيعَتِنَا وَمُحِبِّينَا إِلَّا وَنَزَلَتْ عَلَيْهِمُ الرَّحْمَةُ وَحَفَّتْ بِهِمُ الْمَلَائِكَةُ وَاسْتَغْفَرَتْ لَهُمْ إِلَى أَنْ يَتَفَرَّقُوا",
-      "english_text": "Ali asked, “O Messenger of Allah, what merit has Allah granted for our gathering beneath this cloak?” The Prophet replied, “By the One who sent me as a Prophet in truth and chose me as a Messenger, whenever this account of ours is mentioned in a gathering on earth in which a group of our followers and friends is present, mercy descends upon them, the angels surround them and seek forgiveness for them until they disperse.”"
+      "arabic_text": "وَقالَ: السَّلامُ عَلَيْكِ يَا أُمَّاهُ",
+      "transliteration": "wa qaala : as-salaamu a'lay-ki yaaa um-maah",
+      "english_text": "and said : \"Peace be on you, mother\"",
+      "source_pair_start": 14,
+      "source_pair_end": 14,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-014",
+        "title": "Recitation segment 14",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-015",
       "sequence": 15,
-      "arabic_text": "فَقَالَ عَلِيٌّ عَلَيْهِ السَّلَامُ إِذًا وَاللَّهِ فُزْنَا وَفَازَ شِيعَتُنَا وَرَبِّ الْكَعْبَةِ فَقَالَ أَبِي رَسُولُ اللَّهِ وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيًّا وَاصْطَفَانِي بِالرِّسَالَةِ نَجِيًّا مَا ذُكِرَ خَبَرُنَا هَذَا فِي مَحْفِلٍ مِنْ مَحَافِلِ أَهْلِ الْأَرْضِ وَفِيهِ جَمْعٌ مِنْ شِيعَتِنَا وَمُحِبِّينَا وَفِيهِمْ مَهْمُومٌ إِلَّا وَفَرَّجَ اللَّهُ هَمَّهُ وَلَا مَغْمُومٌ إِلَّا وَكَشَفَ اللَّهُ غَمَّهُ وَلَا طَالِبُ حَاجَةٍ إِلَّا وَقَضَى اللَّهُ حَاجَتَهُ",
-      "english_text": "Ali said, “By the Lord of the Ka'bah, we have succeeded, and our followers have succeeded.” My father, the Messenger of Allah, then said, “By the One who sent me as a Prophet in truth and chose me as a Messenger, whenever this account is mentioned in a gathering of our followers and friends, no one among them who is troubled remains without Allah relieving their trouble; no distressed person remains without Allah removing their distress; and no one seeking a need remains without Allah fulfilling that need.”"
+      "arabic_text": "فَقُلتُ: وَعَلَيْكَ السَّلامُ يَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي",
+      "transliteration": "faqul-tu : wa a'lay-kas-salaamu yaa qur-rata a'y-nee wa thamarata fuaadee",
+      "english_text": "I replied : \"And upon you be peace, O light of my eyes, and the delight of my heart\"",
+      "source_pair_start": 15,
+      "source_pair_end": 15,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-015",
+        "title": "Recitation segment 15",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     },
     {
       "id": "passage-016",
       "sequence": 16,
-      "arabic_text": "فَقَالَ عَلِيٌّ عَلَيْهِ السَّلَامُ إِذًا وَاللَّهِ فُزْنَا وَسُعِدْنَا وَكَذَلِكَ شِيعَتُنَا فَازُوا وَسُعِدُوا فِي الدُّنْيَا وَالْآخِرَةِ وَرَبِّ الْكَعْبَةِ اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ",
-      "english_text": "Ali, peace be upon him, said, “Then, by Allah, we have won and attained happiness, and so have our followers. They have won and attained happiness in this world and the Hereafter, by the Lord of the Ka'bah.” O Allah, bless Muhammad and the family of Muhammad."
+      "arabic_text": "فَقَالَ: يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رائِحَةً طَيِّبَةً",
+      "transliteration": "faqaala : yaa um-maahoo in-nee ashum-mu i'ndaki raaa-ih'atin tay-yibatin",
+      "english_text": "He then said : \"O Mother! I smell a fragrance so sweet",
+      "source_pair_start": 16,
+      "source_pair_end": 16,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-016",
+        "title": "Recitation segment 16",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-017",
+      "sequence": 17,
+      "arabic_text": "كَأَنَّها رائِحَةُ جَدِّي رَسُولِ اللّه صَلَّى اللهُ عَلَيْهِ وَآلِهِ",
+      "transliteration": "kaan-nahaa raaa-ih'atu jad-dee rasoolil-laah",
+      "english_text": "and so pure as that of my grandfather, the Prophet (s) of Allah\"",
+      "source_pair_start": 17,
+      "source_pair_end": 17,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-017",
+        "title": "Recitation segment 17",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-018",
+      "sequence": 18,
+      "arabic_text": "فَقُلْتُ: نَعَمْ إِنَّ جَدَّكَ تَحْتَ الْكِساءِ",
+      "transliteration": "faqul-tu : naa'm in-na jad-daka tah'-tal-kisaaa",
+      "english_text": "I replied : \"Yes. Your grandfather is underneath the cloak\"",
+      "source_pair_start": 18,
+      "source_pair_end": 18,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-018",
+        "title": "Recitation segment 18",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-019",
+      "sequence": 19,
+      "arabic_text": "فَأَقْبَلَ الْحَسَنُ نَحْوَ الْكِساءِ وَقالَ: السَّلامُ عَلَيْكَ يَا جَدَّاهُ يَا رَسُولَ اللّهِ",
+      "transliteration": "fa aq-balal-h'asanu nah'-wal-kisaaa-i wa qaala : as-salaamu a'lay-ka yaa jad-daahoo yaa rasoolal-laahi",
+      "english_text": "Hasan went near the cloak and said : \"Peace be on you, my grandfather, the Prophet (s) of Allah;",
+      "source_pair_start": 19,
+      "source_pair_end": 19,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-019",
+        "title": "Recitation segment 19",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-020",
+      "sequence": 20,
+      "arabic_text": "أَتَأْذَنُ لِي أَنْ أَدْخُلَ مَعَكَ تَحْتَ الْكِساءِ",
+      "transliteration": "ata-d'anu leee an ad-khula maa'ka tah'-tal-kisaaa",
+      "english_text": "May I enter the cloak with you?\"",
+      "source_pair_start": 20,
+      "source_pair_end": 20,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-020",
+        "title": "Recitation segment 20",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-021",
+      "sequence": 21,
+      "arabic_text": "فَقالَ: وَعَلَيْكَ السَّلامُ يَا وَلَدِي وَيَا صاحِبَ حَوْضِي",
+      "transliteration": "qaala : wa a'lay-kas-salaamu yaa waladee wa yaa s'aah'iba h'awz'ee",
+      "english_text": "He replied : \"And upon you be peace, my son and the master of my fountain (Kauthar),",
+      "source_pair_start": 21,
+      "source_pair_end": 21,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-021",
+        "title": "Recitation segment 21",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-022",
+      "sequence": 22,
+      "arabic_text": "قَدْ أَذِنْتُ لَكَ ِ",
+      "transliteration": "qad ad'intu laka",
+      "english_text": "you are given the permission to enter\"",
+      "source_pair_start": 22,
+      "source_pair_end": 22,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-022",
+        "title": "Recitation segment 22",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-023",
+      "sequence": 23,
+      "arabic_text": "فَدَخَلَ مَعَهُ تَحْتَ الْكِساء",
+      "transliteration": "fa dakhala maa'hoo tah'-tal-kisaaa",
+      "english_text": "So, Hasan entered the cloak with him",
+      "source_pair_start": 23,
+      "source_pair_end": 23,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-023",
+        "title": "Recitation segment 23",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-024",
+      "sequence": 24,
+      "arabic_text": "فَمَا كانَتْ إِلاَّ ساعَةً وَإِذا بِوَلَدِيَ الْحُسَيْنِ قَدْ أَقْبَلَ وَقالَ",
+      "transliteration": "famaa kaanat il-laa saaa'taw-wa id'aa biwaladial-h'usay-ni qad aq-bala wa qaala :",
+      "english_text": "After a while, my Husain came in and said :",
+      "source_pair_start": 24,
+      "source_pair_end": 24,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-024",
+        "title": "Recitation segment 24",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-025",
+      "sequence": 25,
+      "arabic_text": "السَّلامُ عَلَيْكِ يَا أُمَّاهُ.",
+      "transliteration": "as-salaamu a'lay-ki yaa um-maah",
+      "english_text": "\"Peace be on you, mother\"",
+      "source_pair_start": 25,
+      "source_pair_end": 25,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-025",
+        "title": "Recitation segment 25",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-026",
+      "sequence": 26,
+      "arabic_text": "فَقُلْتُ: وَعَلَيْكَ السَّلامُ يَا وَلَدِي وَيَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي.",
+      "transliteration": "faqul-tu : wa a'lay-kas-salaamu yaa waladee wa yaa qur-rata a'y-nee wa thamarata fuaadee",
+      "english_text": "I replied : \"And upon you be peace, O light of my eyes, and the delight of my heart\"",
+      "source_pair_start": 26,
+      "source_pair_end": 26,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-026",
+        "title": "Recitation segment 26",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-027",
+      "sequence": 27,
+      "arabic_text": "فَقَالَ لِي: يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رائِحَةً طَيِّبَةً",
+      "transliteration": "faqaala lee : yaaa um-maahoo in-nee shummu i'ndaki raaa-ih'atin tay-yibatan",
+      "english_text": "He then said : \"O Mother! I smell a fragrance so sweet",
+      "source_pair_start": 27,
+      "source_pair_end": 27,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-027",
+        "title": "Recitation segment 27",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-028",
+      "sequence": 28,
+      "arabic_text": "كَأَنَّها رائِحَةُ جَدِّي رَسُولِ اللّهُ صَلَّى اللهُ عَلَيْهِ وَآلِهِ.",
+      "transliteration": "kaan-nahaa raaa-ih'atu jad-dee rasoolil-laah",
+      "english_text": "and so pure as that of my grandfather, the Prophet (s) of Allah\"",
+      "source_pair_start": 28,
+      "source_pair_end": 28,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-028",
+        "title": "Recitation segment 28",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-029",
+      "sequence": 29,
+      "arabic_text": "فَقُلْتُ: نَعَمْ إِنَّ جَدَّكَ وَأَخاكَ تَحْتَ الْكِساءِ.",
+      "transliteration": "faqul-tu : naa'm in-na jad-daka wa akhaaka tah'-tal-kisaaa",
+      "english_text": "I replied : \"Yes. Your grandfather and your brother are underneath the cloak\"",
+      "source_pair_start": 29,
+      "source_pair_end": 29,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-029",
+        "title": "Recitation segment 29",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-030",
+      "sequence": 30,
+      "arabic_text": "فَدَنَا الْحُسَيْنُ نَحْوَ الْكِساءِ",
+      "transliteration": "fadanal-h'usay-nu nah'-wal-kisaaa-i",
+      "english_text": "Husain stepped towards the cloak",
+      "source_pair_start": 30,
+      "source_pair_end": 30,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-030",
+        "title": "Recitation segment 30",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-031",
+      "sequence": 31,
+      "arabic_text": "وَقالَ: السَّلامُ عَلَيْكَ يَا جَدَّاهُ السَّلامُ عَلَيْكَ يَا مَنِ اخْتارَهُ اللّهُ",
+      "transliteration": "wa qaala : as-salaamu a'lay-ka yaa jad-dahoos-salaamu a'lay-ka yaa manikh-taarahul-lahoo",
+      "english_text": "and said : \"Peace be on you, my grandfather, the Chosen of Allah;",
+      "source_pair_start": 31,
+      "source_pair_end": 31,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-031",
+        "title": "Recitation segment 31",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-032",
+      "sequence": 32,
+      "arabic_text": "أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُما تَحْتَ الْكِساءِ",
+      "transliteration": "ata-d'anu leee an ad-khula maa'kumaa tah'-tal-kisaaa",
+      "english_text": "May I enter the cloak with you?\"",
+      "source_pair_start": 32,
+      "source_pair_end": 32,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-032",
+        "title": "Recitation segment 32",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-033",
+      "sequence": 33,
+      "arabic_text": "فَقالَ: وَعَلَيْكَ السَّلامُ يَا وَلَدِي",
+      "transliteration": "faqaala : wa a'lay-kas-salaamu yaa waladee",
+      "english_text": "He replied : \"And upon you be peace, my son",
+      "source_pair_start": 33,
+      "source_pair_end": 33,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-033",
+        "title": "Recitation segment 33",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-034",
+      "sequence": 34,
+      "arabic_text": "وَيَا شافِعَ أُمَّتِي قَدْ أَذِنْتُ لَكَ.",
+      "transliteration": "wa yaa shaafia'a um-matee qad ad'-intu lak",
+      "english_text": "and interceder of my followers, you are given the permission to enter\"",
+      "source_pair_start": 34,
+      "source_pair_end": 34,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-034",
+        "title": "Recitation segment 34",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-035",
+      "sequence": 35,
+      "arabic_text": "فَدَخَلَ مَعَهُما تَحْتَ الْكِساء",
+      "transliteration": "fadakhala maa'humaa tah'-tal-kisaaa",
+      "english_text": "So, Husain entered the cloak with them.",
+      "source_pair_start": 35,
+      "source_pair_end": 35,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-035",
+        "title": "Recitation segment 35",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-036",
+      "sequence": 36,
+      "arabic_text": "فَأَ قْبَلَ عِنْدَ ذلِكَ أَبُو الْحَسَنِ عَلِيُّ بْنُ أَبِي طالِبٍ",
+      "transliteration": "faaq-bala i'nda d'aalika abul-h'asani a'lee-yub-nu abee t'aalibiw-",
+      "english_text": "After a while, Abul Hasan, Ali bin Abi Talib came in",
+      "source_pair_start": 36,
+      "source_pair_end": 36,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-036",
+        "title": "Recitation segment 36",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-037",
+      "sequence": 37,
+      "arabic_text": "وَقالَ: السَّلامُ عَلَيْكِ يَا بِنْتَ رَسُولِ اللّهِ.",
+      "transliteration": "wa qaala : as-salaamu a'lay-ki yaa binta rasoolil-laah",
+      "english_text": "and said : \"Peace be on you, O daughter of the Prophet (s) of Allah\"",
+      "source_pair_start": 37,
+      "source_pair_end": 37,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-037",
+        "title": "Recitation segment 37",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-038",
+      "sequence": 38,
+      "arabic_text": "فَقُلْتُ: وَعَلَيْكَ السَّلامُ يَا أَبَا الْحَسَنِ وَيَا أَمِيرَ الْمُؤْمِنِينَ.",
+      "transliteration": "faqul-tu wa a'lay-kas-salaamu yaa abal-h'asani wa yaaa ameeral-mumineen",
+      "english_text": "I replied : \"And upon you be peace, O father of Hasan, and the Commander of the faithful\"",
+      "source_pair_start": 38,
+      "source_pair_end": 38,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-038",
+        "title": "Recitation segment 38",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-039",
+      "sequence": 39,
+      "arabic_text": "فَقالَ: يَا فاطِمَةُ إِنِّي أَشَمُّ عِنْدَكِ رائِحَةً طَيِّبَةً",
+      "transliteration": "faqaala yaa faat'imatu in-nee ashum-mu i'ndaki raaa-ih'atan tay-yibatan",
+      "english_text": "He then said : \"O Fatima! I smell a fragrance so sweet and so pure",
+      "source_pair_start": 39,
+      "source_pair_end": 39,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-039",
+        "title": "Recitation segment 39",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-040",
+      "sequence": 40,
+      "arabic_text": "كَانَّهَا رائِحَةُ أَخِي وَابْنِ عَمِّي رَسُولِ اللّه صَلَّى اللهُ عَلَيْهِ وَآلِهِ.",
+      "transliteration": "kaan-nahaa raaa-ih'atu akhee wab-ni a'm-mee rasoolil-laah sallallahu alaihi wa alihi wasallam",
+      "english_text": "as that of my brother and my cousin, the Prophet (s) of Allah\"",
+      "source_pair_start": 40,
+      "source_pair_end": 40,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-040",
+        "title": "Recitation segment 40",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-041",
+      "sequence": 41,
+      "arabic_text": "فَقُلْتُ: نَعَمْ هَا هُوَ مَعَ وَلَدَيْكَ تَحْتَ الْكِساءِ",
+      "transliteration": "faqul-tu naa'm haa hooa maa' waladay-ka tah'-tal-kisaaa",
+      "english_text": "I replied: \"Yes. He is underneath the cloak with your two sons\"",
+      "source_pair_start": 41,
+      "source_pair_end": 41,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-041",
+        "title": "Recitation segment 41",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-042",
+      "sequence": 42,
+      "arabic_text": "فَأَقْبَلَ عَلِيٌّ نَحْوَ الْكِساءِ",
+      "transliteration": "faaq-bala a'lee-yun nah'-wal-kisaaa-i",
+      "english_text": "So, Ali went near the cloak",
+      "source_pair_start": 42,
+      "source_pair_end": 42,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-042",
+        "title": "Recitation segment 42",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-043",
+      "sequence": 43,
+      "arabic_text": "وَقالَ: السَّلامُ عَلَيْكَ يَا رَسُولَ اللّهِ",
+      "transliteration": "wa qaala : assalaamu a'lay-ka yaa rasoolal-laahi",
+      "english_text": "and said : \"Peace be on you, Prophet (s) of Allah;",
+      "source_pair_start": 43,
+      "source_pair_end": 43,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-043",
+        "title": "Recitation segment 43",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-044",
+      "sequence": 44,
+      "arabic_text": "وأَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِساءِ",
+      "transliteration": "ata-d'anu leee an akoo-na maa'kum tah'-tal-kisaaa",
+      "english_text": "May I enter the cloak with you?\"",
+      "source_pair_start": 44,
+      "source_pair_end": 44,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-044",
+        "title": "Recitation segment 44",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-045",
+      "sequence": 45,
+      "arabic_text": "قالَ لَهُ: وَعَلَيْكَ السَّلامُ يَا أَخِي ويَا وَصِيِّي",
+      "transliteration": "qaala lahu : wa a'lay-kas-salaamu yaaa akhee wa yaa was'ee",
+      "english_text": "He replied : \"And upon you be peace, my brother, my successor,",
+      "source_pair_start": 45,
+      "source_pair_end": 45,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-045",
+        "title": "Recitation segment 45",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-046",
+      "sequence": 46,
+      "arabic_text": "وَخَلِيفَتِي وَصاحِبَ لِوَائِي قَدْ أَذِنْتُ لَكَ",
+      "transliteration": "wa khalee-fatee wa s'aah'iba liwaaa-ee qad ad'intu lak",
+      "english_text": "my successor, and my standard bearer, you are given the permission to enter\"",
+      "source_pair_start": 46,
+      "source_pair_end": 46,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-046",
+        "title": "Recitation segment 46",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-047",
+      "sequence": 47,
+      "arabic_text": "فَدَخَلَ عَلِيٌّ تَحْتَ الْكِساءِ",
+      "transliteration": "fadakhala a'lee-yun tah'-tal-kisaaa",
+      "english_text": "So, Ali entered the cloak with them.",
+      "source_pair_start": 47,
+      "source_pair_end": 47,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-047",
+        "title": "Recitation segment 47",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-048",
+      "sequence": 48,
+      "arabic_text": "ثُمَّ أَتَيْتُ نَحْوَ الْكِساءِ",
+      "transliteration": "thum-ma atay-tu nah'-wal-kisaaa-i",
+      "english_text": "Then I stepped forward",
+      "source_pair_start": 48,
+      "source_pair_end": 48,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-048",
+        "title": "Recitation segment 48",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-049",
+      "sequence": 49,
+      "arabic_text": "وَقُلْتُ: السَّلامُ عَلَيْكَ يَا أَبَتاهُ يَا رَسُولَ اللّهِ",
+      "transliteration": "wa qul-tu : as-salaamu a'lay-ka yaaa abataah yaa rasoolal-laahi",
+      "english_text": "and said : \"Peace be on you, my father, O Prophet (s) of Allah;",
+      "source_pair_start": 49,
+      "source_pair_end": 49,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-049",
+        "title": "Recitation segment 49",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-050",
+      "sequence": 50,
+      "arabic_text": "أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِساءِ",
+      "transliteration": "ata-d'anu leee an akoo-na maa'kum tah'-tal-kisaaa",
+      "english_text": "May I enter the cloak with you?\"",
+      "source_pair_start": 50,
+      "source_pair_end": 50,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-050",
+        "title": "Recitation segment 50",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-051",
+      "sequence": 51,
+      "arabic_text": "قالَ: وَعَلَيْكِ السَّلامُ يَا بِنْتِي وَيَا بِضْعَتِي قَدْ أَذِنْتُ لَكِ",
+      "transliteration": "qaala : wa a'lay-kis-salaamu yaa bintee yaa baz'-atee qad ad'intu laki",
+      "english_text": "He replied : \"And upon you be peace, my daughter, O part of myself; you are given the permission to enter\"",
+      "source_pair_start": 51,
+      "source_pair_end": 51,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-051",
+        "title": "Recitation segment 51",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-052",
+      "sequence": 52,
+      "arabic_text": "فَدَخَلْتُ تَحْتَ الْكِساءِ",
+      "transliteration": "fadakhal-tu tah'-tal-kisaaa",
+      "english_text": "So, I entered the cloak with them.",
+      "source_pair_start": 52,
+      "source_pair_end": 52,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-052",
+        "title": "Recitation segment 52",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-053",
+      "sequence": 53,
+      "arabic_text": "فَلَمَّا اكْتَمَلْنا جَمِيعاً تَحْتَ الْكِساءِ أَخَذَ أَبِي رَسُولُ اللّه بِطَرَفَي الْكِساءِ",
+      "transliteration": "fal-lamak-tamal-naa jamee-a'n tah'-tal-kisaaa-i akhad'a abee rasoolul-laahi bitarafayil-kisaaa-i",
+      "english_text": "Getting together underneath the cloak, my father, the Prophet (s) of Allah, held the two ends of the cloak",
+      "source_pair_start": 53,
+      "source_pair_end": 53,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-053",
+        "title": "Recitation segment 53",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-054",
+      "sequence": 54,
+      "arabic_text": "وَأَوْمَأَ بِيَدِهِ ٱلْيُمْـنٰى إِلَى السَّماءِ وَقالَ:",
+      "transliteration": "wa aw-maa biyadihil-yum-naa ilas-samaaa-i wa qaala :",
+      "english_text": "and raised his right hand towards the heavens and prayed :",
+      "source_pair_start": 54,
+      "source_pair_end": 54,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-054",
+        "title": "Recitation segment 54",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-055",
+      "sequence": 55,
+      "arabic_text": "اللّهُمَّ إِنَّ هَؤُلاءِ أَهْلُ بَيْتِي وَخاصَّتِي وَحامَّتِي",
+      "transliteration": "al-laahum-ma in-na haa-ulaaa-i ah-lu bay-tee wa khaaas'-s'atee wa h'aaam-matee",
+      "english_text": "\"O Allah, these are the people of my Household (Ahlul-Bayt). They are my confidants and my supporters.",
+      "source_pair_start": 55,
+      "source_pair_end": 55,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-055",
+        "title": "Recitation segment 55",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-056",
+      "sequence": 56,
+      "arabic_text": "لَحْمُهُمْ لَحْمِي وَدَمُهُمْ دَمِي",
+      "transliteration": "lah'-muhum lah'-mee wa damuhum damee",
+      "english_text": "Their flesh is my flesh and their blood is my blood.",
+      "source_pair_start": 56,
+      "source_pair_end": 56,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-056",
+        "title": "Recitation segment 56",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-057",
+      "sequence": 57,
+      "arabic_text": "يُؤْلِمُنِي مَا يُؤْلِمُهُمْ",
+      "transliteration": "yu-limunee maa yu-limuhum",
+      "english_text": "Whoever hurts them, hurts me too.",
+      "source_pair_start": 57,
+      "source_pair_end": 57,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-057",
+        "title": "Recitation segment 57",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-058",
+      "sequence": 58,
+      "arabic_text": "وَيَحْزُنُنِي مَا يَحْزُنُهُمْ",
+      "transliteration": "wa yah'-zununee maa yah'-zunuhum",
+      "english_text": "Whoever displeases them, displeases me too.",
+      "source_pair_start": 58,
+      "source_pair_end": 58,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-058",
+        "title": "Recitation segment 58",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-059",
+      "sequence": 59,
+      "arabic_text": "أَنَا حَرْبٌ لِمَنْ حارَبَهُمْ",
+      "transliteration": "ana h'ar-bul-liman h'aarabahum",
+      "english_text": "I am at war with those who are at war with them.",
+      "source_pair_start": 59,
+      "source_pair_end": 59,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-059",
+        "title": "Recitation segment 59",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-060",
+      "sequence": 60,
+      "arabic_text": "وَسِلْمٌ لِمَنْ سالَمَهُمْ",
+      "transliteration": "wa sil-mul-liman saalamahum",
+      "english_text": "I am at peace with those who are at peace with them.",
+      "source_pair_start": 60,
+      "source_pair_end": 60,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-060",
+        "title": "Recitation segment 60",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-061",
+      "sequence": 61,
+      "arabic_text": "وَعَدُوٌّ لِمَنْ عَاداهُمْ",
+      "transliteration": "wa a'doo-wul-liman a'adaahum",
+      "english_text": "I am the enemy of their enemies",
+      "source_pair_start": 61,
+      "source_pair_end": 61,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-061",
+        "title": "Recitation segment 61",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-062",
+      "sequence": 62,
+      "arabic_text": "وَمُحِبٌّ لِمَنْ أَحَبَّهُمْ",
+      "transliteration": "wa muh'ib-bul-liman ah'ab-bahum",
+      "english_text": "and I am the friend of their friends.",
+      "source_pair_start": 62,
+      "source_pair_end": 62,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-062",
+        "title": "Recitation segment 62",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-063",
+      "sequence": 63,
+      "arabic_text": "إِنَّهُمْ مِنِّي وَأَنَا مِنْهُمْ",
+      "transliteration": "in-nahum-min-nee wa ana min-hum",
+      "english_text": "They are from me and I am from them.",
+      "source_pair_start": 63,
+      "source_pair_end": 63,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-063",
+        "title": "Recitation segment 63",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-064",
+      "sequence": 64,
+      "arabic_text": "فَاجْعَلْ صَلَواتِكَ وَبَرَكاتِكَ وَرَحْمَتَكَ",
+      "transliteration": "faj-a'l s'alawaatika wa barakaatika wa rah'-matika",
+      "english_text": "O Allah! Bestow Your Blessings, Benevolence,",
+      "source_pair_start": 64,
+      "source_pair_end": 64,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-064",
+        "title": "Recitation segment 64",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-065",
+      "sequence": 65,
+      "arabic_text": "وَغُفْرانَكَ وَرِضْوانَكَ عَلَيَّ",
+      "transliteration": "wa ghuf-raanika wa riz'-waanika a'lay-ya",
+      "english_text": "Forgiveness and Your pleasure upon me and upon them.",
+      "source_pair_start": 65,
+      "source_pair_end": 65,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-065",
+        "title": "Recitation segment 65",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-066",
+      "sequence": 66,
+      "arabic_text": "وَعَلَيْهِمْ وَأَذْهِبْ عَنْهُمُ الرِّجْسَ وَطَهِّرْهُمْ تَطْهِيراً.",
+      "transliteration": "wa a'lay-him wa ad'-hib a'n-humur-rij-sa wa tah-hiruhum tat-heera",
+      "english_text": "And keep them away from impurity (and flaws) and keep them thoroughly purified\"",
+      "source_pair_start": 66,
+      "source_pair_end": 66,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-066",
+        "title": "Recitation segment 66",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-067",
+      "sequence": 67,
+      "arabic_text": "فَقالَ اللّهُ عَزَّ وَجَلَّ:",
+      "transliteration": "faqaalal-laahoo az'-za wa jal-la :",
+      "english_text": "Then the Lord, Almighty Allah said :",
+      "source_pair_start": 67,
+      "source_pair_end": 67,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-067",
+        "title": "Recitation segment 67",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-068",
+      "sequence": 68,
+      "arabic_text": "يَا مَلائِكَتِي وَيَا سُكَّانَ سَمَاواتِي",
+      "transliteration": "yaa malaaa-ikatee wa yaa suk-kaana samaawaateee",
+      "english_text": "\"O My angels! O Residents of My Heavens,",
+      "source_pair_start": 68,
+      "source_pair_end": 68,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-068",
+        "title": "Recitation segment 68",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-069",
+      "sequence": 69,
+      "arabic_text": "إِنِّي إمَا خَلَقْتُ سَماءً مَبْنِيَّةً وَلاَ أَرْضاً مَدْحِيَّةً وَلاَ قَمَراً مُنِيراً",
+      "transliteration": "in-nee maa khalaq-tu samaa-am-mab-nee-yataw-wa laa ar-z'am-mad-h'ee-yataw-wa laa qamaram-muneeraw-",
+      "english_text": "verily, I have not created the erected Sky, the stretched earth, the illuminated moon,",
+      "source_pair_start": 69,
+      "source_pair_end": 69,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-069",
+        "title": "Recitation segment 69",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-070",
+      "sequence": 70,
+      "arabic_text": "وَلاَ شَمْساً مُضِيئَةً وَلاَ فَلَكاً يَدُورُ وَلاَ بَحْراً يَجْرِي وَلاَ فُلْكاً يَسْرِي",
+      "transliteration": "wa laa sham-sam-muz'eee-ataw-wa laa falakay-yadoo-ru wa laa bah'-ray-yaj-reee wa laa fulkal yasree",
+      "english_text": "the bright sun, the rotating planets, the flowing seas and the sailing ships,",
+      "source_pair_start": 70,
+      "source_pair_end": 70,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-070",
+        "title": "Recitation segment 70",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-071",
+      "sequence": 71,
+      "arabic_text": "إِلاَّ فِي مَحَبَّةِ هَؤلاءِ الْخَمْسَةِ الَّذِينَ هُمْ تَحْتَ الْكِساءِ.",
+      "transliteration": "il-laa fee mah'ab-bati haa-ulaaa-il-kham-satil-lad'ee-na hum tah'-tal-kisaaa",
+      "english_text": "but for the love of these Five underneath the cloak\"",
+      "source_pair_start": 71,
+      "source_pair_end": 71,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-071",
+        "title": "Recitation segment 71",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-072",
+      "sequence": 72,
+      "arabic_text": "فَقالَ الاْمِينُ جَبْرائِيلُ: يَارَبِّ وَمَنْ تَحْتَ الْكِساءِ",
+      "transliteration": "faqaalal-ameenu jib-raaa-ee-lu : yaa rab-bi wa man tah'-tal-kisaaa",
+      "english_text": "Gabriel, the trusted angel, asked : \"Who are under the cloak?\"",
+      "source_pair_start": 72,
+      "source_pair_end": 72,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-072",
+        "title": "Recitation segment 72",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-073",
+      "sequence": 73,
+      "arabic_text": "فَقالَ عَزَّ وَجَلَّ:",
+      "transliteration": "faqaala a'z-za wa jal-la :",
+      "english_text": "The Almighty answered :",
+      "source_pair_start": 73,
+      "source_pair_end": 73,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-073",
+        "title": "Recitation segment 73",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-074",
+      "sequence": 74,
+      "arabic_text": "هُمْ أَهْلُ بَيْتِ النُّبُوَّةِ وَمَعْدِنُ الرِّسالَةِ",
+      "transliteration": "hum ah-la bay-tin-nuboow-wati wa maa'-dinur-risaalati",
+      "english_text": "\"They are the Household of the Prophet (s) and the assets of Prophet hood.",
+      "source_pair_start": 74,
+      "source_pair_end": 74,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-074",
+        "title": "Recitation segment 74",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-075",
+      "sequence": 75,
+      "arabic_text": "هُمْ فاطِمَةُ وَأَبُوها وَبَعْلُها وَبَنُوها.",
+      "transliteration": "hum : faat'imatu wa aboohaa wa baa'-luhaa wa banoo-haa",
+      "english_text": "They are : Fatimah, her father, her husband and her two sons\"",
+      "source_pair_start": 75,
+      "source_pair_end": 75,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-075",
+        "title": "Recitation segment 75",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-076",
+      "sequence": 76,
+      "arabic_text": "فَقالَ جَبْرائِيلُ: يَارَبِّ أَتَأْذَنُ لِي أَنْ أَهْبِطَ إِلَى الاْرْضِ",
+      "transliteration": "faqaala jib-raaa-ee-lu : yaa rab-bi ata-d'anu leee an ah-bita ilal-ar-z'i",
+      "english_text": "Gabriel said : \"O Lord, May I fly to earth",
+      "source_pair_start": 76,
+      "source_pair_end": 76,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-076",
+        "title": "Recitation segment 76",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-077",
+      "sequence": 77,
+      "arabic_text": "لأِكُونَ مَعَهُمْ سادِساً",
+      "transliteration": "li-akoo-na maa'hum saadisaa",
+      "english_text": "to be the sixth of them?\"",
+      "source_pair_start": 77,
+      "source_pair_end": 77,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-077",
+        "title": "Recitation segment 77",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-078",
+      "sequence": 78,
+      "arabic_text": "فَقالَ اللّهُ: نَعَمْ قَدْ أَذِنْتُ لَكَ.",
+      "transliteration": "faqaala-laahu : naa'm qad ad'intu lak",
+      "english_text": "Allah replied: \"Yes. You are given the permission\"",
+      "source_pair_start": 78,
+      "source_pair_end": 78,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-078",
+        "title": "Recitation segment 78",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-079",
+      "sequence": 79,
+      "arabic_text": "فَهَبَطَ الاْمِينُ جَبْرائِيلُ وَقالَ: السَّلامُ عَلَيْكَ يَا رَسُولَ اللّهِ",
+      "transliteration": "fahabatalameenu jib-raaa-ee-lu wa qaala : as-salaamu a'lay-ka yaa rasoolal-laahil-",
+      "english_text": "Gabriel, the trusted, landed near them and said : \"Peace be on you, O Prophet (s) of Allah.",
+      "source_pair_start": 79,
+      "source_pair_end": 79,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-079",
+        "title": "Recitation segment 79",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-080",
+      "sequence": 80,
+      "arabic_text": "الْعَلِيُّ الاْعْلى يُقْرِئُكَ السَّلام َوَيَخُصُّكَ بِالتَّحِيَّةِ وَالاْكْرامِ",
+      "transliteration": "a'lee-yul-aa'-laa yuq-riukas-salaamu wa yakhus'-s'uka bil-tah'eey-yati wa lik-raam",
+      "english_text": "The All-Highest conveys His peace on you and His greetings",
+      "source_pair_start": 80,
+      "source_pair_end": 80,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-080",
+        "title": "Recitation segment 80",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-081",
+      "sequence": 81,
+      "arabic_text": "وَيَقُوْلُ لَكَ :وَعِزَّتِي وَجَلالِي",
+      "transliteration": "wa yaqoo-lu laka : wa iz'-zatee wa jalaalee",
+      "english_text": "and says: \"By My Honor and Glory, O My angels! O Residents of My Heavens,",
+      "source_pair_start": 81,
+      "source_pair_end": 81,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-081",
+        "title": "Recitation segment 81",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-082",
+      "sequence": 82,
+      "arabic_text": "إِنِّي مَا خَلَقْتُ سَماءً مَبْنِيَّةً",
+      "transliteration": "in-nee maa khalaq-tu samaaam-mab-nee- yataw-",
+      "english_text": "verily, I have not created the erected Sky,",
+      "source_pair_start": 82,
+      "source_pair_end": 82,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-082",
+        "title": "Recitation segment 82",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-083",
+      "sequence": 83,
+      "arabic_text": "وَلاَ أَرْضاً مَدْحِيَّةً وَلاَ قَمَراً مُنِيراً وَلاَ شَمْساً مُضِيئَةً",
+      "transliteration": "wa laa ar-z'am-mad-h'ee-yataw-wa laa qamaram-muneeran wa laa sham-sam-muz'eeeataw-",
+      "english_text": "the stretched earth, the illuminated moon, the bright sun,",
+      "source_pair_start": 83,
+      "source_pair_end": 83,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-083",
+        "title": "Recitation segment 83",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-084",
+      "sequence": 84,
+      "arabic_text": "وَلاَ فَلَكاً يَدُورُ وَلاَ بَحْراً يَجْرِي وَلاَ فُلْكاً يَسْرِي",
+      "transliteration": "wa laa falkal yadur wa laa bah'-ray-yaj-ree wa laa ful-kay-yas-reee",
+      "english_text": "the rotating planets, the flowing seas and the sailing ships,",
+      "source_pair_start": 84,
+      "source_pair_end": 84,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-084",
+        "title": "Recitation segment 84",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-085",
+      "sequence": 85,
+      "arabic_text": "إِلاَّ لاِجْلِكُمْ وَمَحَبَّتِكُمْ",
+      "transliteration": "il-laa li-ajlikum wa mah'ab-batikum",
+      "english_text": "but for your sake and love\"",
+      "source_pair_start": 85,
+      "source_pair_end": 85,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-085",
+        "title": "Recitation segment 85",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-086",
+      "sequence": 86,
+      "arabic_text": "وَقَدْ أَذِنَ لِي أَنْ أَدْخُلَ مَعَكُمْ",
+      "transliteration": "wa qad ad'ina leee an ad-khula maa'kum",
+      "english_text": "and Allah has given me permission to enter the cloak with you.",
+      "source_pair_start": 86,
+      "source_pair_end": 86,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-086",
+        "title": "Recitation segment 86",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-087",
+      "sequence": 87,
+      "arabic_text": "فَهَلْ تَأْذَنُ لِي يَا رَسُولَ اللّه",
+      "transliteration": "fahal ta-d'anu lee yaa rasoolal-laahi",
+      "english_text": "May I join you, O Prophet (s) of Allah?\"",
+      "source_pair_start": 87,
+      "source_pair_end": 87,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-087",
+        "title": "Recitation segment 87",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-088",
+      "sequence": 88,
+      "arabic_text": "فَقالَ رَسُولُ اللّه: وَعَلَيْكَ السَّلامُ يَا أَمِينَ وَحْي اللّهِ",
+      "transliteration": "faqaala rasoolul-laahi : wa a'lay-kas-salaamu yaa amee-na wah'-yil-laahi",
+      "english_text": "The Prophet (s) replied : \"And peace be on you, O trusted bearer of Allah's Revelations!",
+      "source_pair_start": 88,
+      "source_pair_end": 88,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-088",
+        "title": "Recitation segment 88",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-089",
+      "sequence": 89,
+      "arabic_text": "فإِنَّهُ نَعَمْ قَدْ أَذِنْتُ لَكَ.",
+      "transliteration": "naa'm qad ad'intu lak",
+      "english_text": "you are granted the permission\"",
+      "source_pair_start": 89,
+      "source_pair_end": 89,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-089",
+        "title": "Recitation segment 89",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-090",
+      "sequence": 90,
+      "arabic_text": "فَدَخَلَ جَبْرائِيلُ مَعَنا تَحْتَ الْكِساءِ",
+      "transliteration": "fadakhala jib-raaa-ee-lu maa'naa tah'-tal-kisaaa-i",
+      "english_text": "So, Gabriel entered the cloak with us",
+      "source_pair_start": 90,
+      "source_pair_end": 90,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-090",
+        "title": "Recitation segment 90",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-091",
+      "sequence": 91,
+      "arabic_text": "فَقالَ لاِبِي: إِنَّ اللّهَ قَدْ أَوْحَى إِلَيْكُمْ يَقُولُ:",
+      "transliteration": "faqaala li-abee : in-nal-laaha qad aw-h'aaa ilay-kum yaqoolu :",
+      "english_text": "and said to my father : Allah sends His Revelations to you;",
+      "source_pair_start": 91,
+      "source_pair_end": 91,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-091",
+        "title": "Recitation segment 91",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-092",
+      "sequence": 92,
+      "arabic_text": "إِنَّمَا يُرِيدُ اللّهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ",
+      "transliteration": "in-namaa yuree-dul-laahoo li-yud'-hiba a'nkumur-rij-sa",
+      "english_text": "\"Verily Allah's desire is to keep you away from impurity (and flaws),",
+      "source_pair_start": 92,
+      "source_pair_end": 92,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-092",
+        "title": "Recitation segment 92",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-093",
+      "sequence": 93,
+      "arabic_text": "أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيراً.",
+      "transliteration": "ah-lal-bay-ti wa yutah-hirakum tat-heera",
+      "english_text": "O People of Household (Ahlul-Bayt) and keep you thoroughly purified\"",
+      "source_pair_start": 93,
+      "source_pair_end": 93,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-093",
+        "title": "Recitation segment 93",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-094",
+      "sequence": 94,
+      "arabic_text": "فَقالَ عَلِيٌّ لاِبِي: يَا رَسُولَ اللّه أَخْبِرْنِي مَا لِجُلُوسِنا",
+      "transliteration": "faqaala a'lee-yul li-abee : yaa rasoolal-laahi akh-bir-nee maa lijuloosinaa",
+      "english_text": "Then Ali said to my father : \"O Prophet (s) of Allah, tell me",
+      "source_pair_start": 94,
+      "source_pair_end": 94,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-094",
+        "title": "Recitation segment 94",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-095",
+      "sequence": 95,
+      "arabic_text": "هذَا تَحْتَ الْكِساءِ مِنَ الْفَضْلِ عِنْدَ اللّهُ",
+      "transliteration": "haad'aa tah'-tal-kisaaa-i minal-faz'-li i'ndal-laah",
+      "english_text": "what significance has Allah given for getting together underneath this cloak ?\"",
+      "source_pair_start": 95,
+      "source_pair_end": 95,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-095",
+        "title": "Recitation segment 95",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-096",
+      "sequence": 96,
+      "arabic_text": "فَقالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَآلِهِ:",
+      "transliteration": "faqaalan-nabee-yu s'al-lal-laaho a'lay-hi wa aaalihi:",
+      "english_text": "The Prophet (s) replied :",
+      "source_pair_start": 96,
+      "source_pair_end": 96,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-096",
+        "title": "Recitation segment 96",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-097",
+      "sequence": 97,
+      "arabic_text": "وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيَّاً",
+      "transliteration": "wal-lad'ee baa'thanee bi-h'aq-qi nabee-",
+      "english_text": "\"By Him who rightfully appointed me a Prophet (s)",
+      "source_pair_start": 97,
+      "source_pair_end": 97,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-097",
+        "title": "Recitation segment 97",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-098",
+      "sequence": 98,
+      "arabic_text": "وَاصْطَفانِي بِالرِّسالَةِ نَجِيّاً",
+      "transliteration": "yaw-was'-tafaanee bir-risaalati naj-jeea",
+      "english_text": "and chose me a Messenger for the salvation of the mankind.",
+      "source_pair_start": 98,
+      "source_pair_end": 98,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-098",
+        "title": "Recitation segment 98",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-099",
+      "sequence": 99,
+      "arabic_text": "مَا ذُكِرَ خَبَرُنا هذَا فِي مَحْفِلٍ مِنْ مَحافِلِ",
+      "transliteration": "maa d'ukira khabarunaa haad'aa fee mah'-falim-mim-mah'aafili",
+      "english_text": "whenever and wherever an assembly",
+      "source_pair_start": 99,
+      "source_pair_end": 99,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-099",
+        "title": "Recitation segment 99",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-100",
+      "sequence": 100,
+      "arabic_text": "أَهْلِ الاْرْضِ وَفِيهِ جَمْعٌ مِنْ شِيعَتِنا وَمُحِّبِينا",
+      "transliteration": "ah-lil-ar-z'i wa fee-hi jam-u'm-min shee-a'tinaa wa muh'-ib-bee-naa",
+      "english_text": "of our followers and friends mention this event,",
+      "source_pair_start": 100,
+      "source_pair_end": 100,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-100",
+        "title": "Recitation segment 100",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-101",
+      "sequence": 101,
+      "arabic_text": "إِلاَّ وَنَزَلَتْ عَلَيْهِمُ الرَّحْمَةُ",
+      "transliteration": "il-laa wa nazalat a'lay-himur-rah'-mah",
+      "english_text": "Allah will bestow on them His Blessings and Mercy;",
+      "source_pair_start": 101,
+      "source_pair_end": 101,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-101",
+        "title": "Recitation segment 101",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-102",
+      "sequence": 102,
+      "arabic_text": "وَحَفَّتْ بِهِمُ الْمَلائِكَةُ وَاسْتَغْفَرَتْ لَهُمْ إِلى أَنْ يَتَفَرَّقُوا.",
+      "transliteration": "wa h'af-fat bihimu lamalaaa-ikah was-tagh-farat lahum ilaaa ay-yatafar-raqoo",
+      "english_text": "angels will encircle them asking Allah the remission of their sins until the assembly disperses",
+      "source_pair_start": 102,
+      "source_pair_end": 102,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-102",
+        "title": "Recitation segment 102",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-103",
+      "sequence": 103,
+      "arabic_text": "فَقالَ عَلِيٌّ عَلَيْهِ السَّلامُ: إِذنْ وَاللّهِ فُزْنَا وَفازَ شِيعَتُنا وَرَبِّ الْكَعْبَةِ.",
+      "transliteration": "faqaala a'lee-yun a'lay-his-salaamu : id'aw-wal-laahi fuz-naa wa faaza shee-a'tunaa wa rab-bil-kaa'-bah",
+      "english_text": "So Ali said : \"Verily, by the Lord of Kabaa! we and our followers are the winners\"",
+      "source_pair_start": 103,
+      "source_pair_end": 103,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-103",
+        "title": "Recitation segment 103",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-104",
+      "sequence": 104,
+      "arabic_text": "فَقالَ أَبِي رَسُولُ اللّهِ صَلَّى اللهُ عَلَيْهِ وَآلِهِ:",
+      "transliteration": "faqaala abee rasoolul-laahi s'al-lal-laaho a'lay-hi wa aaalihi:",
+      "english_text": "Then my father replied :",
+      "source_pair_start": 104,
+      "source_pair_end": 104,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-104",
+        "title": "Recitation segment 104",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-105",
+      "sequence": 105,
+      "arabic_text": "يَا عَلِيُّ وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيّاً",
+      "transliteration": "yaa a'lee-yu wal-lad'ee baa'thanee bil-h'aq-qi nabee-yaw",
+      "english_text": "\"By Him who rightfully appointed me a Prophet",
+      "source_pair_start": 105,
+      "source_pair_end": 105,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-105",
+        "title": "Recitation segment 105",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-106",
+      "sequence": 106,
+      "arabic_text": "وَاصْطَفَانِي بِالرِّسالَةِ نَجِيّاً",
+      "transliteration": "was'-tafaanee bir-risaalati najee-ya",
+      "english_text": "and chose me a Messenger for the salvation of the mankind,",
+      "source_pair_start": 106,
+      "source_pair_end": 106,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-106",
+        "title": "Recitation segment 106",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-107",
+      "sequence": 107,
+      "arabic_text": "مَا ذُكِرَ خَبَرُنا هذَا فِي مَحْفِلٍ مِنْ مَحَافِلِ أَهْلِ الاْرْضِ",
+      "transliteration": "ma d'ukira khabarunaa haad'aa fee mah'-falim-mim-mah'aafili ah-lil ar-z'i",
+      "english_text": "whenever and wherever an assembly",
+      "source_pair_start": 107,
+      "source_pair_end": 107,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-107",
+        "title": "Recitation segment 107",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-108",
+      "sequence": 108,
+      "arabic_text": "وَفِيهِ جَمْعٌ مِنْ شِيعَتِنا وَمُحِبِّينا",
+      "transliteration": "wa fee-hi jam-u'm-min shee-a'tinaa wa muh'ib-bee-naa",
+      "english_text": "our followers and friends mentions this event,",
+      "source_pair_start": 108,
+      "source_pair_end": 108,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-108",
+        "title": "Recitation segment 108",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-109",
+      "sequence": 109,
+      "arabic_text": "وَفِيهِمْ مَهْمُومٌ إِلاَّ وَفَرَّجَ اللّهُ هَمَّهُ",
+      "transliteration": "wa fee-him mah-moo-mun il-laa wa far-rajal-laaho ham-mahoo",
+      "english_text": "there shall remain none grieved but Allah will remove his grief,",
+      "source_pair_start": 109,
+      "source_pair_end": 109,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-109",
+        "title": "Recitation segment 109",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-110",
+      "sequence": 110,
+      "arabic_text": "وَلاَ مَغْمُومٌ إِلاَّ وَكَشَفَ اللّهُ غَمَّهُ",
+      "transliteration": "walaa magh-moo-mun il-laa wa kashafal-laaho gham-mahoo",
+      "english_text": "there shall remain none distressed but Allah will dispel his distress,",
+      "source_pair_start": 110,
+      "source_pair_end": 110,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-110",
+        "title": "Recitation segment 110",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-111",
+      "sequence": 111,
+      "arabic_text": "وَلاَ طالِبُ حاجَةٍ إِلاَّ وَقَضَى اللّهُ حاجَتَهُ.",
+      "transliteration": "wa laa t'aalibu h'aajatin il-laa wa qaz'al-laaho h'aajatah",
+      "english_text": "there shall remain none wish-seeker but Allah will grant his wish.\"",
+      "source_pair_start": 111,
+      "source_pair_end": 111,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-111",
+        "title": "Recitation segment 111",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-112",
+      "sequence": 112,
+      "arabic_text": "فَقالَ عَلِيٌّ عَلَيْهِ السَّلامُ: إِذن وَاللّه فُزْنا وَسُعِدْنا وَكَذلِكَ شِيعَتُنا",
+      "transliteration": "faqaala a'lee-yun a'lay-his-salaamu id'aaw-wal-laahi fuz-naa wa sui'd-naa wa kad'aalika shee-atunaa",
+      "english_text": "`Ali, peace be upon him, said, \"Then, we have won and attained pleasure. I swear it by Allah. So have our adherents;",
+      "source_pair_start": 112,
+      "source_pair_end": 112,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-112",
+        "title": "Recitation segment 112",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-113",
+      "sequence": 113,
+      "arabic_text": "فازُوا وَسُعِدُوا فِي الدُّنْيا وَالاْخِرَةِ وَرَبِّ الْكَعْبَةِ.",
+      "transliteration": "faazoo wa sui'doo fid-dunyaa wal aaakhirati wa rab-bil-kaa'-bah",
+      "english_text": "they have won and attained pleasure in this world and in the Hereafter. I swear it by the Lord of the Ka`bah.\"",
+      "source_pair_start": 113,
+      "source_pair_end": 113,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-113",
+        "title": "Recitation segment 113",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
+    },
+    {
+      "id": "passage-114",
+      "sequence": 114,
+      "arabic_text": "اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ",
+      "transliteration": "allahumma salli ala muhammadin wa ali muhammad",
+      "english_text": "O' Allāh send Your blessings on Muhammad and the family of Muhammad.",
+      "source_pair_start": 114,
+      "source_pair_end": 114,
+      "preserve_source_line_breaks": true,
+      "recitation_segment": {
+        "id": "segment-114",
+        "title": "Recitation segment 114",
+        "repeatable": true,
+        "suggested_repetitions": 3,
+        "pause_after": true
+      }
     }
-  ],
-  "transliterationStatus": "not-included-pending-aligned-source-review",
-  "englishTranslationStatus": "working-rendering-review-required",
-  "urduTranslationStatus": "available-in-source-pdf-not-yet-transcribed-and-aligned"
+  ]
 }
