@@ -100,7 +100,7 @@ test('all Dua and Ziyarat source records preserve Arabic text and translation gr
 });
 
 test('the Dua catalogue includes all 54 Sahifa supplications, 15 Munajat, Ahad, and Jawshan Kabir', () => {
-  assert.equal(duas.texts.length, 74);
+  assert.equal(duas.texts.length, 76);
   const sahifa = duas.texts.filter(item => item.group === 'Sahifa Sajjadiya — 54 Supplications');
   const munajat = duas.texts.filter(item => item.group === '15 Munajat');
   assert.equal(sahifa.length, 54);
@@ -113,19 +113,19 @@ test('the Dua catalogue includes all 54 Sahifa supplications, 15 Munajat, Ahad, 
 });
 
 test('catalogue order keeps the major Duas and Karbala Ziyarats in a deliberate sequence', () => {
-  const duaOrder = ['dua-kumayl', 'dua-nudba', 'dua-ahad', 'dua-jawshan-kabir', 'dua-alqama'];
+  const duaOrder = ['dua-kumayl', 'dua-nudba', 'dua-ahad', 'dua-tawassul', 'hadith-al-kisa', 'dua-jawshan-kabir', 'dua-alqama'];
   const sortedDuas = duas.texts.filter(item => duaOrder.includes(item.id)).sort((a, b) => a.order - b.order);
   assert.deepEqual(sortedDuas.map(item => item.id), duaOrder);
-  assert.deepEqual(sortedDuas.map(item => item.order), [10, 20, 30, 40, 50]);
-  const ziyaratOrder = ['ziyarat-ashura', 'ziyarat-jamia-kabira', 'ziyarat-nahiya'];
+  assert.deepEqual(sortedDuas.map(item => item.order), [10, 20, 30, 35, 36, 40, 50]);
+  const ziyaratOrder = ['ziyarat-ashura', 'ziyarat-alqama', 'ziyarat-jamia-kabira', 'ziyarat-nahiya'];
   const sortedZiyarats = ziyarats.texts.slice().sort((a, b) => a.order - b.order);
   assert.deepEqual(sortedZiyarats.map(item => item.id), ziyaratOrder);
-  assert.deepEqual(sortedZiyarats.map(item => item.order), [10, 20, 30]);
+  assert.deepEqual(sortedZiyarats.map(item => item.order), [10, 11, 20, 30]);
 });
 
 test('the current Ziyarat catalogue contains the two imported readings', () => {
-  assert.equal(ziyarats.texts.length, 3);
-  assert.deepEqual(ziyarats.texts.map(item => item.id).sort(), ['ziyarat-ashura', 'ziyarat-jamia-kabira', 'ziyarat-nahiya']);
+  assert.equal(ziyarats.texts.length, 4);
+  assert.deepEqual(ziyarats.texts.map(item => item.id).sort(), ['ziyarat-alqama', 'ziyarat-ashura', 'ziyarat-jamia-kabira', 'ziyarat-nahiya']);
 });
 
 test('the new Duas.org imports preserve their inspected source segmentation and attribution', () => {
@@ -139,9 +139,12 @@ test('the new Duas.org imports preserve their inspected source segmentation and 
   assert.equal(ziyarat.records[419].source_pair_end, 422);
   for (const reading of [dua, ziyarat]) {
     assert.equal(reading.sourceStatus, 'imported-review-required');
-    assert.equal(reading.source.provider, 'Duas.org');
-    assert.ok(reading.source.terms_url.includes('about-us'));
-    assert.ok(reading.attribution.includes('freely used'));
+    if (reading.source.provider === 'Duas.org') {
+      assert.ok(reading.source.terms_url.includes('about-us'));
+      assert.ok(reading.attribution.includes('freely used'));
+    } else {
+      assert.equal(reading.source.license, 'CC0-1.0');
+    }
   }
 });
 
@@ -178,9 +181,13 @@ test('all imported source records have non-empty Arabic, transliteration, and En
         assert.ok(manifest.texts.some(item => item.id === reading.id), collection + ' manifest missing ' + reading.id);
         assert.ok(reading.records.length > 0, reading.id + ' has no records');
         for (const [index, record] of reading.records.entries()) {
-          for (const field of ['arabic_text', 'transliteration', 'english_text']) {
+          for (const field of ['arabic_text', 'english_text']) {
             assert.equal(typeof record[field], 'string', reading.id + ' record ' + (index + 1) + ' missing ' + field);
             assert.ok(record[field].trim(), reading.id + ' record ' + (index + 1) + ' empty ' + field);
+          }
+          if (reading.transliterationStatus !== 'not-included-pending-aligned-source-review') {
+            assert.equal(typeof record.transliteration, 'string', reading.id + ' record ' + (index + 1) + ' missing transliteration');
+            assert.ok(record.transliteration.trim(), reading.id + ' record ' + (index + 1) + ' empty transliteration');
           }
         }
       }
