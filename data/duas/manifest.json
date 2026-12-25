@@ -34,11 +34,12 @@
       "attribution": "Arabic, transliteration, and English translation from the Thaqalayn public-page dataset, released under CC0 1.0 Universal.",
       "source": {
         "label": "Thaqalayn — CC0 1.0 source dataset",
-        "url": "https://thaqalayn.net/duas/dua-nudba",
+        "url": "https://thaqalayn.com/duas/dua-nudba",
         "license": "CC0-1.0",
         "provider": "Thaqalayn public pages",
         "sourceDataset": "adeeb10abbas/shia-library-json",
-        "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33"
+        "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
+        "alternateUrl": "https://thaqalayn.net/duas/dua-nudba"
       },
       "manifest": "dua-nudba/manifest.json",
       "sourceStatus": "imported-review-required",
@@ -46,8 +47,8 @@
       "group": "Core Duas",
       "order": 20,
       "occasion": "",
-      "sourceRecordCount": 158,
-      "recitationLineCount": 158,
+      "sourceRecordCount": 222,
+      "recitationLineCount": 222,
       "canonicalNumber": null
     },
     {
