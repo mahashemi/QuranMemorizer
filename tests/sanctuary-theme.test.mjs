@@ -4,7 +4,6 @@ import test from 'node:test';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const theme = readFileSync(new URL('../static/css/sanctuary-theme.css', import.meta.url), 'utf8');
-const ornaments = ['tl', 'tr', 'bl', 'br'].map(corner => readFileSync(new URL('../static/art/persian-corner-' + corner + '.svg', import.meta.url), 'utf8'));
 
 test('Sanctuary theme loads after the base stylesheet without replacing reader styles', () => {
   const base = html.indexOf('static/css/styles.css');
@@ -26,7 +25,7 @@ test('Sanctuary theme styles home, Quran, collection, and mobile reading surface
     '.home-mode-card', '.sura-heading', '.aya.active', '.player',
     '.collection-card', '.collection-heading', '.aya', '.mobile-domain-nav',
     '.reader-heading-row', '.sura-heading::after', '.mobile-header::after',
-    '.sidebar-top::after', '.brand:focus-visible', '.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before'
+    '.sidebar-top::after', '.brand:focus-visible'
   ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
   assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
   assert.match(theme, /@media\s*\(max-width:\s*380px\)/);
@@ -39,22 +38,12 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 });
 
 
-test('Persian geometric SVG ornaments replace right-angle rules and remain behind content', () => {
-  assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
-  assert.equal(ornaments.length, 4);
-  assert.ok(ornaments.every(svg => /<svg[^>]+viewBox="0 0 220 220"/.test(svg)), 'each corner must be a square vector asset');
-  assert.ok(ornaments.every(svg => /scale\(\.82\)/.test(svg)), 'corner geometry must stay inset beyond the rounded-card clipping radius');
-  assert.match(theme, /persian-corner-tl\.svg/);
-  assert.match(theme, /persian-corner-tr\.svg/);
-  assert.match(theme, /persian-corner-bl\.svg/);
-  assert.match(theme, /persian-corner-br\.svg/);
-  assert.match(theme, /background-position:\s*left top, right top, left bottom, right bottom/);
-  assert.match(theme, /background-size:\s*clamp\(74px, 12vw, 144px\)/);
-  assert.match(theme, /border-radius:\s*inherit/);
-  assert.match(theme, /pointer-events:\s*none/);
-  assert.match(theme, /\.collection-card::after \{ content: none; \}/);
-  assert.doesNotMatch(theme.slice(theme.indexOf('/* Persian manuscript geometry')), /linear-gradient\(var\(--sanctuary-gold\), var\(--sanctuary-gold\)\) left top/);
-  assert.match(theme, /@media\s*\(max-width:\s*430px\)/);
-  assert.match(theme, /@media\s*\(prefers-contrast:\s*more\)/);
-  assert.doesNotMatch(theme, /content:\s*["'][^"']*(?:الله|محمد|بسم الله|الحمد لله)/);
+test('rejected corner-vector decoration is not applied to reading surfaces', () => {
+  for (const asset of ['persian-corner-tl.svg', 'persian-corner-tr.svg', 'persian-corner-bl.svg', 'persian-corner-br.svg']) {
+    assert.ok(!theme.includes(asset), 'rejected ornament must not be referenced: ' + asset);
+  }
+  for (const selector of ['.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before']) assert.ok(!theme.includes(selector));
+  assert.match(theme, /--sanctuary-green:\s*#0b241d/);
+  assert.match(theme, /--sanctuary-line:/);
+  assert.ok(theme.includes('.collection-card::after { content: none; }'));
 });

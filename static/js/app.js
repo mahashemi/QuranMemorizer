@@ -142,6 +142,7 @@ let ayaNavigationRequestId = 0;
 let readerChunkLoadPending = false;
 
 const PREFS_KEY = 'quranPlayer.displayPrefs.v1';
+const LAST_QURAN_POSITION_KEY = 'quranPlayer.lastQuranPosition.v1';
 
 function loadDisplayPrefs() {
   try {
@@ -1980,6 +1981,7 @@ function getCurrentReaderElementId(aya) {
 }
 function writeCollectionHash(collection, readingId, section) {
   const route = '#/' + (collection === 'ziyarats' ? 'ziyarat' : 'dua') + '/' + encodeURIComponent(readingId) + '/line/' + Number(section);
+  try { localStorage.setItem('quranPlayer.lastCollectionRoute.' + collection, JSON.stringify({ id: String(readingId), section: Number(section) })); } catch (_) {}
   if (window.location.hash === route) return;
   window.history.replaceState(null, '', window.location.pathname + window.location.search + route);
 }
@@ -1993,8 +1995,20 @@ function parseQuranHash(hash) {
   return { sura, aya };
 }
 
+function readLastQuranPosition() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAST_QURAN_POSITION_KEY) || 'null');
+    const sura = Number(saved && saved.sura);
+    const aya = Number(saved && saved.aya);
+    const metadata = SURA_BY_NUM[sura];
+    if (!metadata || !Number.isSafeInteger(aya) || aya < 1 || aya > metadata.ayaCount) return null;
+    return { sura, aya };
+  } catch (_) { return null; }
+}
+
 function writeQuranHash(sura, aya) {
   const nextHash = '#/surah/' + sura + '/ayah/' + aya;
+  try { localStorage.setItem(LAST_QURAN_POSITION_KEY, JSON.stringify({ sura: Number(sura), aya: Number(aya) })); } catch (_) {}
   if (window.location.hash === nextHash) return;
   const nextUrl = window.location.pathname + window.location.search + nextHash;
   window.history.replaceState(null, '', nextUrl);
@@ -2141,7 +2155,10 @@ async function openCollectionReading(collection, readingId, section, textMeta, c
 }
 
 async function exitCollectionReading() {
-  if (state.activeCollection) return loadSura(state.sura, { aya: 1, play: false });
+  if (state.activeCollection) {
+    const last = readLastQuranPosition();
+    return loadSura(last ? last.sura : state.sura, { aya: last ? last.aya : 1, play: false });
+  }
   stopAll();
 }
 
@@ -2984,6 +3001,29 @@ window.QuranMemorizerReader = Object.freeze({
   stopPlayback: () => stopAll(),
   getActiveReading: () => state.activeReading,
   getState: () => ({ collection: state.activeCollection, readingId: state.activeReading && state.activeReading.id, section: state.aya }),
+  searchSurahs(query) {
+    const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u064B-\u065F\u0670]/g, '').toLowerCase();
+    const q = normalize(query).trim();
+    if (!q) return [];
+    return SURAS.filter(s => normalize(s.number + ' ' + s.englishName + ' ' + s.arabicName).includes(q))
+      .slice(0, 6).map(s => ({ number: s.number, title: s.englishName, arabicTitle: s.arabicName, detail: s.ayaCount + ' ayat' }));
+  },
+  async openSurah(sura, aya) {
+    await appReady;
+    const number = Number(sura);
+    if (!SURA_BY_NUM[number]) return false;
+    activateReaderView();
+    await loadSura(number, { aya: Number(aya) || 1, play: false });
+    return true;
+  },
+  async resumeQuran() {
+    await appReady;
+    const last = readLastQuranPosition();
+    if (!last) return false;
+    activateReaderView();
+    await loadSura(last.sura, { aya: last.aya, play: false });
+    return true;
+  },
   showCollectionCatalog(collection, catalog) {
     stopAll();
     state.activeCollection = collection;
