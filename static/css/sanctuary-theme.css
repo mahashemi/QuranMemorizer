@@ -586,39 +586,56 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
 }
 
 
-/* Manuscript-inspired page ornaments: quiet corner rules, never sacred text. */
-.aya, .collection-record {
+/* Persian manuscript geometry: one reusable, four-corner vector frame. */
+.aya, .collection-record, .collection-card,
+.sura-heading, .collection-heading, .collection-reading-heading,
+.topbar, .mobile-header, .sidebar-top {
   position: relative;
   isolation: isolate;
 }
-.aya::before, .collection-record::before, .collection-card::before {
+.aya::before, .collection-record::before, .collection-card::before,
+.sura-heading::before, .collection-heading::before, .collection-reading-heading::before,
+.topbar::before, .mobile-header::before, .sidebar-top::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   border-radius: inherit;
-  opacity: .46;
-  background:
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) left top / 17px 1px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) left top / 1px 17px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) right top / 17px 1px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) right top / 1px 17px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) left bottom / 17px 1px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) left bottom / 1px 17px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) right bottom / 17px 1px no-repeat,
-    linear-gradient(var(--sanctuary-gold), var(--sanctuary-gold)) right bottom / 1px 17px no-repeat;
+  background-image: url("../art/persian-corner-ornament.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: .78;
 }
-.aya::before { inset: 8px; opacity: .34; }
-.collection-record::before { inset: 8px; opacity: .42; }
-.collection-card::before { inset: 10px; opacity: .34; }
-.aya > *, .collection-record > *, .collection-card > * {
+.aya::before { opacity: .66; }
+.collection-record::before, .collection-card::before { opacity: .74; }
+.sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
+  opacity: .52;
+}
+.topbar::before, .mobile-header::before, .sidebar-top::before {
+  opacity: .32;
+}
+.aya > *, .collection-record > *, .collection-card > *,
+.sura-heading > *, .collection-heading > *, .collection-reading-heading > *,
+.topbar > *, .mobile-header > *, .sidebar-top > * {
   position: relative;
+  z-index: 1;
 }
-@media (max-width: 600px) {
-  .aya::before, .collection-record::before { inset: 6px; opacity: .28; }
-  .collection-card::before { inset: 8px; opacity: .25; }
+/* The previous inner rectangle competed with the ornament and is intentionally removed. */
+.collection-card::after { content: none; }
+@media (max-width: 900px) {
+  .aya::before, .collection-record::before, .collection-card::before { opacity: .58; }
+  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before { opacity: .42; }
+  .topbar::before, .mobile-header::before, .sidebar-top::before { opacity: .24; }
 }
+@media (max-width: 430px) {
+  .aya::before, .collection-record::before, .collection-card::before { opacity: .48; }
+}
+/* SVG geometry is drawn inside its own safe inset, so rounded cards do not crop its motifs. */
 @media (prefers-contrast: more) {
-  .aya::before, .collection-record::before, .collection-card::before { opacity: .72; }
+  .aya::before, .collection-record::before, .collection-card::before,
+  .sura-heading::before, .collection-heading::before, .collection-reading-heading::before {
+    opacity: .95;
+  }
 }
