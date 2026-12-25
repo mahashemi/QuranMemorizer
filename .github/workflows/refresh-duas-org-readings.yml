@@ -31,49 +31,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Inspect the Duas.org Ziyarat Ashura phrase PDF
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
-          curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf" -o /tmp/duas-ziyarat-ashura.pdf
-          echo "Primary PDF download:"
-          file /tmp/duas-ziyarat-ashura.pdf
-          ls -lh /tmp/duas-ziyarat-ashura.pdf
-          head -c 24 /tmp/duas-ziyarat-ashura.pdf | xxd
-          if ! file /tmp/duas-ziyarat-ashura.pdf | grep -qi 'PDF document'; then
-            curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "https://www.duas.org/ashura/ziyaratashura.pdf" -o /tmp/duas-ziyarat-ashura.pdf
-            echo "Alternate PDF download:"
-            file /tmp/duas-ziyarat-ashura.pdf
-            ls -lh /tmp/duas-ziyarat-ashura.pdf
-          fi
-          pdftotext -layout -enc UTF-8 /tmp/duas-ziyarat-ashura.pdf /tmp/duas-ziyarat-ashura.txt
-          mkdir -p /tmp/ziyarat-samples
-          for range in "6 10" "140 145"; do
-            set -- $range
-            pdftoppm -f "$1" -l "$2" -png -r 180 -scale-to 2200 /tmp/duas-ziyarat-ashura.pdf /tmp/ziyarat-samples/page >/dev/null 2>&1
-          done
-          echo "ARABIC OCR SAMPLE page-008.png"
-          tesseract /tmp/ziyarat-samples/page-008.png stdout -l ara --psm 6 2>/dev/null | head -n 16
-          echo "MIXED OCR SAMPLE page-008.png"
-          tesseract /tmp/ziyarat-samples/page-008.png stdout -l eng+ara --psm 6 2>/dev/null | head -n 24
-          for image in /tmp/ziyarat-samples/*.png; do
-            echo "OCR SAMPLE $(basename "$image")"
-            tesseract "$image" stdout -l eng --psm 6 2>/dev/null | head -n 28
-          done
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          const pages = readFileSync('/tmp/duas-ziyarat-ashura.txt', 'utf8').split('\\f');
-          console.log('PDF page count:', pages.length - (pages.at(-1)?.trim() ? 0 : 1));
-          for (const index of [...Array(12).keys()].map(n => n + 4).concat([...Array(22).keys()].map(n => n + 123))) {
-            const lines = (pages[index] || '').split('\\n').map(x => x.trim()).filter(x => /[A-Za-z]/.test(x) && !/Ziy[aá]rah A.?ashura|duas.org|Marhumeen|Sūrat al-Fātiḥah/i.test(x));
-            console.log('PDF PAGE', index, JSON.stringify(lines.slice(-6)));
-          }
-          NODE
       - name: Import phrase-aligned Duas.org source records
         run: npm run import:duas-org -- --skip-ziyarat-alqama
       - name: Rebuild offline reading chunks
         run: npm run generate:readings
-      - name: Commit only the four requested readings and their generated chunks
+      - name: Commit the three phrase-readable readings and their generated chunks
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -93,4 +55,6 @@ jobs:
             exit 0
           fi
           git commit -m "Align requested readings with Duas.org phrase boundaries"
+          git fetch origin feature/dua-source-alignment-persian-ornaments
+          git rebase origin/feature/dua-source-alignment-persian-ornaments
           git push origin HEAD:feature/dua-source-alignment-persian-ornaments
