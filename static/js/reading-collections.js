@@ -304,7 +304,7 @@ domainNavs.forEach(container => container.addEventListener('click', async event 
 document.addEventListener('click', async event => {
   const searchResult = event.target.closest('[data-global-search-result]');
   if (searchResult) {
-    if (globalSearchInput) globalSearchInput.blur();
+    if (globalSearchInput) { globalSearchInput.value = ''; globalSearchInput.blur(); }
     if (globalSearchResults) globalSearchResults.hidden = true;
     const domain = searchResult.dataset.resultDomain;
     if (domain === 'quran') await window.QuranMemorizerReader.openSurah(searchResult.dataset.sura, 1);
@@ -353,6 +353,8 @@ async function renderGlobalSearch(query) {
   globalSearchResults.hidden = false;
   globalSearchResults.innerHTML = '<div class="home-search-message">Searching all libraries…</div>';
   try {
+    await window.QuranMemorizerReader.ready;
+    if (token !== globalSearchRequest) return;
     const catalogs = await loadSearchCatalogs();
     if (token !== globalSearchRequest) return;
     const matches = [];

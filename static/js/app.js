@@ -3008,13 +3008,16 @@ window.QuranMemorizerReader = Object.freeze({
     return SURAS.filter(s => normalize(s.number + ' ' + s.englishName + ' ' + s.arabicName).includes(q))
       .slice(0, 6).map(s => ({ number: s.number, title: s.englishName, arabicTitle: s.arabicName, detail: s.ayaCount + ' ayat' }));
   },
-  openSurah(sura, aya) {
+  async openSurah(sura, aya) {
+    await appReady;
     const number = Number(sura);
-    if (!SURA_BY_NUM[number]) return Promise.resolve(false);
+    if (!SURA_BY_NUM[number]) return false;
     activateReaderView();
-    return loadSura(number, { aya: Number(aya) || 1, play: false }).then(() => true);
+    await loadSura(number, { aya: Number(aya) || 1, play: false });
+    return true;
   },
   async resumeQuran() {
+    await appReady;
     const last = readLastQuranPosition();
     if (!last) return false;
     activateReaderView();
