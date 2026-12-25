@@ -84,3 +84,8 @@ The importer intentionally checks the Duas.org HTML phrase counts and the two sp
 - **Hadith al-Kisa:** Arabic and English source edition: [Duas.org](https://www.duas.org/hadis-kisa-desktop.htm). The page identifies the narration as transmitted from Jabir ibn Abd Allah al-Ansari, who heard Lady Fatimah al-Zahra (a). The multilingual PDF includes Urdu and transliteration; these remain pending phrase alignment in the app.
 - **Ziyarat Alqama:** The app label refers to [Ziyarat Ashura as narrated by Alqama ibn Muhammad al-Hadrami](https://bythedawn.com/karbala/ziyarat-ashura). Its recitation text is reused from the [Thaqalayn CC0 dataset](https://github.com/adeeb10abbas/shia-library-json); it is not the separate Dua Alqama (Safwan) and is not presented as a distinct textual recension.
 - All three additions remain review-required. The app must not label them verified until Arabic, tashkeel, punctuation, translations and source variants have been checked by a qualified reviewer.
+
+
+## Merge / deployment status — 2026-12-25
+
+PR #47 is merged into `main` at `10f04d7e2edd1f49748bd9e670103e80fc0fc518`. Its latest PR web validation [51814574567](https://github.com/mahashemi/QuranMemorizer/actions/runs/51814574567) and Android APK [51814574557](https://github.com/mahashemi/QuranMemorizer/actions/runs/51814574557) passed. Main web validation [51814880354](https://github.com/mahashemi/QuranMemorizer/actions/runs/51814880354) and GitHub Pages deployment [51814880376](https://github.com/mahashemi/QuranMemorizer/actions/runs/51814880376) succeeded. Main Android APK workflow [51814880281](https://github.com/mahashemi/QuranMemorizer/actions/runs/51814880281) is still running. All newly imported texts remain review-required.
