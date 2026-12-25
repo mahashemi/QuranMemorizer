@@ -25,7 +25,7 @@ test('Sanctuary theme styles home, Quran, collection, and mobile reading surface
     '.home-mode-card', '.sura-heading', '.aya.active', '.player',
     '.collection-card', '.collection-heading', '.aya', '.mobile-domain-nav',
     '.reader-heading-row', '.sura-heading::after', '.mobile-header::after',
-    '.sidebar-top::after', '.brand:focus-visible', '.aya::before', '.collection-record::before', '.collection-card::before'
+    '.sidebar-top::after', '.brand:focus-visible', '.aya::before', '.collection-record::before', '.collection-card::before', '.topbar::before', '.mobile-header::before'
   ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
   assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
   assert.match(theme, /@media\s*\(max-width:\s*380px\)/);
@@ -38,7 +38,7 @@ test('brand subtitle remains visible in Quran, Dua, and Ziyarat reader modes', (
 });
 
 
-test('manuscript corner ornaments remain abstract, responsive, and behind reading content', () => {
+test('Persian geometric SVG ornaments replace right-angle rules and remain behind content', () => {
   assert.match(theme, /\.aya::before, \.collection-record::before, \.collection-card::before/);
   assert.match(theme, /pointer-events:\s*none/);
   assert.match(theme, /@media\s*\(max-width:\s*600px\)/);
