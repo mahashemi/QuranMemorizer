@@ -166,7 +166,15 @@ function importParagraphRows($, id, minimum) {
       rows.push({ arabic: blocks[i].text, transliteration: transliteration.text, english: english.text });
     }
   }
-  if (rows.length < minimum) throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
+  if (rows.length < minimum) {
+    const leaves = $('body *').toArray().filter(node => $(node).children().length === 0)
+      .map(node => ({ tag: node.tagName, className: $(node).attr('class') || '',
+        text: normalize($(node).text()).slice(0, 180) }))
+      .filter(node => node.text)
+      .slice(0, 120);
+    console.log(id + ' DOM leaf diagnostics: ' + JSON.stringify(leaves));
+    throw new Error(id + ' paragraph parser found too few aligned rows: ' + rows.length);
+  }
   return rows;
 }
 function importTableRows($, id, minimum) {
