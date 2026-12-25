@@ -206,8 +206,9 @@ function importTableRows($, id, minimum) {
     const remaining = cells.filter((_, index) => index !== arabicIndex);
     // Duas.org's Hadith-e-Kisa desktop table is ordered English | transliteration | Arabic.
     // Identify transliteration by its compact romanized form; preserve the other cell as English.
-    const transliteration = remaining.find(value => value.length < 180 && /[a-z]/i.test(value) &&
-      /(?:[A-Z]{3,}|[āīūʿḥṣṭḍẓ]|\\b(?:ya|wa|al|allah|rasul)\\b)/i.test(value));
+    const transliteration = remaining.find(value => value.length < 180 &&
+      /^[a-z]/.test(value) && !/[A-Z]/.test(value) &&
+      /[a-z]/.test(value));
     const english = remaining.find(value => value !== transliteration);
     if (arabic && transliteration && english) rows.push({ arabic, transliteration, english });
   });
