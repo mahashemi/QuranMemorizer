@@ -102,13 +102,13 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <div class="brand">
-        <span class="brand-icon">☾</span>
-        <div style="min-width:0">
-          <div class="brand-title" id="brandTitle">Qur’an</div>
-          <div class="brand-sub" id="reciterSub">—</div>
-        </div>
-      </div>
+      <a class="brand" href="./" aria-label="Quran Memorizer home">
+        <span class="brand-icon" aria-hidden="true">☾</span>
+        <span class="brand-copy">
+          <span class="brand-title" id="brandTitle">Qur’an Memorizer</span>
+          <span class="brand-sub">Qur’an · Duas · Ziyarat — A Sanctuary for Recitation</span>
+        </span>
+      </a>
       <button class="hdr-btn" id="btnCloseDrawer" style="display:none" aria-label="Close" title="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -142,10 +142,6 @@
 
   <main class="main">
     <header class="topbar">
-      <div class="field">
-        <label for="reciterSelect">Reciter</label>
-        <select id="reciterSelect" title="Choose reciter"></select>
-      </div>
       <div class="spacer"></div>
       <div class="now" id="nowPlaying">Loading…</div>
       <button class="topbar-btn" id="btnOpenSettingsDesktop" title="Display settings">
