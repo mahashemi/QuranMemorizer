@@ -1,0 +1,121 @@
+{
+  "id": "hadith-al-kisa",
+  "title": "Hadith al-Kisa (Hadith-e-Kisa)",
+  "arabicTitle": "حَدِيثُ الْكِسَاءِ",
+  "description": "The narration of the Cloak, related from Lady Fatimah al-Zahra (عليها السلام) and transmitted through Jabir ibn Abd Allah al-Ansari.",
+  "group": "Core Duas",
+  "order": 36,
+  "source": {
+    "provider": "Duas.org",
+    "label": "Duas.org — Hadith al-Kisa (Arabic and English)",
+    "url": "https://www.duas.org/hadis-kisa-desktop.htm",
+    "terms_url": "https://www.duas.org/mobile/about-us.html",
+    "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
+    "crossReference": "Duas.org — Hadith al-Kisa English/Urdu PDF: https://www.duas.org/ppt/Hadith_Kisa_Eng_Urdu_Hindi.pdf"
+  },
+  "attribution": "Arabic text and a working English rendering based on the Duas.org Hadith al-Kisa edition; which introduces the narration through Jabir ibn Abd Allah al-Ansari from Lady Fatimah al-Zahra (عليها السلام). Duas.org states that its content may be freely used without copyright and appreciates attribution; it also cautions that errors in Arabic, punctuation, transliteration and translation may exist and that it does not validate chains of narration. Import remains review-required. Urdu material exists in the source PDF but has not been independently aligned to the phrase groups in this import; it is therefore not presented yet. A complete transliteration is intentionally not displayed until it can be checked and aligned independently; no transliteration has been invented.",
+  "storageChunkSize": 30,
+  "sourceStatus": "imported-review-required",
+  "segmentationMethod": "Complete Arabic source text grouped into natural phrase passages; the shared build pipeline generates fine-grained recitation lines without splitting translation alignment.",
+  "records": [
+    {
+      "id": "passage-001",
+      "sequence": 1,
+      "arabic_text": "اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ عَنْ فَاطِمَةَ الزَّهْرَاءِ عَلَيْهَا السَّلَامُ بِنْتِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ أَنَّهَا قَالَتْ دَخَلَ عَلَيَّ أَبِي رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فِي بَعْضِ الْأَيَّامِ فَقَالَ السَّلَامُ عَلَيْكِ يَا فَاطِمَةُ فَقُلْتُ عَلَيْكَ السَّلَامُ قَالَ إِنِّي أَجِدُ فِي بَدَنِي ضَعْفًا فَقُلْتُ لَهُ أُعِيذُكَ بِاللَّهِ يَا أَبَتَاهُ مِنَ الضَّعْفِ",
+      "english_text": "O Allah, bless Muhammad and the family of Muhammad. In the name of Allah, the All-beneficent, the All-merciful. It is related from Fatimah al-Zahra, daughter of the Messenger of Allah, that she said: My father, the Messenger of Allah, came to me one day and said, “Peace be upon you, Fatimah.” I replied, “And upon you be peace.” He said, “I feel weakness in my body.” I said, “May Allah protect you, my father, from weakness.”"
+    },
+    {
+      "id": "passage-002",
+      "sequence": 2,
+      "arabic_text": "فَقَالَ يَا فَاطِمَةُ ائْتِينِي بِالْكِسَاءِ الْيَمَانِيِّ فَغَطِّينِي بِهِ فَأَتَيْتُهُ بِالْكِسَاءِ الْيَمَانِيِّ فَغَطَّيْتُهُ بِهِ وَصِرْتُ أَنْظُرُ إِلَيْهِ وَإِذَا وَجْهُهُ يَتَلَأْلَأُ كَأَنَّهُ الْبَدْرُ فِي لَيْلَةِ تَمَامِهِ وَكَمَالِهِ",
+      "english_text": "He said, “Fatimah, bring me the Yemeni cloak and cover me with it.” I brought him the Yemeni cloak and covered him with it. I looked at him and saw his face shining like the full moon on a night of its perfection."
+    },
+    {
+      "id": "passage-003",
+      "sequence": 3,
+      "arabic_text": "فَمَا كَانَتْ إِلَّا سَاعَةً وَإِذَا بِوَلَدِيَ الْحَسَنِ قَدْ أَقْبَلَ وَقَالَ السَّلَامُ عَلَيْكِ يَا أُمَّاهُ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي فَقَالَ يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ جَدِّي رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فَقُلْتُ نَعَمْ إِنَّ جَدَّكَ تَحْتَ الْكِسَاءِ",
+      "english_text": "After a while, my son al-Hasan came in and greeted me. I replied, “Peace be upon you, O delight of my eyes and fruit of my heart.” He said, “Mother, I smell a beautiful fragrance, as though it were the fragrance of my grandfather, the Messenger of Allah.” I replied, “Yes, your grandfather is beneath the cloak.”"
+    },
+    {
+      "id": "passage-004",
+      "sequence": 4,
+      "arabic_text": "فَأَقْبَلَ الْحَسَنُ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا جَدَّاهُ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَدْخُلَ مَعَكَ تَحْتَ الْكِسَاءِ فَقَالَ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا صَاحِبَ حَوْضِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ مَعَهُ تَحْتَ الْكِسَاءِ",
+      "english_text": "Al-Hasan approached the cloak and said, “Peace be upon you, my grandfather, O Messenger of Allah. Will you allow me to enter beneath the cloak with you?” He replied, “Peace be upon you, my son and the keeper of my Pond. I give you permission.” Al-Hasan entered beneath the cloak with him."
+    },
+    {
+      "id": "passage-005",
+      "sequence": 5,
+      "arabic_text": "فَمَا كَانَتْ إِلَّا سَاعَةً وَإِذَا بِوَلَدِيَ الْحُسَيْنِ قَدْ أَقْبَلَ وَقَالَ السَّلَامُ عَلَيْكِ يَا أُمَّاهُ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا قُرَّةَ عَيْنِي وَثَمَرَةَ فُؤَادِي فَقَالَ لِي يَا أُمَّاهُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ جَدِّي رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ فَقُلْتُ نَعَمْ إِنَّ جَدَّكَ وَأَخَاكَ تَحْتَ الْكِسَاءِ",
+      "english_text": "After a while, my son al-Husayn came in and greeted me. I replied, “Peace be upon you, my son, O delight of my eyes and fruit of my heart.” He said, “Mother, I smell a beautiful fragrance, as though it were the fragrance of my grandfather, the Messenger of Allah.” I replied, “Yes, your grandfather and your brother are beneath the cloak.”"
+    },
+    {
+      "id": "passage-006",
+      "sequence": 6,
+      "arabic_text": "فَدَنَا الْحُسَيْنُ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا جَدَّاهُ السَّلَامُ عَلَيْكَ يَا مَنِ اخْتَارَهُ اللَّهُ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمَا تَحْتَ الْكِسَاءِ فَقَالَ وَعَلَيْكَ السَّلَامُ يَا وَلَدِي وَيَا شَافِعَ أُمَّتِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ مَعَهُمَا تَحْتَ الْكِسَاءِ",
+      "english_text": "Al-Husayn approached the cloak and said, “Peace be upon you, my grandfather, whom Allah chose. May I be with you beneath the cloak?” He replied, “Peace be upon you, my son and intercessor for my community. I give you permission.” Al-Husayn entered beneath the cloak with them."
+    },
+    {
+      "id": "passage-007",
+      "sequence": 7,
+      "arabic_text": "فَأَقْبَلَ عِنْدَ ذَلِكَ أَبُو الْحَسَنِ عَلِيُّ بْنُ أَبِي طَالِبٍ وَقَالَ السَّلَامُ عَلَيْكِ يَا بِنْتَ رَسُولِ اللَّهِ فَقُلْتُ وَعَلَيْكَ السَّلَامُ يَا أَبَا الْحَسَنِ وَيَا أَمِيرَ الْمُؤْمِنِينَ فَقَالَ يَا فَاطِمَةُ إِنِّي أَشَمُّ عِنْدَكِ رَائِحَةً طَيِّبَةً كَأَنَّهَا رَائِحَةُ أَخِي وَابْنِ عَمِّي رَسُولِ اللَّهِ فَقُلْتُ نَعَمْ هَا هُوَ مَعَ وَلَدَيْكَ تَحْتَ الْكِسَاءِ",
+      "english_text": "Then Abu al-Hasan Ali ibn Abi Talib came and greeted me, “Peace be upon you, daughter of the Messenger of Allah.” I replied, “And upon you be peace, O Abu al-Hasan and Commander of the Faithful.” He said, “Fatimah, I smell a beautiful fragrance, as though it were the fragrance of my brother and cousin, the Messenger of Allah.” I replied, “Yes, he is beneath the cloak with your two sons.”"
+    },
+    {
+      "id": "passage-008",
+      "sequence": 8,
+      "arabic_text": "فَأَقْبَلَ عَلِيٌّ نَحْوَ الْكِسَاءِ وَقَالَ السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِسَاءِ فَقَالَ لَهُ وَعَلَيْكَ السَّلَامُ يَا أَخِي وَيَا وَصِيِّي وَخَلِيفَتِي وَصَاحِبَ لِوَائِي قَدْ أَذِنْتُ لَكَ فَدَخَلَ عَلِيٌّ تَحْتَ الْكِسَاءِ ثُمَّ أَتَيْتُ نَحْوَ الْكِسَاءِ وَقُلْتُ السَّلَامُ عَلَيْكَ يَا أَبَتَاهُ يَا رَسُولَ اللَّهِ أَتَأْذَنُ لِي أَنْ أَكُونَ مَعَكُمْ تَحْتَ الْكِسَاءِ قَالَ وَعَلَيْكِ السَّلَامُ يَا بِنْتِي وَيَا بَضْعَتِي قَدْ أَذِنْتُ لَكِ فَدَخَلْتُ تَحْتَ الْكِسَاءِ",
+      "english_text": "Ali approached the cloak and asked permission to join them. The Prophet replied, “Peace be upon you, my brother, my successor, my vicegerent and bearer of my standard. I give you permission.” Ali entered beneath the cloak. I then approached and asked, “Peace be upon you, my father, O Messenger of Allah. May I be with you beneath the cloak?” He replied, “Peace be upon you, my daughter and part of myself. I give you permission.” I entered beneath the cloak."
+    },
+    {
+      "id": "passage-009",
+      "sequence": 9,
+      "arabic_text": "فَلَمَّا اكْتَمَلْنَا جَمِيعًا تَحْتَ الْكِسَاءِ أَخَذَ أَبِي رَسُولُ اللَّهِ بِطَرَفَيِ الْكِسَاءِ وَأَوْمَأَ بِيَدِهِ الْيُمْنَى إِلَى السَّمَاءِ وَقَالَ اللَّهُمَّ إِنَّ هَؤُلَاءِ أَهْلُ بَيْتِي وَخَاصَّتِي وَحَامَّتِي لَحْمُهُمْ لَحْمِي وَدَمُهُمْ دَمِي يُؤْلِمُنِي مَا يُؤْلِمُهُمْ وَيَحْزُنُنِي مَا يَحْزُنُهُمْ أَنَا حَرْبٌ لِمَنْ حَارَبَهُمْ وَسِلْمٌ لِمَنْ سَالَمَهُمْ وَعَدُوٌّ لِمَنْ عَادَاهُمْ وَمُحِبٌّ لِمَنْ أَحَبَّهُمْ إِنَّهُمْ مِنِّي وَأَنَا مِنْهُمْ",
+      "english_text": "When we had all gathered beneath the cloak, my father, the Messenger of Allah, took its two ends, raised his right hand towards the heavens and prayed: “O Allah, these are the people of my Household, my special ones and my close supporters. Their flesh is my flesh and their blood is my blood. What pains them pains me; what grieves them grieves me. I am at war with those who fight them, at peace with those who are at peace with them, an enemy of those who oppose them and a friend of those who love them. They are from me and I am from them.”"
+    },
+    {
+      "id": "passage-010",
+      "sequence": 10,
+      "arabic_text": "فَاجْعَلْ صَلَوَاتِكَ وَبَرَكَاتِكَ وَرَحْمَتَكَ وَغُفْرَانَكَ وَرِضْوَانَكَ عَلَيَّ وَعَلَيْهِمْ وَأَذْهِبْ عَنْهُمُ الرِّجْسَ وَطَهِّرْهُمْ تَطْهِيرًا فَقَالَ اللَّهُ عَزَّ وَجَلَّ يَا مَلَائِكَتِي وَيَا سُكَّانَ سَمَاوَاتِي إِنِّي مَا خَلَقْتُ سَمَاءً مَبْنِيَّةً وَلَا أَرْضًا مَدْحِيَّةً وَلَا قَمَرًا مُنِيرًا وَلَا شَمْسًا مُضِيئَةً وَلَا فَلَكًا يَدُورُ وَلَا بَحْرًا يَجْرِي وَلَا فُلْكًا يَسْرِي إِلَّا فِي مَحَبَّةِ هَؤُلَاءِ الْخَمْسَةِ الَّذِينَ هُمْ تَحْتَ الْكِسَاءِ",
+      "english_text": "“Bestow Your blessings, benedictions, mercy, forgiveness and pleasure upon me and upon them, and remove impurity from them and purify them thoroughly.” Then Allah, the Almighty, said: “O My angels and inhabitants of My heavens! I did not create the raised sky, the spread-out earth, the shining moon, the radiant sun, the revolving sphere, the flowing sea or the sailing ships except for the love of these Five who are beneath the cloak.”"
+    },
+    {
+      "id": "passage-011",
+      "sequence": 11,
+      "arabic_text": "فَقَالَ الْأَمِينُ جَبْرَائِيلُ يَا رَبِّ وَمَنْ تَحْتَ الْكِسَاءِ فَقَالَ عَزَّ وَجَلَّ هُمْ أَهْلُ بَيْتِ النُّبُوَّةِ وَمَعْدِنُ الرِّسَالَةِ هُمْ فَاطِمَةُ وَأَبُوهَا وَبَعْلُهَا وَبَنُوهَا فَقَالَ جَبْرَائِيلُ يَا رَبِّ أَتَأْذَنُ لِي أَنْ أَهْبِطَ إِلَى الْأَرْضِ لِأَكُونَ مَعَهُمْ سَادِسًا فَقَالَ اللَّهُ نَعَمْ قَدْ أَذِنْتُ لَكَ",
+      "english_text": "Gabriel, the trusted angel, asked, “My Lord, who is beneath the cloak?” Allah replied, “They are the Household of Prophethood and the source of the Message: Fatimah, her father, her husband and her two sons.” Gabriel asked, “My Lord, do You permit me to descend to the earth and be the sixth with them?” Allah said, “Yes, I have given you permission.”"
+    },
+    {
+      "id": "passage-012",
+      "sequence": 12,
+      "arabic_text": "فَهَبَطَ الْأَمِينُ جَبْرَائِيلُ وَقَالَ السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ الْعَلِيُّ الْأَعْلَى يُقْرِئُكَ السَّلَامَ وَيَخُصُّكَ بِالتَّحِيَّةِ وَالْإِكْرَامِ وَيَقُولُ لَكَ وَعِزَّتِي وَجَلَالِي إِنِّي مَا خَلَقْتُ سَمَاءً مَبْنِيَّةً وَلَا أَرْضًا مَدْحِيَّةً وَلَا قَمَرًا مُنِيرًا وَلَا شَمْسًا مُضِيئَةً وَلَا فَلَكًا يَدُورُ وَلَا بَحْرًا يَجْرِي وَلَا فُلْكًا يَسْرِي إِلَّا لِأَجْلِكُمْ وَمَحَبَّتِكُمْ وَقَدْ أَذِنَ لِي أَنْ أَدْخُلَ مَعَكُمْ فَهَلْ تَأْذَنُ لِي يَا رَسُولَ اللَّهِ فَقَالَ رَسُولُ اللَّهِ وَعَلَيْكَ السَّلَامُ يَا أَمِينَ وَحْيِ اللَّهِ نَعَمْ قَدْ أَذِنْتُ لَكَ فَدَخَلَ جَبْرَائِيلُ مَعَنَا تَحْتَ الْكِسَاءِ",
+      "english_text": "Gabriel descended and said, “Peace be upon you, O Messenger of Allah. The Most High conveys His peace and greetings to you and says: By My might and majesty, I did not create the raised sky, the spread-out earth, the shining moon, the radiant sun, the revolving sphere, the flowing sea or the sailing ships except for your sake and love. I have been permitted to enter with you; will you allow me, O Messenger of Allah?” The Messenger of Allah replied, “Peace be upon you, O trusted bearer of Allah's revelation. Yes, I give you permission.” Gabriel entered beneath the cloak with us."
+    },
+    {
+      "id": "passage-013",
+      "sequence": 13,
+      "arabic_text": "فَقَالَ جَبْرَائِيلُ لِأَبِي إِنَّ اللَّهَ قَدْ أَوْحَى إِلَيْكُمْ يَقُولُ إِنَّمَا يُرِيدُ اللَّهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا",
+      "english_text": "Gabriel said to my father, “Allah has revealed to you: ‘Indeed Allah desires to remove impurity from you, O People of the Household, and to purify you completely.’”"
+    },
+    {
+      "id": "passage-014",
+      "sequence": 14,
+      "arabic_text": "فَقَالَ عَلِيٌّ لِأَبِي يَا رَسُولَ اللَّهِ أَخْبِرْنِي مَا لِجُلُوسِنَا هَذَا تَحْتَ الْكِسَاءِ مِنَ الْفَضْلِ عِنْدَ اللَّهِ فَقَالَ النَّبِيُّ وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيًّا وَاصْطَفَانِي بِالرِّسَالَةِ نَجِيًّا مَا ذُكِرَ خَبَرُنَا هَذَا فِي مَحْفِلٍ مِنْ مَحَافِلِ أَهْلِ الْأَرْضِ وَفِيهِ جَمْعٌ مِنْ شِيعَتِنَا وَمُحِبِّينَا إِلَّا وَنَزَلَتْ عَلَيْهِمُ الرَّحْمَةُ وَحَفَّتْ بِهِمُ الْمَلَائِكَةُ وَاسْتَغْفَرَتْ لَهُمْ إِلَى أَنْ يَتَفَرَّقُوا",
+      "english_text": "Ali asked, “O Messenger of Allah, what merit has Allah granted for our gathering beneath this cloak?” The Prophet replied, “By the One who sent me as a Prophet in truth and chose me as a Messenger, whenever this account of ours is mentioned in a gathering on earth in which a group of our followers and friends is present, mercy descends upon them, the angels surround them and seek forgiveness for them until they disperse.”"
+    },
+    {
+      "id": "passage-015",
+      "sequence": 15,
+      "arabic_text": "فَقَالَ عَلِيٌّ عَلَيْهِ السَّلَامُ إِذًا وَاللَّهِ فُزْنَا وَفَازَ شِيعَتُنَا وَرَبِّ الْكَعْبَةِ فَقَالَ أَبِي رَسُولُ اللَّهِ وَالَّذِي بَعَثَنِي بِالْحَقِّ نَبِيًّا وَاصْطَفَانِي بِالرِّسَالَةِ نَجِيًّا مَا ذُكِرَ خَبَرُنَا هَذَا فِي مَحْفِلٍ مِنْ مَحَافِلِ أَهْلِ الْأَرْضِ وَفِيهِ جَمْعٌ مِنْ شِيعَتِنَا وَمُحِبِّينَا وَفِيهِمْ مَهْمُومٌ إِلَّا وَفَرَّجَ اللَّهُ هَمَّهُ وَلَا مَغْمُومٌ إِلَّا وَكَشَفَ اللَّهُ غَمَّهُ وَلَا طَالِبُ حَاجَةٍ إِلَّا وَقَضَى اللَّهُ حَاجَتَهُ",
+      "english_text": "Ali said, “By the Lord of the Ka'bah, we have succeeded, and our followers have succeeded.” My father, the Messenger of Allah, then said, “By the One who sent me as a Prophet in truth and chose me as a Messenger, whenever this account is mentioned in a gathering of our followers and friends, no one among them who is troubled remains without Allah relieving their trouble; no distressed person remains without Allah removing their distress; and no one seeking a need remains without Allah fulfilling that need.”"
+    },
+    {
+      "id": "passage-016",
+      "sequence": 16,
+      "arabic_text": "فَقَالَ عَلِيٌّ عَلَيْهِ السَّلَامُ إِذًا وَاللَّهِ فُزْنَا وَسُعِدْنَا وَكَذَلِكَ شِيعَتُنَا فَازُوا وَسُعِدُوا فِي الدُّنْيَا وَالْآخِرَةِ وَرَبِّ الْكَعْبَةِ اَللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ",
+      "english_text": "Ali, peace be upon him, said, “Then, by Allah, we have won and attained happiness, and so have our followers. They have won and attained happiness in this world and the Hereafter, by the Lord of the Ka'bah.” O Allah, bless Muhammad and the family of Muhammad."
+    }
+  ],
+  "transliterationStatus": "not-included-pending-aligned-source-review",
+  "englishTranslationStatus": "working-rendering-review-required",
+  "urduTranslationStatus": "available-in-source-pdf-not-yet-transcribed-and-aligned"
+}

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const theme = readFileSync(new URL('../static/css/sanctuary-theme.css', import.meta.url), 'utf8');
+
+test('Sanctuary theme loads after the base stylesheet without replacing reader styles', () => {
+  const base = html.indexOf('static/css/styles.css');
+  const sanctuary = html.indexOf('static/css/sanctuary-theme.css');
+  assert.ok(base >= 0, 'base stylesheet must remain linked');
+  assert.ok(sanctuary > base, 'visual theme must load after base styles');
+  assert.match(html, /theme-color" content="#0b241d"/);
+});
+
+test('Sanctuary theme defines the emerald and warm-gold design tokens', () => {
+  assert.match(theme, /--bg:\s*#071a16/);
+  assert.match(theme, /--panel:\s*#0c241e/);
+  assert.match(theme, /--accent:\s*#e0c47f/);
+  assert.match(theme, /--text:\s*#f4efdf/);
+});
+
+test('Sanctuary theme styles home, Quran, collection, and mobile reading surfaces', () => {
+  for (const selector of [
+    '.home-mode-card', '.sura-heading', '.aya.active', '.player',
+    '.collection-card', '.collection-heading', '.aya', '.mobile-domain-nav'
+  ]) assert.ok(theme.includes(selector), 'missing visual treatment for ' + selector);
+  assert.match(theme, /@media\s*\(max-width:\s*900px\)/);
+  assert.match(theme, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(theme, /:focus-visible/);
+});

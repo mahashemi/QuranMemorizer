@@ -62,6 +62,31 @@
       "order": 30,
       "canonicalNumber": null,
       "manifest": "ziyarat-nahiya/manifest.json"
+    },
+    {
+      "id": "ziyarat-alqama",
+      "title": "Ziyarat Alqama (Ziyarat Ashura)",
+      "arabicTitle": "زيارة عاشوراء",
+      "description": "A named Ziyarat Ashura entry presented under Alqama ibn Muhammad al-Hadrami's narration, using the Thaqalayn public-page edition. Exact textual equivalence with other Alqama-labelled editions has not been independently verified. This is distinct from Dua Alqama (Safwan), which remains a separate supplication.",
+      "occasion": "",
+      "attribution": "The Arabic, transliteration and English text are reused from the Thaqalayn public-page dataset (CC0-1.0). By the Dawn identifies the Ziyarat Ashura narration as transmitted by Alqama ibn Muhammad al-Hadrami; this is cited as narration context only. Exact edition equivalence has not been established. The entry remains review-required.",
+      "source": {
+        "label": "Thaqalayn — Ziyarat Ashura text (CC0); Alqama narration context cross-referenced with By the Dawn",
+        "url": "https://thaqalayn.net/duas/ziyarat-ashura",
+        "license": "CC0-1.0",
+        "provider": "Thaqalayn public pages",
+        "sourceDataset": "adeeb10abbas/shia-library-json",
+        "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
+        "crossReference": "https://bythedawn.com/karbala/ziyarat-ashura"
+      },
+      "sourceStatus": "imported-review-required",
+      "sourcePairCount": 140,
+      "sourceRecordCount": 74,
+      "recitationLineCount": 174,
+      "group": "Karbala visitations",
+      "order": 11,
+      "canonicalNumber": null,
+      "manifest": "ziyarat-alqama/manifest.json"
     }
   ]
 }
