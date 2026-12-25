@@ -54,7 +54,7 @@ test('Persian geometric SVG ornaments replace right-angle rules and remain behin
   assert.match(theme, /pointer-events:\s*none/);
   assert.match(theme, /\.collection-card::after \{ content: none; \}/);
   assert.doesNotMatch(theme.slice(theme.indexOf('/* Persian manuscript geometry')), /linear-gradient\(var\(--sanctuary-gold\), var\(--sanctuary-gold\)\) left top/);
-  assert.match(theme, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(theme, /@media\s*\(max-width:\s*430px\)/);
   assert.match(theme, /@media\s*\(prefers-contrast:\s*more\)/);
   assert.doesNotMatch(theme, /content:\s*["'][^"']*(?:الله|محمد|بسم الله|الحمد لله)/);
 });
