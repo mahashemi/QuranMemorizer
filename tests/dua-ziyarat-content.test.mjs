@@ -6,7 +6,7 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
   { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191, expectedSourceRecords: 191 },
-  { collection: 'duas', id: 'dua-nudba', kind: 'dua', sourceUrl: 'https://thaqalayn.net/duas/dua-nudba', minimumSourceRecords: 158, expectedSourceRecords: 158, expectedLineCount: 158, preserveSourceGroups: true },
+  { collection: 'duas', id: 'dua-nudba', kind: 'dua', sourceUrl: 'https://thaqalayn.net/duas/dua-nudba', minimumSourceRecords: 222, expectedSourceRecords: 222, expectedLineCount: 222, preserveSourceGroups: true },
   { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150, expectedSourceRecords: 169 },
   { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80, expectedSourceRecords: 114 },
   { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectedSourceRecords: 74, expectedLineCount: 74, preserveSourceGroups: true }
@@ -111,11 +111,11 @@ test('source-defined Arabic phrase boundaries are not re-split by the recitation
 });
 
 
-test('Thaqalayn and Duas.org readings retain one recitation line per source-defined group', () => {
+test('Thaqalayn and Duas.org readings retain the most granular source-defined groups', () => {
   for (const collection of ['duas', 'ziyarats']) {
     const catalogue = readJson('data/' + collection + '/manifest.json');
     for (const entry of catalogue.texts.filter(item => /^(Thaqalayn public pages|Duas\.org)/u.test(item.source?.provider || item.source?.label || ''))) {
-      assert.equal(entry.recitationLineCount, entry.sourceRecordCount, entry.id + ' must preserve Thaqalayn source groups');
+      assert.equal(entry.recitationLineCount, entry.sourceRecordCount, entry.id + ' must preserve the selected Thaqalayn source groups');
     }
   }
 });
