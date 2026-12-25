@@ -904,6 +904,7 @@ async function saveCachedRecitation(sura, aya, blob) {
 async function downloadSurahAudio(sura, button) {
   const surah = SURA_BY_NUM[sura];
   if (!surah) return;
+  const status = el.reader.querySelector('[data-download-status="' + sura + '"]');
   if (activeSurahDownload) {
     if (activeSurahDownload.sura === sura) {
       activeSurahDownload.cancelled = true;
@@ -915,7 +916,6 @@ async function downloadSurahAudio(sura, button) {
     toast('Please wait for the current Surah download to finish or cancel it first.');
     return;
   }
-  const status = el.reader.querySelector('[data-download-status="' + sura + '"]');
   const job = { sura, cancelled: false };
   activeSurahDownload = job;
   button.disabled = false;
