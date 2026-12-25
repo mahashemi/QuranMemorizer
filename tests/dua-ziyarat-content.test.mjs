@@ -5,10 +5,10 @@ import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
 const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const cases = [
-  { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191 },
-  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150 },
-  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80 },
-  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectPhraseGroupIdentity: false }
+  { collection: 'duas', id: 'dua-alqama', kind: 'dua', sourceUrl: 'https://www.duas.org/alqama.htm', minimumSourceRecords: 191, expectedSourceRecords: 191 },
+  { collection: 'duas', id: 'dua-tawassul', kind: 'dua', sourceUrl: 'https://www.duas.org/tawassul.htm', minimumSourceRecords: 150, expectedSourceRecords: 169 },
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua', sourceUrl: 'https://www.duas.org/hadis-e-kisa.html', minimumSourceRecords: 80, expectedSourceRecords: 114 },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat', sourceUrl: 'https://thaqalayn.net/duas/ziyarat-ashura', editorialReference: 'https://www.duas.org/ziyarat-imam-hussain-ashura.html', minimumSourceRecords: 74, expectedSourceRecords: 74, expectPhraseGroupIdentity: false }
 ];
 
 for (const item of cases) {
@@ -26,6 +26,8 @@ for (const item of cases) {
     assert.equal(manifest.kind, item.kind);
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
     assert.ok(source.records.length >= item.minimumSourceRecords, 'canonical source phrase count is below the expected minimum');
+    if (item.expectedSourceRecords) assert.equal(source.records.length, item.expectedSourceRecords, 'Duas.org source phrase count changed; review before updating');
+    assert.ok(source.records.every(record => record.arabic_text && record.transliteration && record.english_text), 'every source phrase must have aligned Arabic, transliteration and English');
     if (item.id === 'hadith-al-kisa') {
       assert.match(source.records[0].transliteration, /^[a-z]/, 'Kisa transliteration must not contain the English meaning');
       assert.match(source.records[0].english_text, /^[A-Z]/, 'Kisa English meaning must not contain transliteration');
