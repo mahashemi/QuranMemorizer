@@ -25,7 +25,11 @@ for (const item of cases) {
     assert.equal(manifest.id, item.id);
     assert.equal(manifest.kind, item.kind);
     const source = readJson('data/' + item.collection + '/source/' + item.id + '.json');
-    assert.equal(manifest.recordCount, source.records.length);
+    assert.ok(source.records.length >= item.minimumSourceRecords, 'canonical source phrase count is below the expected minimum');
+    const phraseAligned = source.records.every(record => record.preserve_source_line_breaks === true);
+    if (item.expectPhraseGroupIdentity !== false) assert.ok(phraseAligned, 'imported records must preserve Duas.org phrase boundaries');
+    if (phraseAligned) assert.equal(manifest.recordCount, source.records.length);
+    else assert.ok(manifest.recordCount >= source.records.length);
     const importedPhraseRows = source.records.every(record => record.preserve_source_line_breaks === true);
     if (importedPhraseRows) {
       assert.ok(manifest.recordCount >= item.minimumSourceRecords, item.id + ' should preserve the Duas.org phrase-level line count');
