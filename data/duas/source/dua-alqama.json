@@ -10,7 +10,9 @@
     "label": "Duas.org — Dua Alqama",
     "url": "https://www.duas.org/alqama.htm",
     "terms_url": "https://www.duas.org/mobile/about-us.html",
-    "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site."
+    "license": "Duas.org states that its content may be freely used without copyright and appreciates a reference to the site.",
+    "crossReference": "Duas.org updated entry and naming explanation: https://www.duas.org/dua-alqama-after-ziyarat-ashura-imam-husain.html",
+    "editorialReference": "https://www.duas.org/alqama.htm"
   },
   "attribution": "Arabic text, transliteration and English translation from Duas.org. Duas.org states that its content may be freely used without copyright and appreciates a reference to the site. Duas.org notes that errors may exist in Arabic text, punctuation, transliteration and translation, and that verifying authenticity or chains of narrators is beyond its scope. This import therefore remains review-required.",
   "sourceStatus": "imported-review-required",
