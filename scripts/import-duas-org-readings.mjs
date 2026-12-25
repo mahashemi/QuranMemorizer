@@ -154,9 +154,14 @@ function importTableRows($, id, minimum) {
   $('tr').each((_, row) => {
     const cells = $(row).find('td').toArray().map(cell => normalize($(cell).text()));
     if (cells.length < 3) return;
-    const arabic = cells.find(value => /[\u0600-\u06FF]/u.test(value));
-    const remaining = cells.filter(value => value && value !== arabic);
-    const transliteration = remaining.find(value => /[a-z]/i.test(value) && !/[.!?]$/.test(value) && value.length < 260);
+    const arabicIndex = cells.findIndex(value => /[\u0600-\u06FF]/u.test(value));
+    if (arabicIndex < 0) return;
+    const arabic = cells[arabicIndex];
+    const remaining = cells.filter((_, index) => index !== arabicIndex);
+    // Duas.org's Hadith-e-Kisa desktop table is ordered English | transliteration | Arabic.
+    // Identify transliteration by its compact romanized form; preserve the other cell as English.
+    const transliteration = remaining.find(value => value.length < 180 && /[a-z]/i.test(value) &&
+      /(?:[A-Z]{3,}|[āīūʿḥṣṭḍẓ]|\\b(?:ya|wa|al|allah|rasul)\\b)/i.test(value));
     const english = remaining.find(value => value !== transliteration);
     if (arabic && transliteration && english) rows.push({ arabic, transliteration, english });
   });
@@ -236,6 +241,9 @@ const kisa = await importHadithKisa();
 const ziyaratAlqama = await importZiyaratAlqama();
 const nahiya = await importNahiya();
 await writeFile('data/duas/source/dua-alqama.json', JSON.stringify(alqama, null, 2) + '\n');
+await writeFile('data/duas/source/dua-tawassul.json', JSON.stringify(tawassul, null, 2) + '\n');
+await writeFile('data/duas/source/hadith-al-kisa.json', JSON.stringify(kisa, null, 2) + '\n');
+await writeFile('data/ziyarats/source/ziyarat-alqama.json', JSON.stringify(ziyaratAlqama, null, 2) + '\n');
 await writeFile('data/ziyarats/source/ziyarat-nahiya.json', JSON.stringify(nahiya, null, 2) + '\n');
 console.log(JSON.stringify({
   imported: [
