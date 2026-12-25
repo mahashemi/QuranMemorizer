@@ -2,8 +2,8 @@
   "id": "ziyarat-alqama",
   "title": "Ziyarat Alqama (Ziyarat Ashura)",
   "arabicTitle": "زيارة عاشوراء",
-  "description": "Also known as Ziyarat Ashura, this is the visitation of Imam al-Husayn (عليه السلام) transmitted through Alqama ibn Muhammad al-Hadrami. This is distinct from Dua Alqama (Safwan), which remains a separate supplication in the Dua library.",
-  "attribution": "The Arabic, transliteration and English text are reused from the Thaqalayn public-page dataset (CC0-1.0). The narration context identifying Alqama ibn Muhammad al-Hadrami is cross-referenced with By the Dawn's Ziyarat Ashura presentation. This entry is a separately titled catalogue entry for the Alqama narration, not the Dua Alqama (Safwan), which remains in the Dua library. Text remains review-required.",
+  "description": "A named Ziyarat Ashura entry presented under Alqama ibn Muhammad al-Hadrami's narration, using the Thaqalayn public-page edition. Exact textual equivalence with other Alqama-labelled editions has not been independently verified. This is distinct from Dua Alqama (Safwan), which remains a separate supplication.",
+  "attribution": "The Arabic, transliteration and English text are reused from the Thaqalayn public-page dataset (CC0-1.0). By the Dawn identifies the Ziyarat Ashura narration as transmitted by Alqama ibn Muhammad al-Hadrami; this is cited as narration context only. Exact edition equivalence has not been established. The entry remains review-required.",
   "source": {
     "label": "Thaqalayn — Ziyarat Ashura text (CC0); Alqama narration context cross-referenced with By the Dawn",
     "url": "https://thaqalayn.net/duas/ziyarat-ashura",
@@ -1204,5 +1204,5 @@
   ],
   "group": "Karbala visitations",
   "order": 11,
-  "variantNote": "This is an explicitly named Alqama-narration entry for Ziyarat Ashura. It shares the same recitation text as the standard Ziyarat Ashura entry; the two catalogue labels improve discoverability rather than claiming two different Arabic recensions."
+  "variantNote": "This catalogue entry is labelled for the Alqama narration and uses the Thaqalayn Ziyarat Ashura text. It is not presented as a verified second recension or as an exact match to the By the Dawn edition; compare the source editions before declaring textual equivalence."
 }
