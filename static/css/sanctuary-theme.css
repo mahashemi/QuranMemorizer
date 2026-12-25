@@ -585,6 +585,9 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
   .sura-heading { padding: 10px 11px; }
 }
 
+/* Keep the former inset card outline disabled with the rejected corner decoration. */
+.collection-card::after { content: none; }
+
 /* Landing-page search: one fast entry point for all three reading libraries. */
 .home-global-search { position: relative; width: min(100%, 720px); margin: -10px auto 28px; text-align: left; }
 .home-global-search-label { display: block; margin: 0 0 9px 3px; color: #e8cb87; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }

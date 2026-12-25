@@ -45,4 +45,5 @@ test('rejected corner-vector decoration is not applied to reading surfaces', () 
   assert.doesNotMatch(theme, /\\.aya::before|\\.collection-record::before|\\.collection-card::before|\\.topbar::before|\\.mobile-header::before/);
   assert.match(theme, /--sanctuary-green:\s*#0b241d/);
   assert.match(theme, /--sanctuary-line:/);
+  assert.match(theme, /\\.collection-card::after \\{ content: none; \\}/);
 });
