@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const readJson = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
+const cases = [
+  { collection: 'duas', id: 'dua-tawassul', kind: 'dua' },
+  { collection: 'duas', id: 'hadith-al-kisa', kind: 'dua' },
+  { collection: 'ziyarats', id: 'ziyarat-alqama', kind: 'ziyarat' }
+];
+
+for (const item of cases) {
+  test(item.id + ' is registered and its offline chunks are complete', () => {
+    const catalogue = readJson('data/' + item.collection + '/manifest.json');
+    const entry = catalogue.texts.find(x => x.id === item.id);
+    assert.ok(entry, item.id + ' must be discoverable in ' + item.collection);
+    assert.equal(entry.sourceStatus, 'imported-review-required');
+    assert.ok(entry.source?.url, 'source attribution URL is required');
+
+    const manifest = readJson('data/' + item.collection + '/' + item.id + '/manifest.json');
+    assert.equal(manifest.id, item.id);
+    assert.equal(manifest.kind, item.kind);
+    assert.ok(manifest.recordCount > 0);
+    assert.ok(manifest.sourceRecordCount > 0);
+
+    const records = manifest.chunks.flatMap(chunk => {
+      const chunkRecords = readJson('data/' + item.collection + '/' + item.id + '/' + chunk.file);
+      assert.equal(chunkRecords.length, chunk.end - chunk.start + 1);
+      return chunkRecords;
+    });
+    assert.equal(records.length, manifest.recordCount);
+    assert.ok(records.every(record => record.arabic_text && /[\u0600-\u06FF]/u.test(record.arabic_text)));
+    assert.ok(records.every(record => record.recitation_segment?.id), 'every line needs a stable recording identity');
+    assert.ok(records.every(record => record.translation_group_id), 'every line must retain source phrase-group identity');
+    assert.ok(records.some(record => record.english_text), 'English translation must be available');
+  });
+}
+
+test('Hadith al-Kisa is an intentional Dua-library exception, not a separate library', () => {
+  const duas = readJson('data/duas/manifest.json');
+  assert.ok(duas.texts.some(x => x.id === 'hadith-al-kisa'));
+  assert.ok(!duas.texts.some(x => x.id === 'hadith'));
+});
+
+test('Ziyarat Alqama is not confused with Dua Alqama (Safwan)', () => {
+  const duas = readJson('data/duas/manifest.json');
+  const ziyarats = readJson('data/ziyarats/manifest.json');
+  assert.ok(duas.texts.some(x => x.id === 'dua-alqama' && /Safwan/.test(x.title)));
+  assert.ok(ziyarats.texts.some(x => x.id === 'ziyarat-alqama' && /Alqama/.test(x.title)));
+});
