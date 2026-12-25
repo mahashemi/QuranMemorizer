@@ -23,7 +23,7 @@
       "order": 10,
       "occasion": "",
       "sourceRecordCount": 74,
-      "recitationLineCount": 174,
+      "recitationLineCount": 74,
       "canonicalNumber": null
     },
     {
@@ -47,7 +47,7 @@
       "order": 20,
       "occasion": "",
       "sourceRecordCount": 162,
-      "recitationLineCount": 321,
+      "recitationLineCount": 162,
       "canonicalNumber": null
     },
     {
@@ -77,23 +77,23 @@
       "id": "ziyarat-alqama",
       "title": "Ziyarat Alqama (Ziyarat Ashura)",
       "arabicTitle": "زيارة عاشوراء",
-      "description": "A named Ziyarat Ashura entry presented under Alqama ibn Muhammad al-Hadrami's narration. The current recitation text remains the Thaqalayn public-page edition; Duas.org's scanned phrase-by-phrase edition has a different opening sequence and is not yet reconciled. This is distinct from Dua Alqama (Safwan), which remains a separate supplication.",
+      "description": "Ziyarat Ashura presented under Alqama ibn Muhammad al-Hadrami's narration. The app uses the Thaqalayn public-page edition and preserves its 74 source-defined recitation groups. This is distinct from Dua Alqama (Safwan), which remains a separate supplication.",
       "occasion": "",
-      "attribution": "The Arabic, transliteration and English text currently in the app are reused from the Thaqalayn public-page dataset (CC0-1.0). Duas.org is retained as an editorial comparison source for the Alqama narration and phrase presentation, but its scanned edition has not been aligned to the current text. Do not treat the current text as a Duas.org transcription or as a verified equivalent edition. The entry remains review-required.",
+      "attribution": "The Arabic, transliteration and English text are reused from the Thaqalayn public-page dataset (CC0-1.0). Each Thaqalayn source record is kept as one recitation group; the app does not further split these groups heuristically. Duas.org is retained as a supplementary narration/context reference, not as the transcription source for this entry. The entry remains review-required.",
       "source": {
-        "label": "Thaqalayn — current Ziyarat Ashura text (CC0); Duas.org Alqama narration and phrase-level edition retained for manual comparison",
+        "label": "Thaqalayn — Ziyarat Ashura text and source-defined phrase groups (CC0-1.0)",
         "url": "https://thaqalayn.net/duas/ziyarat-ashura",
         "license": "CC0-1.0",
         "provider": "Thaqalayn public pages",
         "sourceDataset": "adeeb10abbas/shia-library-json",
         "sourceCommit": "075fe2e9d050bb40bd8147ed516d3592046ebc33",
-        "crossReference": "Duas.org Ziyarat Ashura page with Alqama narration context: https://www.duas.org/ziyarat-imam-hussain-ashura.html; scanned phrase-by-phrase Arabic/transliteration/English PDF: https://www.duas.org/ppt/Ziyarat_Ashura_Ara_Eng_Transliteration.pdf",
+        "crossReference": "Duas.org Ziyarat Ashura page with Alqama narration context: https://www.duas.org/ziyarat-imam-hussain-ashura.html",
         "editorialReference": "https://www.duas.org/ziyarat-imam-hussain-ashura.html"
       },
       "sourceStatus": "imported-review-required",
       "sourcePairCount": 140,
       "sourceRecordCount": 74,
-      "recitationLineCount": 174,
+      "recitationLineCount": 74,
       "group": "Karbala visitations",
       "order": 11,
       "canonicalNumber": null,

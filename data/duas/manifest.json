@@ -23,7 +23,7 @@
       "group": "Core Duas",
       "order": 10,
       "sourceRecordCount": 126,
-      "recitationLineCount": 265,
+      "recitationLineCount": 126,
       "canonicalNumber": null
     },
     {
@@ -47,7 +47,7 @@
       "order": 20,
       "occasion": "",
       "sourceRecordCount": 158,
-      "recitationLineCount": 372,
+      "recitationLineCount": 158,
       "canonicalNumber": null
     },
     {
@@ -72,7 +72,7 @@
       "manifest": "sahifa-dua-01/manifest.json",
       "occasion": "",
       "sourceRecordCount": 47,
-      "recitationLineCount": 108
+      "recitationLineCount": 47
     },
     {
       "id": "sahifa-dua-02",
@@ -96,7 +96,7 @@
       "manifest": "sahifa-dua-02/manifest.json",
       "occasion": "",
       "sourceRecordCount": 16,
-      "recitationLineCount": 44
+      "recitationLineCount": 16
     },
     {
       "id": "sahifa-dua-03",
@@ -120,7 +120,7 @@
       "manifest": "sahifa-dua-03/manifest.json",
       "occasion": "",
       "sourceRecordCount": 24,
-      "recitationLineCount": 77
+      "recitationLineCount": 24
     },
     {
       "id": "sahifa-dua-04",
@@ -144,7 +144,7 @@
       "manifest": "sahifa-dua-04/manifest.json",
       "occasion": "",
       "sourceRecordCount": 15,
-      "recitationLineCount": 61
+      "recitationLineCount": 15
     },
     {
       "id": "sahifa-dua-05",
@@ -168,7 +168,7 @@
       "manifest": "sahifa-dua-05/manifest.json",
       "occasion": "",
       "sourceRecordCount": 24,
-      "recitationLineCount": 63
+      "recitationLineCount": 24
     },
     {
       "id": "sahifa-dua-06",
@@ -192,7 +192,7 @@
       "manifest": "sahifa-dua-06/manifest.json",
       "occasion": "",
       "sourceRecordCount": 30,
-      "recitationLineCount": 108
+      "recitationLineCount": 30
     },
     {
       "id": "sahifa-dua-07",
@@ -216,7 +216,7 @@
       "manifest": "sahifa-dua-07/manifest.json",
       "occasion": "",
       "sourceRecordCount": 17,
-      "recitationLineCount": 41
+      "recitationLineCount": 17
     },
     {
       "id": "sahifa-dua-08",
@@ -240,7 +240,7 @@
       "manifest": "sahifa-dua-08/manifest.json",
       "occasion": "",
       "sourceRecordCount": 11,
-      "recitationLineCount": 45
+      "recitationLineCount": 11
     },
     {
       "id": "sahifa-dua-09",
@@ -264,7 +264,7 @@
       "manifest": "sahifa-dua-09/manifest.json",
       "occasion": "",
       "sourceRecordCount": 9,
-      "recitationLineCount": 27
+      "recitationLineCount": 9
     },
     {
       "id": "sahifa-dua-10",
@@ -288,7 +288,7 @@
       "manifest": "sahifa-dua-10/manifest.json",
       "occasion": "",
       "sourceRecordCount": 8,
-      "recitationLineCount": 23
+      "recitationLineCount": 8
     },
     {
       "id": "sahifa-dua-11",
@@ -312,7 +312,7 @@
       "manifest": "sahifa-dua-11/manifest.json",
       "occasion": "",
       "sourceRecordCount": 10,
-      "recitationLineCount": 21
+      "recitationLineCount": 10
     },
     {
       "id": "sahifa-dua-12",
@@ -336,7 +336,7 @@
       "manifest": "sahifa-dua-12/manifest.json",
       "occasion": "",
       "sourceRecordCount": 29,
-      "recitationLineCount": 78
+      "recitationLineCount": 29
     },
     {
       "id": "sahifa-dua-13",
@@ -360,7 +360,7 @@
       "manifest": "sahifa-dua-13/manifest.json",
       "occasion": "",
       "sourceRecordCount": 27,
-      "recitationLineCount": 67
+      "recitationLineCount": 27
     },
     {
       "id": "sahifa-dua-14",
@@ -384,7 +384,7 @@
       "manifest": "sahifa-dua-14/manifest.json",
       "occasion": "",
       "sourceRecordCount": 19,
-      "recitationLineCount": 60
+      "recitationLineCount": 19
     },
     {
       "id": "sahifa-dua-15",
@@ -408,7 +408,7 @@
       "manifest": "sahifa-dua-15/manifest.json",
       "occasion": "",
       "sourceRecordCount": 10,
-      "recitationLineCount": 34
+      "recitationLineCount": 10
     },
     {
       "id": "sahifa-dua-16",
@@ -432,7 +432,7 @@
       "manifest": "sahifa-dua-16/manifest.json",
       "occasion": "",
       "sourceRecordCount": 62,
-      "recitationLineCount": 131
+      "recitationLineCount": 62
     },
     {
       "id": "sahifa-dua-17",
@@ -456,7 +456,7 @@
       "manifest": "sahifa-dua-17/manifest.json",
       "occasion": "",
       "sourceRecordCount": 21,
-      "recitationLineCount": 76
+      "recitationLineCount": 21
     },
     {
       "id": "sahifa-dua-18",
@@ -480,7 +480,7 @@
       "manifest": "sahifa-dua-18/manifest.json",
       "occasion": "",
       "sourceRecordCount": 5,
-      "recitationLineCount": 10
+      "recitationLineCount": 5
     },
     {
       "id": "sahifa-dua-19",
@@ -504,7 +504,7 @@
       "manifest": "sahifa-dua-19/manifest.json",
       "occasion": "",
       "sourceRecordCount": 12,
-      "recitationLineCount": 32
+      "recitationLineCount": 12
     },
     {
       "id": "sahifa-dua-20",
@@ -528,7 +528,7 @@
       "manifest": "sahifa-dua-20/manifest.json",
       "occasion": "",
       "sourceRecordCount": 60,
-      "recitationLineCount": 212
+      "recitationLineCount": 60
     },
     {
       "id": "sahifa-dua-21",
@@ -552,7 +552,7 @@
       "manifest": "sahifa-dua-21/manifest.json",
       "occasion": "",
       "sourceRecordCount": 33,
-      "recitationLineCount": 92
+      "recitationLineCount": 33
     },
     {
       "id": "sahifa-dua-22",
@@ -576,7 +576,7 @@
       "manifest": "sahifa-dua-22/manifest.json",
       "occasion": "",
       "sourceRecordCount": 26,
-      "recitationLineCount": 91
+      "recitationLineCount": 26
     },
     {
       "id": "sahifa-dua-23",
@@ -600,7 +600,7 @@
       "manifest": "sahifa-dua-23/manifest.json",
       "occasion": "",
       "sourceRecordCount": 15,
-      "recitationLineCount": 68
+      "recitationLineCount": 15
     },
     {
       "id": "sahifa-dua-24",
@@ -624,7 +624,7 @@
       "manifest": "sahifa-dua-24/manifest.json",
       "occasion": "",
       "sourceRecordCount": 30,
-      "recitationLineCount": 83
+      "recitationLineCount": 30
     },
     {
       "id": "sahifa-dua-25",
@@ -648,7 +648,7 @@
       "manifest": "sahifa-dua-25/manifest.json",
       "occasion": "",
       "sourceRecordCount": 25,
-      "recitationLineCount": 94
+      "recitationLineCount": 25
     },
     {
       "id": "sahifa-dua-26",
@@ -672,7 +672,7 @@
       "manifest": "sahifa-dua-26/manifest.json",
       "occasion": "",
       "sourceRecordCount": 10,
-      "recitationLineCount": 37
+      "recitationLineCount": 10
     },
     {
       "id": "sahifa-dua-27",
@@ -696,7 +696,7 @@
       "manifest": "sahifa-dua-27/manifest.json",
       "occasion": "",
       "sourceRecordCount": 39,
-      "recitationLineCount": 148
+      "recitationLineCount": 39
     },
     {
       "id": "sahifa-dua-28",
@@ -720,7 +720,7 @@
       "manifest": "sahifa-dua-28/manifest.json",
       "occasion": "",
       "sourceRecordCount": 16,
-      "recitationLineCount": 32
+      "recitationLineCount": 16
     },
     {
       "id": "sahifa-dua-29",
@@ -744,7 +744,7 @@
       "manifest": "sahifa-dua-29/manifest.json",
       "occasion": "",
       "sourceRecordCount": 5,
-      "recitationLineCount": 16
+      "recitationLineCount": 5
     },
     {
       "id": "sahifa-dua-30",
@@ -768,7 +768,7 @@
       "manifest": "sahifa-dua-30/manifest.json",
       "occasion": "",
       "sourceRecordCount": 12,
-      "recitationLineCount": 32
+      "recitationLineCount": 12
     },
     {
       "id": "sahifa-dua-31",
@@ -792,7 +792,7 @@
       "manifest": "sahifa-dua-31/manifest.json",
       "occasion": "",
       "sourceRecordCount": 60,
-      "recitationLineCount": 140
+      "recitationLineCount": 60
     },
     {
       "id": "sahifa-dua-32",
@@ -816,7 +816,7 @@
       "manifest": "sahifa-dua-32/manifest.json",
       "occasion": "",
       "sourceRecordCount": 63,
-      "recitationLineCount": 157
+      "recitationLineCount": 63
     },
     {
       "id": "sahifa-dua-33",
@@ -840,7 +840,7 @@
       "manifest": "sahifa-dua-33/manifest.json",
       "occasion": "",
       "sourceRecordCount": 8,
-      "recitationLineCount": 24
+      "recitationLineCount": 8
     },
     {
       "id": "sahifa-dua-34",
@@ -864,7 +864,7 @@
       "manifest": "sahifa-dua-34/manifest.json",
       "occasion": "",
       "sourceRecordCount": 10,
-      "recitationLineCount": 28
+      "recitationLineCount": 10
     },
     {
       "id": "sahifa-dua-35",
@@ -888,7 +888,7 @@
       "manifest": "sahifa-dua-35/manifest.json",
       "occasion": "",
       "sourceRecordCount": 9,
-      "recitationLineCount": 24
+      "recitationLineCount": 9
     },
     {
       "id": "sahifa-dua-36",
@@ -912,7 +912,7 @@
       "manifest": "sahifa-dua-36/manifest.json",
       "occasion": "",
       "sourceRecordCount": 14,
-      "recitationLineCount": 35
+      "recitationLineCount": 14
     },
     {
       "id": "sahifa-dua-37",
@@ -936,7 +936,7 @@
       "manifest": "sahifa-dua-37/manifest.json",
       "occasion": "",
       "sourceRecordCount": 30,
-      "recitationLineCount": 62
+      "recitationLineCount": 30
     },
     {
       "id": "sahifa-dua-38",
@@ -960,7 +960,7 @@
       "manifest": "sahifa-dua-38/manifest.json",
       "occasion": "",
       "sourceRecordCount": 5,
-      "recitationLineCount": 15
+      "recitationLineCount": 5
     },
     {
       "id": "sahifa-dua-39",
@@ -984,7 +984,7 @@
       "manifest": "sahifa-dua-39/manifest.json",
       "occasion": "",
       "sourceRecordCount": 28,
-      "recitationLineCount": 67
+      "recitationLineCount": 28
     },
     {
       "id": "sahifa-dua-40",
@@ -1008,7 +1008,7 @@
       "manifest": "sahifa-dua-40/manifest.json",
       "occasion": "",
       "sourceRecordCount": 9,
-      "recitationLineCount": 25
+      "recitationLineCount": 9
     },
     {
       "id": "sahifa-dua-41",
@@ -1032,7 +1032,7 @@
       "manifest": "sahifa-dua-41/manifest.json",
       "occasion": "",
       "sourceRecordCount": 7,
-      "recitationLineCount": 21
+      "recitationLineCount": 7
     },
     {
       "id": "sahifa-dua-42",
@@ -1056,7 +1056,7 @@
       "manifest": "sahifa-dua-42/manifest.json",
       "occasion": "",
       "sourceRecordCount": 41,
-      "recitationLineCount": 147
+      "recitationLineCount": 41
     },
     {
       "id": "sahifa-dua-43",
@@ -1080,7 +1080,7 @@
       "manifest": "sahifa-dua-43/manifest.json",
       "occasion": "",
       "sourceRecordCount": 17,
-      "recitationLineCount": 41
+      "recitationLineCount": 17
     },
     {
       "id": "sahifa-dua-44",
@@ -1104,7 +1104,7 @@
       "manifest": "sahifa-dua-44/manifest.json",
       "occasion": "",
       "sourceRecordCount": 38,
-      "recitationLineCount": 121
+      "recitationLineCount": 38
     },
     {
       "id": "sahifa-dua-45",
@@ -1128,7 +1128,7 @@
       "manifest": "sahifa-dua-45/manifest.json",
       "occasion": "",
       "sourceRecordCount": 100,
-      "recitationLineCount": 234
+      "recitationLineCount": 100
     },
     {
       "id": "sahifa-dua-46",
@@ -1152,7 +1152,7 @@
       "manifest": "sahifa-dua-46/manifest.json",
       "occasion": "",
       "sourceRecordCount": 40,
-      "recitationLineCount": 94
+      "recitationLineCount": 40
     },
     {
       "id": "sahifa-dua-47",
@@ -1176,7 +1176,7 @@
       "manifest": "sahifa-dua-47/manifest.json",
       "occasion": "",
       "sourceRecordCount": 196,
-      "recitationLineCount": 537
+      "recitationLineCount": 196
     },
     {
       "id": "sahifa-dua-48",
@@ -1200,7 +1200,7 @@
       "manifest": "sahifa-dua-48/manifest.json",
       "occasion": "",
       "sourceRecordCount": 79,
-      "recitationLineCount": 193
+      "recitationLineCount": 79
     },
     {
       "id": "sahifa-dua-49",
@@ -1224,7 +1224,7 @@
       "manifest": "sahifa-dua-49/manifest.json",
       "occasion": "",
       "sourceRecordCount": 35,
-      "recitationLineCount": 105
+      "recitationLineCount": 35
     },
     {
       "id": "sahifa-dua-50",
@@ -1248,7 +1248,7 @@
       "manifest": "sahifa-dua-50/manifest.json",
       "occasion": "",
       "sourceRecordCount": 22,
-      "recitationLineCount": 42
+      "recitationLineCount": 22
     },
     {
       "id": "sahifa-dua-51",
@@ -1272,7 +1272,7 @@
       "manifest": "sahifa-dua-51/manifest.json",
       "occasion": "",
       "sourceRecordCount": 33,
-      "recitationLineCount": 85
+      "recitationLineCount": 33
     },
     {
       "id": "sahifa-dua-52",
@@ -1296,7 +1296,7 @@
       "manifest": "sahifa-dua-52/manifest.json",
       "occasion": "",
       "sourceRecordCount": 26,
-      "recitationLineCount": 75
+      "recitationLineCount": 26
     },
     {
       "id": "sahifa-dua-53",
@@ -1320,7 +1320,7 @@
       "manifest": "sahifa-dua-53/manifest.json",
       "occasion": "",
       "sourceRecordCount": 11,
-      "recitationLineCount": 39
+      "recitationLineCount": 11
     },
     {
       "id": "sahifa-dua-54",
@@ -1344,7 +1344,7 @@
       "manifest": "sahifa-dua-54/manifest.json",
       "occasion": "",
       "sourceRecordCount": 20,
-      "recitationLineCount": 56
+      "recitationLineCount": 20
     },
     {
       "id": "munajat-taibeen",
@@ -1365,7 +1365,7 @@
       "manifest": "munajat-taibeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 49,
-      "recitationLineCount": 50,
+      "recitationLineCount": 49,
       "canonicalNumber": null
     },
     {
@@ -1387,7 +1387,7 @@
       "manifest": "munajat-shakeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 36,
-      "recitationLineCount": 37,
+      "recitationLineCount": 36,
       "canonicalNumber": null
     },
     {
@@ -1409,7 +1409,7 @@
       "manifest": "munajat-khaifeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 38,
-      "recitationLineCount": 45,
+      "recitationLineCount": 38,
       "canonicalNumber": null
     },
     {
@@ -1431,7 +1431,7 @@
       "manifest": "munajat-rajeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 34,
-      "recitationLineCount": 39,
+      "recitationLineCount": 34,
       "canonicalNumber": null
     },
     {
@@ -1453,7 +1453,7 @@
       "manifest": "munajat-raghibeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 45,
-      "recitationLineCount": 48,
+      "recitationLineCount": 45,
       "canonicalNumber": null
     },
     {
@@ -1475,7 +1475,7 @@
       "manifest": "munajat-shakireen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 32,
-      "recitationLineCount": 35,
+      "recitationLineCount": 32,
       "canonicalNumber": null
     },
     {
@@ -1519,7 +1519,7 @@
       "manifest": "munajat-mureedeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 56,
-      "recitationLineCount": 58,
+      "recitationLineCount": 56,
       "canonicalNumber": null
     },
     {
@@ -1541,7 +1541,7 @@
       "manifest": "munajat-muhibbeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 47,
-      "recitationLineCount": 49,
+      "recitationLineCount": 47,
       "canonicalNumber": null
     },
     {
@@ -1563,7 +1563,7 @@
       "manifest": "munajat-mutawassileen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 24,
-      "recitationLineCount": 25,
+      "recitationLineCount": 24,
       "canonicalNumber": null
     },
     {
@@ -1585,7 +1585,7 @@
       "manifest": "munajat-muftaqireen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 46,
-      "recitationLineCount": 47,
+      "recitationLineCount": 46,
       "canonicalNumber": null
     },
     {
@@ -1607,7 +1607,7 @@
       "manifest": "munajat-aarifeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 36,
-      "recitationLineCount": 39,
+      "recitationLineCount": 36,
       "canonicalNumber": null
     },
     {
@@ -1629,7 +1629,7 @@
       "manifest": "munajat-zakireen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 38,
-      "recitationLineCount": 40,
+      "recitationLineCount": 38,
       "canonicalNumber": null
     },
     {
@@ -1651,7 +1651,7 @@
       "manifest": "munajat-mutasimeen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 33,
-      "recitationLineCount": 36,
+      "recitationLineCount": 33,
       "canonicalNumber": null
     },
     {
@@ -1673,7 +1673,7 @@
       "manifest": "munajat-zaahideen/manifest.json",
       "occasion": "",
       "sourceRecordCount": 23,
-      "recitationLineCount": 24,
+      "recitationLineCount": 23,
       "canonicalNumber": null
     },
     {
@@ -1695,7 +1695,7 @@
       "manifest": "dua-ahad/manifest.json",
       "occasion": "",
       "sourceRecordCount": 80,
-      "recitationLineCount": 87,
+      "recitationLineCount": 80,
       "canonicalNumber": null
     },
     {

@@ -11,5 +11,73 @@
       "end": 8,
       "file": "segments_001_008.json"
     }
+  ],
+  "sourceRecordCount": 8,
+  "segmentation": "phrase-lines-v1",
+  "sourceGroups": [
+    {
+      "id": "passage-001",
+      "sourceSequence": 1,
+      "lineStart": 1,
+      "lineEnd": 1,
+      "sourcePairStart": 1,
+      "sourcePairEnd": 2
+    },
+    {
+      "id": "passage-002",
+      "sourceSequence": 2,
+      "lineStart": 2,
+      "lineEnd": 2,
+      "sourcePairStart": 3,
+      "sourcePairEnd": 5
+    },
+    {
+      "id": "passage-003",
+      "sourceSequence": 3,
+      "lineStart": 3,
+      "lineEnd": 3,
+      "sourcePairStart": 6,
+      "sourcePairEnd": 7
+    },
+    {
+      "id": "passage-004",
+      "sourceSequence": 4,
+      "lineStart": 4,
+      "lineEnd": 4,
+      "sourcePairStart": 8,
+      "sourcePairEnd": 11
+    },
+    {
+      "id": "passage-005",
+      "sourceSequence": 5,
+      "lineStart": 5,
+      "lineEnd": 5,
+      "sourcePairStart": 12,
+      "sourcePairEnd": 13
+    },
+    {
+      "id": "passage-006",
+      "sourceSequence": 6,
+      "lineStart": 6,
+      "lineEnd": 6,
+      "sourcePairStart": 14,
+      "sourcePairEnd": 17
+    },
+    {
+      "id": "passage-007",
+      "sourceSequence": 7,
+      "lineStart": 7,
+      "lineEnd": 7,
+      "sourcePairStart": 18,
+      "sourcePairEnd": 18
+    },
+    {
+      "id": "passage-008",
+      "sourceSequence": 8,
+      "lineStart": 8,
+      "lineEnd": 8,
+      "sourcePairStart": 19,
+      "sourcePairEnd": 20
+    }
   ]
 }
