@@ -6,7 +6,8 @@ const APP_SCRIPT_URL = document.currentScript && document.currentScript.src;
    1. RECITERS
    ================================================================== */
 const RECITERS = [
-  { id: 'minshawi_murattal', name: 'Minshawi Murattal — Mohamed Siddiq El-Minshawi', dir: 'data/audio/minshawi_murattal' }
+  { id: 'minshawi_murattal', name: 'Minshawi Murattal — Mohamed Siddiq El-Minshawi', dir: 'data/audio/minshawi_murattal' },
+  { id: 'husary', name: 'Husary — Mahmoud Khalil Al-Husary', dir: 'data/audio/husary' }
 ];
 
 /* ==================================================================
@@ -152,6 +153,9 @@ function loadDisplayPrefs() {
     if (typeof saved.urdu === 'boolean')    state.showUrdu = saved.urdu;
     if (typeof saved.persian === 'boolean') state.showPersian = saved.persian;
     if (typeof saved.bismillah === 'boolean') state.playBismillah = saved.bismillah;
+    if (typeof saved.reciter === 'string' && RECITERS.some(reciter => reciter.id === saved.reciter)) {
+      state.reciter = saved.reciter;
+    }
     if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) {
       state.playbackSpeed = Math.max(0.5, Math.min(1.5, saved.playbackSpeed));
     }
@@ -165,6 +169,7 @@ function saveDisplayPrefs() {
       urdu: state.showUrdu,
       persian: state.showPersian,
       bismillah: state.playBismillah,
+      reciter: state.reciter,
       playbackSpeed: state.playbackSpeed
     }));
   } catch (e) { /* ignore */ }
@@ -2957,7 +2962,9 @@ function bindEvents() {
 
 function setReciter(id) {
   if (isCollectionReading()) { toast('Reciter selection applies to Qur’an audio. Dua and Ziyarat lines use your saved recordings.'); return; }
+  if (!RECITERS.some(reciter => reciter.id === id)) return;
   state.reciter = id;
+  saveDisplayPrefs();
   configDirty = true;
   syncReciterUI();
   if (state.playingAya !== null && state.started) {
