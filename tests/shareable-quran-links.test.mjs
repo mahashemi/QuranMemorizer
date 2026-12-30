@@ -20,10 +20,12 @@ test('initial deep link activates the reader and loads the requested ayah', () =
   assert.ok(app.includes('scheduleSharedAyaFocus(initialRoute.aya)'));
 });
 
-test('shared ayah is focused after the reader has rendered', () => {
-  assert.match(app, /function scheduleSharedAyaFocus\(aya\)[\s\S]*?requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => focusSharedAya\(aya\)\)/);
-  assert.match(app, /card\.scrollIntoView\(\{ block: 'center', behavior: 'smooth' \}\)/);
-  assert.match(app, /card\.setAttribute\('aria-current', 'location'\)/);
+test('shared ayah focus uses the same header-aware reader scrolling path', () => {
+  assert.match(app, /function scheduleSharedAyaFocus\\(aya\\)[\\s\\S]*?requestAnimationFrame\\(\\(\\) => \\{\\s*requestAnimationFrame\\(\\(\\) => focusSharedAya\\(aya\\)\\)/);
+  assert.match(app, /function focusSharedAya\\(aya\\)[\\s\\S]*?scrollAyaCardIntoView\\(card\\)/);
+  assert.match(app, /function scrollAyaCardIntoView\\(card\\)[\\s\\S]*?el\\.reader\\.scrollTo\\(/);
+  assert.match(app, /card\\.setAttribute\\('aria-current', 'location'\\)/);
+  assert.doesNotMatch(app.match(/function focusSharedAya\\(aya\\) \\{[\\s\\S]*?\\n\\}/)[0], /scrollIntoView/);
 });
 
 test('GitHub Pages workflow publishes the app and its Quran data from main', () => {
