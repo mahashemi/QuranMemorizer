@@ -82,10 +82,10 @@ Create these eight secrets. Base64-encode each keystore on your Mac and paste th
 On macOS, copy each Base64 value without line breaks:
 
 ```bash
-base64 -i quran-distribution.keystore | tr -d '\\n' | pbcopy
+base64 -i quran-distribution.keystore | tr -d '\n' | pbcopy
 # Paste into ANDROID_DISTRIBUTION_KEYSTORE_BASE64
 
-base64 -i quran-play-upload.keystore | tr -d '\\n' | pbcopy
+base64 -i quran-play-upload.keystore | tr -d '\n' | pbcopy
 # Paste into ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64
 ```
 
