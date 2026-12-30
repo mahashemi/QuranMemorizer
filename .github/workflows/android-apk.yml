@@ -1,7 +1,6 @@
-name: Build Android APK
+name: Validate Android debug build (CI only)
 
 on:
-  workflow_dispatch:
   push:
     branches: ["main"]
     paths:
@@ -38,7 +37,7 @@ permissions:
   contents: read
 
 jobs:
-  android-debug-apk:
+  android-debug-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -93,10 +92,5 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
-      - name: Upload installable debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: QuranMemorizer-Android-debug-v1.0.1
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+      # Debug builds intentionally are not uploaded as installable artifacts.
+      # Use the permanent-signing release workflow for all device/store APKs.
