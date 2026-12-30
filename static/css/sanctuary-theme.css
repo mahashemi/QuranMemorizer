@@ -1032,3 +1032,44 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   border-color: rgba(125,94,45,.25);
 }
 :root[data-theme="light"] .brand:focus-visible { outline-color: #805b27; }
+
+
+/* Additional light-theme details for search results and individual collection records. */
+:root[data-theme="light"] .home-brand-name,
+:root[data-theme="light"] .home-footnote,
+:root[data-theme="light"] .home-footer,
+:root[data-theme="light"] .imam-awaiting-kicker { color: #465345; }
+:root[data-theme="light"] .home-global-search-label { color: #805b27; }
+:root[data-theme="light"] .home-search-results {
+  background: #fffaf0;
+  border-color: rgba(125,94,45,.3);
+  box-shadow: 0 16px 42px rgba(67,53,30,.16);
+}
+:root[data-theme="light"] .home-search-result { color: #354338; }
+:root[data-theme="light"] .home-search-result + .home-search-result { border-color: rgba(125,94,45,.14); }
+:root[data-theme="light"] .home-search-result:hover,
+:root[data-theme="light"] .home-search-result:focus-visible { background: #f1e7d4; }
+:root[data-theme="light"] .home-search-result-main small,
+:root[data-theme="light"] .home-search-message { color: #687467; }
+:root[data-theme="light"] .home-search-result-domain {
+  color: #805b27;
+  border-color: rgba(125,94,45,.24);
+}
+:root[data-theme="light"] .collection-record { border-color: rgba(125,94,45,.2); }
+:root[data-theme="light"] .collection-record-number,
+:root[data-theme="light"] .collection-record-translit { color: #687467; }
+:root[data-theme="light"] .collection-record-arabic { color: #26352d; }
+:root[data-theme="light"] .collection-record-english,
+:root[data-theme="light"] .collection-record-urdu,
+:root[data-theme="light"] .collection-record-persian { color: #354338; }
+:root[data-theme="light"] .collection-word-meaning {
+  color: #687467;
+  background: #fffaf0;
+  border-color: rgba(125,94,45,.22);
+}
+:root[data-theme="light"] .collection-word-meaning summary { color: #805b27; }
+:root[data-theme="light"] .collection-pagination button {
+  color: #354338;
+  background: #fffaf0;
+  border-color: rgba(125,94,45,.25);
+}
