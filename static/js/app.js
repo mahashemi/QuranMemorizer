@@ -80,6 +80,12 @@ const el = {
   btnOpenSettings: $('btnOpenSettings'),
   btnOpenSettingsDesktop: $('btnOpenSettingsDesktop'),
   sheetDone: $('sheetDone'),
+  btnSaveSettings: $('btnSaveSettings'),
+  fontSizeArabic: $('fontSizeArabic'), fontSizeArabicValue: $('fontSizeArabicValue'),
+  fontSizeTransliteration: $('fontSizeTransliteration'), fontSizeTransliterationValue: $('fontSizeTransliterationValue'),
+  fontSizeEnglish: $('fontSizeEnglish'), fontSizeEnglishValue: $('fontSizeEnglishValue'),
+  fontSizeUrdu: $('fontSizeUrdu'), fontSizeUrduValue: $('fontSizeUrduValue'),
+  fontSizePersian: $('fontSizePersian'), fontSizePersianValue: $('fontSizePersianValue'),
   repeatSlotDesktop: $('repeatSlotDesktop'),
   repeatSlotMobile: $('repeatSlotMobile'),
   mobileReciterSelect: $('mobileReciterSelect'),
@@ -135,7 +141,8 @@ const state = {
   showTranslit: true,
   showEnglish: true,
   showUrdu: true,
-  showPersian: true
+  showPersian: true,
+  fontSizes: { arabic: 32, transliteration: 13, english: 14, urdu: 19, persian: 16 }
 };
 
 let configDirty = true;
@@ -143,6 +150,13 @@ let ayaNavigationRequestId = 0;
 let readerChunkLoadPending = false;
 
 const PREFS_KEY = 'quranPlayer.displayPrefs.v1';
+const FONT_SIZE_LIMITS = Object.freeze({
+  arabic: { min: 24, max: 56, default: 32 },
+  transliteration: { min: 12, max: 28, default: 13 },
+  english: { min: 12, max: 28, default: 14 },
+  urdu: { min: 16, max: 36, default: 19 },
+  persian: { min: 14, max: 32, default: 16 }
+});
 const LAST_QURAN_POSITION_KEY = 'quranPlayer.lastQuranPosition.v1';
 
 function loadDisplayPrefs() {
@@ -159,6 +173,12 @@ function loadDisplayPrefs() {
     if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) {
       state.playbackSpeed = Math.max(0.5, Math.min(1.5, saved.playbackSpeed));
     }
+    if (saved.fontSizes && typeof saved.fontSizes === 'object') {
+      for (const [key, limits] of Object.entries(FONT_SIZE_LIMITS)) {
+        const value = Number(saved.fontSizes[key]);
+        if (Number.isFinite(value)) state.fontSizes[key] = Math.round(Math.max(limits.min, Math.min(limits.max, value)));
+      }
+    }
   } catch (e) { /* ignore */ }
 }
 function saveDisplayPrefs() {
@@ -170,7 +190,8 @@ function saveDisplayPrefs() {
       persian: state.showPersian,
       bismillah: state.playBismillah,
       reciter: state.reciter,
-      playbackSpeed: state.playbackSpeed
+      playbackSpeed: state.playbackSpeed,
+      fontSizes: { ...state.fontSizes }
     }));
   } catch (e) { /* ignore */ }
 }
@@ -722,6 +743,31 @@ function applyDisplayClasses() {
   el.reader.classList.toggle('hide-persian', !state.showPersian);
 }
 
+function applyFontSizes() {
+  if (!el.reader) return;
+  el.reader.style.setProperty('--arabic-font-size', state.fontSizes.arabic + 'px');
+  el.reader.style.setProperty('--transliteration-font-size', state.fontSizes.transliteration + 'px');
+  el.reader.style.setProperty('--english-font-size', state.fontSizes.english + 'px');
+  el.reader.style.setProperty('--urdu-font-size', state.fontSizes.urdu + 'px');
+  el.reader.style.setProperty('--persian-font-size', state.fontSizes.persian + 'px');
+}
+
+function syncFontSizeControls() {
+  const controls = [
+    ['arabic', el.fontSizeArabic, el.fontSizeArabicValue],
+    ['transliteration', el.fontSizeTransliteration, el.fontSizeTransliterationValue],
+    ['english', el.fontSizeEnglish, el.fontSizeEnglishValue],
+    ['urdu', el.fontSizeUrdu, el.fontSizeUrduValue],
+    ['persian', el.fontSizePersian, el.fontSizePersianValue]
+  ];
+  for (const [key, input, output] of controls) {
+    if (!input || !output) continue;
+    input.value = String(state.fontSizes[key]);
+    output.textContent = state.fontSizes[key] + ' px';
+  }
+  applyFontSizes();
+}
+
 function syncDisplayTogglesUI() {
   el.toggleTranslit.checked = state.showTranslit;
   el.toggleEnglish.checked = state.showEnglish;
@@ -730,6 +776,7 @@ function syncDisplayTogglesUI() {
   el.mobileToggleBismillah.checked = state.playBismillah;
   el.playbackSpeed.value = String(state.playbackSpeed);
   el.playbackSpeedValue.textContent = Number(state.playbackSpeed.toFixed(2)).toString() + '×';
+  syncFontSizeControls();
 }
 
 /* ==================================================================
@@ -2541,6 +2588,7 @@ function openSettings() {
   document.body.style.overflow = 'hidden';
 }
 function closeSettings() {
+  saveDisplayPrefs();
   el.settingsSheet.classList.remove('open');
   el.settingsBackdrop.classList.remove('show');
   document.body.style.overflow = '';
@@ -2855,6 +2903,26 @@ function bindEvents() {
     applyDisplayClasses();
     saveDisplayPrefs();
   });
+
+  const fontSizeControls = [
+    ['arabic', el.fontSizeArabic, el.fontSizeArabicValue],
+    ['transliteration', el.fontSizeTransliteration, el.fontSizeTransliterationValue],
+    ['english', el.fontSizeEnglish, el.fontSizeEnglishValue],
+    ['urdu', el.fontSizeUrdu, el.fontSizeUrduValue],
+    ['persian', el.fontSizePersian, el.fontSizePersianValue]
+  ];
+  for (const [key, input, output] of fontSizeControls) {
+    if (!input || !output) continue;
+    input.addEventListener('input', () => {
+      const limits = FONT_SIZE_LIMITS[key];
+      const value = Number(input.value);
+      if (!Number.isFinite(value)) return;
+      state.fontSizes[key] = Math.round(Math.max(limits.min, Math.min(limits.max, value)));
+      output.textContent = state.fontSizes[key] + ' px';
+      applyFontSizes();
+      saveDisplayPrefs();
+    });
+  }
   el.mobileToggleBismillah.addEventListener('change', () => {
     state.playBismillah = el.mobileToggleBismillah.checked;
     saveDisplayPrefs();
@@ -2893,6 +2961,10 @@ function bindEvents() {
   el.btnOpenSettingsDesktop.addEventListener('click', openSettings);
   el.settingsBackdrop.addEventListener('click', closeSettings);
   el.sheetDone.addEventListener('click', closeSettings);
+  if (el.btnSaveSettings) el.btnSaveSettings.addEventListener('click', () => {
+    saveDisplayPrefs();
+    toast('Settings saved');
+  });
   if (el.btnConnectRecordingFolder) el.btnConnectRecordingFolder.addEventListener('click', connectRecordingFolder);
   if (el.btnUseBrowserStorage) el.btnUseBrowserStorage.addEventListener('click', useBrowserRecordingStorage);
   if (el.btnExportRecordings) el.btnExportRecordings.addEventListener('click', exportRecordingsArchive);

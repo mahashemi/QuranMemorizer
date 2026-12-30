@@ -16,6 +16,11 @@
     --accent:#2ecfa1; --accent-soft:rgba(46,207,161,.13); --accent-border:rgba(46,207,161,.5);
     --arabic: 'UthmanicHafs','KFGQPC Uthman Taha Naskh','Amiri Quran','Scheherazade New','Traditional Arabic',serif;
     --urdu: 'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;
+    --arabic-font-size: 32px;
+    --transliteration-font-size: 13px;
+    --english-font-size: 14px;
+    --urdu-font-size: 19px;
+    --persian-font-size: 16px;
     --persian: 'Vazirmatn','Noto Naskh Arabic','Amiri',serif;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -194,7 +199,7 @@
 
   .arabic {
     font-family: var(--arabic);
-    font-size:32px;
+    font-size: var(--arabic-font-size, 32px);
     line-height:2.25;
     direction:rtl;
     text-align:right;
@@ -204,14 +209,14 @@
   }
   .translit {
     margin-top:12px;
-    font-size:13px;
+    font-size: var(--transliteration-font-size, 13px);
     font-style:italic;
     color:var(--muted);
     line-height:1.55;
   }
   .english {
     margin-top:6px;
-    font-size:14px;
+    font-size: var(--english-font-size, 14px);
     color:#b9c6d3;
     line-height:1.55;
   }
@@ -220,7 +225,7 @@
     padding-top:12px;
     border-top: 1px dashed rgba(255,255,255,.06);
     font-family: var(--urdu);
-    font-size: 19px;
+    font-size: var(--urdu-font-size, 19px);
     line-height: 2.5;
     direction: rtl;
     text-align: right;
@@ -232,7 +237,7 @@
     padding-top:12px;
     border-top: 1px dashed rgba(255,255,255,.06);
     font-family: var(--persian);
-    font-size: 16px;
+    font-size: var(--persian-font-size, 16px);
     line-height: 2.0;
     direction: rtl;
     text-align: right;

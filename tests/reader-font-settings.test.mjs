@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+const theme = readFileSync(new URL('../static/css/sanctuary-theme.css', import.meta.url), 'utf8');
+
+test('Settings exposes independent, accessible font-size sliders for every reading text type', () => {
+  for (const [id, label, variable] of [
+    ['fontSizeArabic', 'Arabic font size', '--arabic-font-size'],
+    ['fontSizeTransliteration', 'Transliteration font size', '--transliteration-font-size'],
+    ['fontSizeEnglish', 'English translation font size', '--english-font-size'],
+    ['fontSizeUrdu', 'Urdu translation font size', '--urdu-font-size'],
+    ['fontSizePersian', 'Persian translation font size', '--persian-font-size']
+  ]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.match(html, new RegExp('aria-label="' + label + '"'));
+    assert.ok(app.includes(variable));
+    assert.ok(styles.includes(variable));
+  }
+  assert.match(app, /fontSizes:\s*\{\s*arabic:\s*32/);
+  assert.match(app, /fontSizes:\s*\{ \.\.\.state\.fontSizes \}/);
+  assert.match(app, /input\.addEventListener\('input'[\s\S]*?applyFontSizes\(\)[\s\S]*?saveDisplayPrefs\(\)/);
+});
+
+test('font-size preferences are clamped, persisted, and restored independently', () => {
+  assert.match(app, /saved\.fontSizes && typeof saved\.fontSizes === 'object'/);
+  assert.match(app, /state\.fontSizes\[key\] = Math\.round\(Math\.max\(limits\.min, Math\.min\(limits\.max, value\)\)\)/);
+  assert.match(app, /fontSizes: \{ \.\.\.state\.fontSizes \}/);
+  assert.match(app, /--arabic-font-size', state\.fontSizes\.arabic \+ 'px'/);
+  assert.match(app, /--transliteration-font-size', state\.fontSizes\.transliteration \+ 'px'/);
+});
+
+test('Settings keeps Done and adds a top-right icon-only save button with tooltip and accessible name', () => {
+  assert.match(html, /class="sheet-heading-row"[\s\S]*?id="btnSaveSettings"[^>]*title="Save settings"[^>]*aria-label="Save settings"/);
+  assert.match(html, /id="sheetDone"[^>]*>Done<\/button>/);
+  assert.match(app, /if \(el\.btnSaveSettings\) el\.btnSaveSettings\.addEventListener\('click'/);
+  assert.match(app, /function closeSettings\(\) \{\s*saveDisplayPrefs\(\);/);
+  assert.match(app, /el\.settingsBackdrop\.addEventListener\('click', closeSettings\)/);
+  assert.match(app, /el\.sheetDone\.addEventListener\('click', closeSettings\)/);
+  assert.match(theme, /\.sheet-save-btn:focus-visible/);
+  assert.match(theme, /\.font-size-control input\[type="range"\]/);
+});
