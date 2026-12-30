@@ -716,7 +716,7 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   --border: rgba(91, 73, 43, .22);
   --text: #26352d;
   --muted: #687467;
-  --accent: #98702f;
+  --accent: #805b27;
   --accent-soft: rgba(152,112,47,.12);
   --accent-border: rgba(152,112,47,.48);
   --sanctuary-ink: #26352d;
@@ -1040,7 +1040,7 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
 :root[data-theme="light"] .home-footer,
 :root[data-theme="light"] .imam-awaiting-kicker { color: #465345; }
 :root[data-theme="light"] .home-global-search-label { color: #805b27; }
-:root[data-theme="light"] .home-search-results {
+:root[data-theme="light"] .home-global-search-results {
   background: #fffaf0;
   border-color: rgba(125,94,45,.3);
   box-shadow: 0 16px 42px rgba(67,53,30,.16);
@@ -1072,4 +1072,41 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   color: #354338;
   background: #fffaf0;
   border-color: rgba(125,94,45,.25);
+}
+
+
+/* Home light-theme contrast corrections: keep every nested text style readable. */
+:root[data-theme="light"] body:not(.reader-active) .imam-awaiting-message,
+:root[data-theme="light"] body:not(.reader-active) .imam-awaiting-reflection,
+:root[data-theme="light"] body:not(.reader-active) .imam-awaiting-prayer {
+  color: #354338;
+}
+:root[data-theme="light"] body:not(.reader-active) .imam-awaiting-message [lang="ar"] {
+  color: #805b27;
+}
+:root[data-theme="light"] body:not(.reader-active) .hadith-card .daily-hadith-text {
+  color: #26352d;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-footer p,
+:root[data-theme="light"] body:not(.reader-active) .home-footer-sub {
+  color: #465345;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-sura-item .home-sura-arabic {
+  color: #465345;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-sura-item .home-sura-arrow {
+  color: #805b27;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-global-search-results {
+  color: #354338;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-search-result-domain {
+  color: #805b27;
+}
+:root[data-theme="light"] body:not(.reader-active) .home-mode-card:focus-visible,
+:root[data-theme="light"] body:not(.reader-active) .home-sura-item:focus-visible,
+:root[data-theme="light"] body:not(.reader-active) .home-global-search-input:focus-visible,
+:root[data-theme="light"] body:not(.reader-active) .home-search-result:focus-visible {
+  outline: 3px solid #805b27;
+  outline-offset: 3px;
 }
