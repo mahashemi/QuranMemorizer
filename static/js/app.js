@@ -6,8 +6,8 @@ const APP_SCRIPT_URL = document.currentScript && document.currentScript.src;
    1. RECITERS
    ================================================================== */
 const RECITERS = [
-  { id: 'minshawi_murattal', name: 'Minshawi Murattal — Mohamed Siddiq El-Minshawi', dir: 'data/audio/minshawi_murattal' },
-  { id: 'husary', name: 'Husary — Mahmoud Khalil Al-Husary', dir: 'data/audio/husary' }
+  { id: 'husary', name: 'Husary — Mahmoud Khalil Al-Husary', dir: 'data/audio/husary' },
+  { id: 'minshawi_murattal', name: 'Minshawi Murattal — Mohamed Siddiq El-Minshawi', dir: 'data/audio/minshawi_murattal' }
 ];
 
 /* ==================================================================
@@ -81,6 +81,7 @@ const el = {
   btnOpenSettingsDesktop: $('btnOpenSettingsDesktop'),
   sheetDone: $('sheetDone'),
   btnSaveSettings: $('btnSaveSettings'),
+  themeSelect: $('themeSelect'),
   fontSizeArabic: $('fontSizeArabic'), fontSizeArabicValue: $('fontSizeArabicValue'),
   fontSizeTransliteration: $('fontSizeTransliteration'), fontSizeTransliterationValue: $('fontSizeTransliterationValue'),
   fontSizeEnglish: $('fontSizeEnglish'), fontSizeEnglishValue: $('fontSizeEnglishValue'),
@@ -135,6 +136,7 @@ const state = {
   ayaInner: 0,
 
   reciter: RECITERS[0].id,
+  theme: 'dark-green',
   playBismillah: true,
   playbackSpeed: 1,
 
@@ -167,6 +169,7 @@ function loadDisplayPrefs() {
     if (typeof saved.urdu === 'boolean')    state.showUrdu = saved.urdu;
     if (typeof saved.persian === 'boolean') state.showPersian = saved.persian;
     if (typeof saved.bismillah === 'boolean') state.playBismillah = saved.bismillah;
+    if (['system', 'light', 'dark-green'].includes(saved.theme)) state.theme = saved.theme;
     if (typeof saved.reciter === 'string' && RECITERS.some(reciter => reciter.id === saved.reciter)) {
       state.reciter = saved.reciter;
     }
@@ -190,6 +193,7 @@ function saveDisplayPrefs() {
       persian: state.showPersian,
       bismillah: state.playBismillah,
       reciter: state.reciter,
+      theme: state.theme,
       playbackSpeed: state.playbackSpeed,
       fontSizes: { ...state.fontSizes }
     }));
@@ -204,6 +208,23 @@ function saveDisplayPrefs() {
    ================================================================== */
 const audio = new Audio();
 audio.preload = 'auto';
+
+function applyTheme() {
+  const root = document.documentElement;
+  const prefersLight = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  const resolvedTheme = state.theme === 'system' ? (prefersLight ? 'light' : 'dark-green') : state.theme;
+  root.dataset.themeChoice = state.theme;
+  root.dataset.theme = resolvedTheme;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', resolvedTheme === 'light' ? '#f5f0e5' : '#0b241d');
+}
+
+const systemThemeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+if (systemThemeMedia) {
+  const syncSystemTheme = () => { if (state.theme === 'system') applyTheme(); };
+  if (typeof systemThemeMedia.addEventListener === 'function') systemThemeMedia.addEventListener('change', syncSystemTheme);
+  else if (typeof systemThemeMedia.addListener === 'function') systemThemeMedia.addListener(syncSystemTheme);
+}
 
 function applyPlaybackSpeed() {
   const speed = Math.max(0.5, Math.min(1.5, Number(state.playbackSpeed) || 1));
@@ -281,6 +302,7 @@ async function init() {
   });
   injectRepeatBlock();
   loadDisplayPrefs();
+  applyTheme();
   applyPlaybackSpeed();
   buildReciterSelects();
   syncDisplayTogglesUI();
@@ -779,12 +801,33 @@ function syncDisplayTogglesUI() {
   el.mobileToggleBismillah.checked = state.playBismillah;
   el.playbackSpeed.value = String(state.playbackSpeed);
   el.playbackSpeedValue.textContent = Number(state.playbackSpeed.toFixed(2)).toString() + '×';
+  if (el.themeSelect) el.themeSelect.value = state.theme;
   syncFontSizeControls();
 }
 
 /* ==================================================================
    13. UI SYNC
    ================================================================== */
+function isAndroidNativeApp() {
+  const capacitor = window.Capacitor;
+  return Boolean(capacitor && typeof capacitor.getPlatform === 'function' && capacitor.getPlatform() === 'android');
+}
+
+function scrollAyaCardIntoView(card) {
+  if (!card) return;
+  if (isAndroidNativeApp()) {
+    // Android WebView can scroll the outer document when scrollIntoView is used.
+    // Calculate the target inside the reader's own scroll viewport instead.
+    const readerRect = el.reader.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const targetTop = el.reader.scrollTop + cardRect.top - readerRect.top - 12;
+    el.reader.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    return;
+  }
+  // Preserve the currently working desktop and browser scrolling behaviour.
+  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
 function updateAyaUI(scrollReader) {
   const s = getCurrentReading();
   if (!s) return;
@@ -792,7 +835,7 @@ function updateAyaUI(scrollReader) {
   const card = document.getElementById(getCurrentReaderElementId(state.aya));
   if (card) {
     card.classList.add('active');
-    if (scrollReader !== false) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (scrollReader !== false) scrollAyaCardIntoView(card);
   }
   el.ayaList.querySelectorAll('.aya-btn.active').forEach(b => b.classList.remove('active'));
   const btn = el.ayaList.querySelector('.aya-btn[data-aya="' + state.aya + '"]');
@@ -2080,7 +2123,7 @@ function focusSharedAya(aya) {
   if (!card) return;
   card.setAttribute('aria-current', 'location');
   card.classList.add('active');
-  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  scrollAyaCardIntoView(card);
 }
 
 function scheduleSharedAyaFocus(aya) {
@@ -2916,15 +2959,20 @@ function bindEvents() {
   ];
   for (const [key, input, output] of fontSizeControls) {
     if (!input || !output) continue;
-    input.addEventListener('input', () => {
+    const applyControlValue = () => {
       const limits = FONT_SIZE_LIMITS[key];
       const value = Number(input.value);
       if (!Number.isFinite(value)) return;
       state.fontSizes[key] = Math.round(Math.max(limits.min, Math.min(limits.max, value)));
+      input.value = String(state.fontSizes[key]);
       output.textContent = state.fontSizes[key] + ' px';
       applyFontSizes();
       saveDisplayPrefs();
-    });
+    };
+    // `input` gives live feedback; `change` is a reliable final commit on
+    // Android WebView and touch browsers that coalesce range-input events.
+    input.addEventListener('input', applyControlValue);
+    input.addEventListener('change', applyControlValue);
   }
   el.mobileToggleBismillah.addEventListener('change', () => {
     state.playBismillah = el.mobileToggleBismillah.checked;
@@ -2960,6 +3008,12 @@ function bindEvents() {
   });
 
   /* --- settings sheet --- */
+  if (el.themeSelect) el.themeSelect.addEventListener('change', () => {
+    if (!['system', 'light', 'dark-green'].includes(el.themeSelect.value)) return;
+    state.theme = el.themeSelect.value;
+    applyTheme();
+    saveDisplayPrefs();
+  });
   el.btnOpenSettings.addEventListener('click', openSettings);
   el.btnOpenSettingsDesktop.addEventListener('click', openSettings);
   el.settingsBackdrop.addEventListener('click', closeSettings);
