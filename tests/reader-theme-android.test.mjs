@@ -32,12 +32,20 @@ test('Husary is the first-run Qur’an reciter while saved reciter preferences r
   assert.match(app, /data\/audio\/husary/);
 });
 
-test('Android ayah focus scrolls the reader container; desktop and browser keep scrollIntoView', () => {
-  assert.match(app, /function isAndroidNativeApp\(\)[\s\S]*?capacitor\.getPlatform\(\) === 'android'/);
-  assert.match(app, /function scrollAyaCardIntoView\(card\)[\s\S]*?el\.reader\.scrollTo\(\{ top: Math\.max\(0, targetTop\), behavior: 'smooth' \}\)/);
-  assert.match(app, /card\.scrollIntoView\(\{ block: 'center', behavior: 'smooth' \}\)/);
-  assert.match(app, /if \(scrollReader !== false\) scrollAyaCardIntoView\(card\)/);
-  assert.match(app, /function focusSharedAya\(aya\)[\s\S]*?scrollAyaCardIntoView\(card\)/);
+test('Ayah focus scrolls only the reader and accounts for the visible responsive header', () => {
+  const scrollFunction = app.match(/function scrollAyaCardIntoView\\(card\\) \\{[\\s\\S]*?\\n\\}/);
+  assert.ok(scrollFunction, 'reader card scrolling helper should exist');
+  const source = scrollFunction[0];
+  assert.match(source, /window\\.matchMedia\\('\\(max-width: 900px\\)'\\)/);
+  assert.match(source, /document\\.querySelector\\('\\.mobile-header'\\)/);
+  assert.match(source, /document\\.querySelector\\('\\.topbar'\\)/);
+  assert.match(source, /window\\.getComputedStyle\\(header\\)\\.display !== 'none'/);
+  assert.match(source, /Math\\.max\\([\\s\\S]*?headerRect\\.bottom[\\s\\S]*?readerRect\\.top/);
+  assert.match(source, /const gap = 12/);
+  assert.match(source, /el\\.reader\\.scrollTo\\(/);
+  assert.doesNotMatch(source, /scrollIntoView/);
+  assert.match(app, /if \\(scrollReader !== false\\) scrollAyaCardIntoView\\(card\\)/);
+  assert.match(app, /function focusSharedAya\\(aya\\)[\\s\\S]*?scrollAyaCardIntoView\\(card\\)/);
 });
 
 test('mobile font-size controls commit both live input and final change events', () => {
