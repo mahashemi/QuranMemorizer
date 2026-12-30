@@ -8,7 +8,7 @@ const pages = JSON.parse(readFileSync(new URL('al_quran_pages.json', dataRoot), 
 const allSuras = JSON.parse(readFileSync(new URL('all_suras.json', dataRoot), 'utf8'));
 const chunkRoot = new URL('chunked/', dataRoot);
 const chapters = Object.entries(allSuras).map(([key, records]) => ({
-  number: Number((key.match(/سورة\\s+(\\d+)/) || [])[1]), records
+  number: Number((key.match(/سورة\s+(\d+)/) || [])[1]), records
 })).sort((a, b) => a.number - b.number);
 
 function flattenAyahs() {
@@ -46,8 +46,8 @@ test('all generated Ayah chunks preserve canonical content and page numbers', ()
   for (const chapter of chapters) {
     const chapterDir = new URL('chapter_' + chapter.number + '/', chunkRoot);
     const files = readdirSync(chapterDir)
-      .filter(name => /^ayat_\\d{3}_\\d{3}\\.json$/.test(name))
-      .sort((a, b) => Number(a.match(/ayat_(\\d+)/)[1]) - Number(b.match(/ayat_(\\d+)/)[1]));
+      .filter(name => /^ayat_\d{3}_\d{3}\.json$/.test(name))
+      .sort((a, b) => Number(a.match(/ayat_(\d+)/)[1]) - Number(b.match(/ayat_(\d+)/)[1]));
     assert.ok(files.length > 0, 'missing chunks for Surah ' + chapter.number);
     const records = files.flatMap(filename => JSON.parse(readFileSync(join(chapterDir.pathname, filename), 'utf8')));
     assert.deepEqual(records, chapter.records, 'chunk/canonical mismatch for Surah ' + chapter.number);
