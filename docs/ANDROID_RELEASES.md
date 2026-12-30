@@ -93,6 +93,9 @@ Add the six password/alias values individually in GitHub. Never disclose these v
 
 ## Build signed release artifacts
 
+The ordinary Android debug workflow is CI validation only. It builds the debug variant to catch Android compilation regressions but deliberately does not publish an installable APK artifact. Do not use debug builds for device distribution; use the permanent-signing release workflow below.
+
+
 After all eight secrets are configured:
 
 1. Open **GitHub → Actions → Build signed Android releases**.
