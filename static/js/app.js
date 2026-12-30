@@ -1830,7 +1830,7 @@ async function importRecordingsArchive(file) {
     let ignored = 0;
     for (const entry of entries) {
       const entryName = String(entry.name || '').replaceAll(String.fromCharCode(92), '/');
-      if (/(?:^|[/])manifest[.]json$/i.test(entryName)) continue;
+      if (/(?:^|[/])(?:manifest|app-backup)[.]json$/i.test(entryName)) continue;
       const quranMatch = entryName.match(quranPath);
       const collectionMatch = entryName.match(collectionPath);
       if (!quranMatch && !collectionMatch) { ignored++; continue; }
