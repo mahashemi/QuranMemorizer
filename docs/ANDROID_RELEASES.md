@@ -107,6 +107,22 @@ After all eight secrets are configured:
 
 The workflow verifies the APK signature and AAB signature and produces SHA-256 checksums. It does not publish to either store automatically.
 
+## Interim distribution through Google Drive
+
+Until Google Play and Cafe Bazaar developer accounts are registered, distribute the Android app manually through the shared Google Drive folder:
+
+[Download QuranMemorizer for Android](https://drive.google.com/drive/folders/1ipyZA2ge5tWiyk2qfCAokhqE9c-yOyU4?usp=drive_link)
+
+For each release:
+
+1. Run the signed release workflow and download the `QuranMemorizer-Android-APK-...` artifact ZIP.
+2. Extract the ZIP and upload **`app-release.apk`** to the shared folder. Optionally upload its `SHA256SUMS.txt` alongside it so recipients can verify the download.
+3. Keep only the latest clearly named APK in the folder, or move older versions into an `Archive` subfolder so users do not install an outdated build by mistake.
+4. In Google Drive, set the folder's General access to **Anyone with the link — Viewer** if you want anyone with the link to download it. Check this setting from a signed-out/private browser before sharing.
+5. Share the folder link above. Recipients should download the APK, allow installation from their browser/file manager if Android asks, and install it. Later APKs signed with the same distribution key and a higher versionCode should update the app in place.
+
+Do not upload a debug APK, the Play App Bundle (`.aab`), or either keystore to the public folder. The release workflow does not upload to Drive automatically; this interim step is intentionally manual.
+
 ## One-time installation migration
 
 The currently installed GitHub Actions debug APK may have a different debug certificate from the permanent distribution key. Android cannot update it in place with a differently signed APK.
