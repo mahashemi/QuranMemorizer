@@ -1485,7 +1485,7 @@ function updateRecordingStorageUI() {
   const connectButton = el.btnConnectRecordingFolder;
   const browserButton = el.btnUseBrowserStorage;
   const archiveActions = el.recordingArchiveActions;
-  if (archiveActions) archiveActions.hidden = recordingStorageMode === 'native' || recordingStorageMode === 'native-fallback';
+  if (archiveActions) archiveActions.hidden = false;
   if (el.btnImportRecordings) el.btnImportRecordings.disabled = recordingStorageMode === 'folder-needs-permission' || recordingStorageMode === 'needs-folder-choice';
   if (el.btnExportRecordings) el.btnExportRecordings.disabled = recordingStorageMode === 'folder-needs-permission';
   if (!status) return;
@@ -1714,16 +1714,48 @@ async function collectRecordingsForArchive() {
   const native = await getNativeRecordingStorage();
   if (native && typeof native.list === 'function') (await native.list()).forEach(add);
   if (recordingStorageMode === 'folder') (await collectFolderRecordingsForArchive()).forEach(add);
-  if (!native) (await getAllBrowserRecordings()).forEach(add);
+  // Include browser fallback records even on Android/native storage. Older builds
+  // could have saved records in IndexedDB before native storage was initialized.
+  (await getAllBrowserRecordings()).forEach(add);
   return records;
+}
+
+const APP_BACKUP_KEYS = Object.freeze([
+  PREFS_KEY,
+  LAST_QURAN_POSITION_KEY,
+  'quranPlayer.lastCollectionRoute.duas',
+  'quranPlayer.lastCollectionRoute.ziyarats'
+]);
+
+function collectAppPreferences() {
+  const preferences = {};
+  for (const key of APP_BACKUP_KEYS) {
+    try {
+      const value = localStorage.getItem(key);
+      if (value !== null) preferences[key] = value;
+    } catch (_) { /* Storage may be unavailable in a restricted browser. */ }
+  }
+  return preferences;
 }
 
 async function exportRecordingsArchive() {
   try {
     const records = await collectRecordingsForArchive();
-    if (!records.length) { toast('There are no saved recordings to export yet.'); return; }
+    const preferences = collectAppPreferences();
+    if (!records.length && !Object.keys(preferences).length) {
+      toast('There is no saved app data to back up yet.');
+      return;
+    }
     const { createZip } = await getRecordingArchiveModule();
-    const manifest = { schemaVersion: 2, app: 'QuranMemorizer', exportedAt: new Date().toISOString(), recordings: [] };
+    const manifest = {
+      format: 'quranmemorizer-app-backup',
+      schemaVersion: 1,
+      app: 'QuranMemorizer',
+      exportedAt: new Date().toISOString(),
+      contents: ['display-preferences', 'last-reading-positions', 'voice-recordings'],
+      preferences,
+      recordings: []
+    };
     const entries = [];
     for (const record of records) {
       const identity = normalizeRecordingIdentity(record);
@@ -1736,20 +1768,20 @@ async function exportRecordingsArchive() {
         updatedAt: record.updatedAt || Date.now()
       });
     }
-    entries.push({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) });
+    entries.push({ name: 'app-backup.json', data: JSON.stringify(manifest, null, 2) });
     const zip = await createZip(entries);
     const url = URL.createObjectURL(zip);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'QuranMemorizer-recordings-' + new Date().toISOString().slice(0, 10) + '.zip';
+    link.download = 'QuranMemorizer-backup-' + new Date().toISOString().slice(0, 10) + '.zip';
     link.hidden = true;
     document.body.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast('Exported ' + records.length + ' recording(s) as a ZIP archive.');
+    toast('Created backup: ' + records.length + ' voice recording(s) and saved preferences/reading positions.');
   } catch (error) {
-    toast('Could not export recordings: ' + (error.message || 'unknown error'));
+    toast('Could not create app backup: ' + (error.message || 'unknown error'));
   }
 }
 
@@ -1761,6 +1793,37 @@ async function importRecordingsArchive(file) {
     if (recordingStorageMode === 'needs-folder-choice') throw new Error('Choose a recordings folder or browser-local storage in Settings before importing.');
     const { readZip } = await getRecordingArchiveModule();
     const entries = await readZip(file);
+    const backupEntry = entries.find(entry => /(?:^|[/])app-backup[.]json$/i.test(entry.name));
+    let backupPreferences = null;
+    if (backupEntry) {
+      const backup = JSON.parse(await backupEntry.blob.text());
+      if (!backup || backup.format !== 'quranmemorizer-app-backup' ||
+          ![1].includes(Number(backup.schemaVersion)) ||
+          !backup.preferences || typeof backup.preferences !== 'object' || Array.isArray(backup.preferences)) {
+        throw new Error('This app backup has an unsupported or invalid format.');
+      }
+      backupPreferences = {};
+      for (const key of APP_BACKUP_KEYS) {
+        if (typeof backup.preferences[key] === 'string') backupPreferences[key] = backup.preferences[key];
+      }
+      // Reject malformed preference payloads before writing any data.
+      for (const [key, value] of Object.entries(backupPreferences)) {
+        let parsed;
+        try { parsed = JSON.parse(value); } catch (_) { throw new Error('The backup contains invalid saved settings or reading positions.'); }
+        if (key === PREFS_KEY && (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))) {
+          throw new Error('The backup contains invalid display preferences.');
+        }
+        if (key === LAST_QURAN_POSITION_KEY && parsed !== null &&
+            (!Number.isInteger(Number(parsed.sura)) || !Number.isInteger(Number(parsed.aya)) ||
+             Number(parsed.sura) < 1 || Number(parsed.sura) > 114 || Number(parsed.aya) < 1)) {
+          throw new Error('The backup contains an invalid Qur’an reading position.');
+        }
+        if (/lastCollectionRoute/.test(key) && parsed !== null &&
+            (!parsed || typeof parsed.id !== 'string' || !Number.isInteger(Number(parsed.section)) || Number(parsed.section) < 1)) {
+          throw new Error('The backup contains an invalid Dua/Ziyarat reading position.');
+        }
+      }
+    }
     const quranPath = /(?:^|[/])(?:QuranMemorizer[/])?recordings[/](surah-([0-9]{3})-[^/]+)[/](ayah-([0-9]{3}))[.](webm|m4a|mp4|ogg|wav|aac)$/i;
     const collectionPath = /(?:^|[/])(?:QuranMemorizer[/])?recordings[/]collections[/](duas|ziyarats)[/]([a-z0-9-]+)[/](passage-([0-9]{3}))[.](webm|m4a|mp4|ogg|wav|aac)$/i;
     const byKey = new Map();
@@ -1791,13 +1854,20 @@ async function importRecordingsArchive(file) {
       } catch (_) { ignored++; }
     }
     const recordings = Array.from(byKey.values());
-    if (!recordings.length) { toast('No valid QuranMemorizer recordings were found in this ZIP archive.'); return; }
+    if (!recordings.length && !backupPreferences) {
+      toast('No valid QuranMemorizer backup or recordings were found in this ZIP archive.');
+      return;
+    }
     let duplicateCount = 0;
     for (const recording of recordings) {
       try { if (await getUserRecording(recording)) duplicateCount++; } catch (_) {}
     }
-    if (duplicateCount && !window.confirm('This archive contains ' + recordings.length +
-      ' recording(s), including ' + duplicateCount + ' existing recording(s). Replace matching recordings?')) return;
+    const replacingPreferences = backupPreferences && Object.keys(backupPreferences).some(key => localStorage.getItem(key) !== null);
+    if ((duplicateCount || replacingPreferences) && !window.confirm(
+      'This backup contains ' + recordings.length + ' voice recording(s)' +
+      (duplicateCount ? ', including ' + duplicateCount + ' that already exist' : '') +
+      (replacingPreferences ? ', and saved settings/reading positions' : '') +
+      '. Replace matching saved data?')) return;
     let imported = 0, browserFallback = 0, failed = 0;
     for (const recording of recordings) {
       try { await saveUserRecording(recording, null, recording.blob); imported++; }
@@ -1806,10 +1876,21 @@ async function importRecordingsArchive(file) {
         catch (_) { failed++; }
       }
     }
+    if (backupPreferences) {
+      for (const [key, value] of Object.entries(backupPreferences)) {
+        try { localStorage.setItem(key, value); } catch (_) { failed++; }
+      }
+      loadDisplayPrefs();
+      applyTheme();
+      applyDisplayClasses();
+      if (el.themeSelect) el.themeSelect.value = state.theme;
+      if (el.mobileReciterSelect) el.mobileReciterSelect.value = state.reciter;
+    }
     refreshRecordingControls(getCurrentRecordingIdentity());
-    let message = 'Imported ' + imported + ' recording(s).';
+    let message = backupPreferences ? 'Restored saved settings and reading positions. ' : '';
+    message += 'Imported ' + imported + ' voice recording(s).';
     if (browserFallback) message += ' ' + browserFallback + ' were saved in this browser because the selected folder was unavailable.';
-    if (failed) message += ' ' + failed + ' could not be saved.';
+    if (failed) message += ' ' + failed + ' item(s) could not be saved.';
     if (ignored) message += ' Skipped ' + ignored + ' unrelated or invalid file(s).';
     toast(message);
   } catch (error) {
