@@ -204,7 +204,15 @@
 <!-- ========== SETTINGS SHEET ========== -->
 <div class="settings-sheet" id="settingsSheet" aria-hidden="true">
   <div class="sheet-handle"></div>
-  <div class="sheet-title">Settings</div>
+  <div class="sheet-heading-row">
+    <div class="sheet-title">Settings</div>
+    <button class="sheet-save-btn" id="btnSaveSettings" type="button" title="Save settings" aria-label="Save settings">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/>
+        <path d="M17 21v-8H7v8M7 3v5h8"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- Repeat section (mobile only — the block is moved here by JS) -->
   <div class="sheet-section repeat-section">
@@ -255,6 +263,19 @@
         <input type="checkbox" id="togglePersian" checked />
         <span class="track"></span>
       </label>
+    </div>
+  </div>
+
+
+  <!-- Independent reader typography -->
+  <div class="sheet-section font-size-section">
+    <div class="sheet-section-title">Reading text size</div>
+    <div class="font-size-list">
+      <div class="sheet-row font-size-row"><label for="fontSizeArabic">Arabic</label><div class="font-size-control"><input id="fontSizeArabic" type="range" min="24" max="56" step="1" value="32" aria-label="Arabic font size" /><output id="fontSizeArabicValue" for="fontSizeArabic">32 px</output></div></div>
+      <div class="sheet-row font-size-row"><label for="fontSizeTransliteration">Transliteration</label><div class="font-size-control"><input id="fontSizeTransliteration" type="range" min="12" max="28" step="1" value="13" aria-label="Transliteration font size" /><output id="fontSizeTransliterationValue" for="fontSizeTransliteration">13 px</output></div></div>
+      <div class="sheet-row font-size-row"><label for="fontSizeEnglish">English translation</label><div class="font-size-control"><input id="fontSizeEnglish" type="range" min="12" max="28" step="1" value="14" aria-label="English translation font size" /><output id="fontSizeEnglishValue" for="fontSizeEnglish">14 px</output></div></div>
+      <div class="sheet-row font-size-row"><label for="fontSizeUrdu">Urdu translation</label><div class="font-size-control"><input id="fontSizeUrdu" type="range" min="16" max="36" step="1" value="19" aria-label="Urdu translation font size" /><output id="fontSizeUrduValue" for="fontSizeUrdu">19 px</output></div></div>
+      <div class="sheet-row font-size-row"><label for="fontSizePersian">Persian translation</label><div class="font-size-control"><input id="fontSizePersian" type="range" min="14" max="32" step="1" value="16" aria-label="Persian translation font size" /><output id="fontSizePersianValue" for="fontSizePersian">16 px</output></div></div>
     </div>
   </div>
 
