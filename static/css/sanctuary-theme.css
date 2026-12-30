@@ -1110,3 +1110,141 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   outline: 3px solid #805b27;
   outline-offset: 3px;
 }
+
+
+/* Light-theme interaction contrast: retain the warm parchment palette on hover/focus. */
+:root[data-theme="light"] .home-mode-card:hover,
+:root[data-theme="light"] .home-mode-card:focus-visible,
+:root[data-theme="light"] .home-mode-card:active {
+  color: #26352d;
+  background: linear-gradient(145deg,#fffdf8,#e9dcc4);
+  border-color: #805b27;
+  box-shadow: 0 12px 30px rgba(73,58,33,.12), 0 0 0 3px rgba(128,91,39,.14);
+}
+:root[data-theme="light"] .home-mode-card:hover strong,
+:root[data-theme="light"] .home-mode-card:focus-visible strong,
+:root[data-theme="light"] .home-mode-card:hover>span:nth-of-type(2),
+:root[data-theme="light"] .home-mode-card:focus-visible>span:nth-of-type(2) {
+  color: #26352d;
+}
+:root[data-theme="light"] .home-mode-card:focus-visible,
+:root[data-theme="light"] .home-sura-item:focus-visible,
+:root[data-theme="light"] .home-global-search-input:focus-visible,
+:root[data-theme="light"] .home-sura-search:focus-visible {
+  outline: 2px solid #805b27;
+  outline-offset: 3px;
+}
+:root[data-theme="light"] .home-sura-item:hover,
+:root[data-theme="light"] .home-sura-item:focus-visible {
+  color: #26352d;
+  background: #f1e7d4;
+  border-color: #805b27;
+}
+:root[data-theme="light"] .daily-hadith-language,
+:root[data-theme="light"] .hadith-source-link,
+:root[data-theme="light"] .imam-awaiting-kicker {
+  color: #805b27;
+}
+:root[data-theme="light"] .hadith-card .daily-hadith-text,
+:root[data-theme="light"] .imam-awaiting-card h2 {
+  color: #26352d;
+}
+
+/* Touch-friendly, bounded vertical scrolling for every nested reading surface. */
+.home-page,
+.reader,
+.scroll,
+.settings-sheet,
+.home-global-search-results {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.home-page {
+  align-items: safe center;
+  justify-content: safe center;
+  scroll-padding-block: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-bottom));
+}
+.home-shell { flex: 0 0 auto; }
+.home-global-search-results {
+  max-height: min(55dvh, 430px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 600px) {
+  .home-page {
+    align-items: safe flex-start;
+    justify-content: safe flex-start;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  .home-global-search-results { max-height: min(48dvh, 360px); }
+}
+@media (max-width: 380px) {
+  .home-page { padding-left: 14px; padding-right: 14px; }
+}
+
+
+/* Final Light-theme contrast pass: stronger text, surfaces and control boundaries. */
+:root[data-theme="light"] {
+  --bg: #eee9de;
+  --panel: #fffdf8;
+  --panel-2: #e9e1d2;
+  --panel-3: #ded2bd;
+  --border: rgba(75, 63, 42, .34);
+  --text: #202d25;
+  --muted: #596657;
+  --accent: #76501f;
+  --accent-soft: rgba(118, 80, 31, .14);
+  --accent-border: rgba(118, 80, 31, .62);
+  --sanctuary-line: rgba(92, 69, 34, .34);
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app,
+:root[data-theme="light"] .reader { color: #202d25; }
+:root[data-theme="light"] .brand-sub,
+:root[data-theme="light"] .hdr-title .sub,
+:root[data-theme="light"] .now,
+:root[data-theme="light"] .home-intro,
+:root[data-theme="light"] .home-eyebrow,
+:root[data-theme="light"] .home-footnote,
+:root[data-theme="light"] .home-search-result-main small,
+:root[data-theme="light"] .home-search-message,
+:root[data-theme="light"] .collection-count,
+:root[data-theme="light"] .collection-record-number,
+:root[data-theme="light"] .collection-record-translit { color: #596657; }
+:root[data-theme="light"] .home-sura-search::placeholder,
+:root[data-theme="light"] .home-global-search-input::placeholder {
+  color: #62685c;
+  opacity: 1;
+}
+:root[data-theme="light"] .home-mode-card,
+:root[data-theme="light"] .home-sura-item,
+:root[data-theme="light"] .home-global-search-results,
+:root[data-theme="light"] .hadith-card,
+:root[data-theme="light"] .imam-awaiting-card,
+:root[data-theme="light"] .collection-card { border-color: rgba(75, 63, 42, .34); }
+:root[data-theme="light"] .home-mode-card:hover,
+:root[data-theme="light"] .home-mode-card:focus-visible,
+:root[data-theme="light"] .home-mode-card:active,
+:root[data-theme="light"] .home-sura-item:hover,
+:root[data-theme="light"] .home-sura-item:focus-visible,
+:root[data-theme="light"] .home-search-result:hover,
+:root[data-theme="light"] .home-search-result:focus-visible {
+  background: #e8deca;
+  color: #202d25;
+  border-color: #76501f;
+}
+:root[data-theme="light"] .home-mode-card strong,
+:root[data-theme="light"] .home-mode-card>span:nth-of-type(2),
+:root[data-theme="light"] .home-sura-item,
+:root[data-theme="light"] .home-search-result,
+:root[data-theme="light"] .collection-card-copy strong,
+:root[data-theme="light"] .collection-card-copy>span { color: #26352d; }
+:root[data-theme="light"] .home-global-search-input,
+:root[data-theme="light"] .home-sura-search,
+:root[data-theme="light"] .search-wrap input { border-color: rgba(75, 63, 42, .42); }
+:root[data-theme="light"] :is(button, a, input, select, summary):focus-visible {
+  outline: 3px solid #76501f;
+  outline-offset: 3px;
+}
