@@ -714,8 +714,8 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   --panel-2: #eee6d6;
   --panel-3: #e4dac7;
   --border: rgba(91, 73, 43, .22);
-  --text: #26352d;
-  --muted: #687467;
+  --text: #202d25;
+  --muted: #596657;
   --accent: #805b27;
   --accent-soft: rgba(152,112,47,.12);
   --accent-border: rgba(152,112,47,.48);
