@@ -814,18 +814,31 @@ function isAndroidNativeApp() {
 }
 
 function scrollAyaCardIntoView(card) {
-  if (!card) return;
-  if (isAndroidNativeApp()) {
-    // Android WebView can scroll the outer document when scrollIntoView is used.
-    // Calculate the target inside the reader's own scroll viewport instead.
-    const readerRect = el.reader.getBoundingClientRect();
-    const cardRect = card.getBoundingClientRect();
-    const targetTop = el.reader.scrollTop + cardRect.top - readerRect.top - 12;
-    el.reader.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-    return;
-  }
-  // Preserve the currently working desktop and browser scrolling behaviour.
-  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (!card || !el.reader) return;
+
+  // Use the actual visible header boundary rather than a device-specific
+  // constant. The header can change height across breakpoints and safe areas.
+  const header = window.matchMedia('(max-width: 900px)').matches
+    ? document.querySelector('.mobile-header')
+    : document.querySelector('.topbar');
+  const readerRect = el.reader.getBoundingClientRect();
+  const headerRect = header && window.getComputedStyle(header).display !== 'none'
+    ? header.getBoundingClientRect()
+    : null;
+  const visibleTop = Math.max(
+    readerRect.top,
+    headerRect ? headerRect.bottom : readerRect.top
+  );
+  const cardRect = card.getBoundingClientRect();
+  const gap = 12;
+  const targetTop = el.reader.scrollTop + cardRect.top - visibleTop - gap;
+
+  // Scroll the reader itself on every platform. This avoids scrollIntoView
+  // moving the document/WebView and keeps the card below the real header edge.
+  el.reader.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior: 'smooth'
+  });
 }
 
 function updateAyaUI(scrollReader) {
