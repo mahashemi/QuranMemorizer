@@ -18,7 +18,7 @@ function contrastRatio(foreground, background) {
 }
 
 test('Light home placeholders meet WCAG AA normal-text contrast on the search surface', () => {
-  const match = theme.match(/\.home-sura-search::placeholder,[\s\S]*?\.home-global-search-input::placeholder\s*\{\s*color:\s*(#[0-9a-f]{6})/i);
+  const match = theme.match(/:root\[data-theme="light"\] \.home-sura-search::placeholder,[\s\S]*?:root\[data-theme="light"\] \.home-global-search-input::placeholder\s*\{\s*color:\s*(#[0-9a-f]{6})/i);
   assert.ok(match, 'light-theme placeholder colour must be explicit');
   assert.ok(contrastRatio(match[1], '#fffdf8') >= 4.5, 'placeholder contrast must be at least 4.5:1');
   assert.doesNotMatch(theme, /\.home-sura-search::placeholder,[\s\S]*?color:\s*#858779/i);
