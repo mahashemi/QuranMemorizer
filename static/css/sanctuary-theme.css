@@ -1149,3 +1149,25 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
 :root[data-theme="light"] .imam-awaiting-card h2 {
   color: #26352d;
 }
+
+
+/* Single responsive search-results sizing contract; scrolling stays in styles.css. */
+.home-page {
+  align-items: safe center;
+  justify-content: safe center;
+  scroll-padding-block: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-bottom));
+}
+.home-shell { flex: 0 0 auto; }
+.home-global-search-results { max-height: min(55dvh, 430px); }
+@media (max-width: 600px) {
+  .home-page {
+    align-items: safe flex-start;
+    justify-content: safe flex-start;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  .home-global-search-results { max-height: min(48dvh, 360px); }
+}
+@media (max-width: 380px) {
+  .home-page { padding-left: 14px; padding-right: 14px; }
+}
