@@ -833,8 +833,8 @@ function scrollAyaCardIntoView(card) {
   const gap = 12;
   const targetTop = el.reader.scrollTop + cardRect.top - visibleTop - gap;
 
-  // Scroll the reader itself on every platform. This avoids scrollIntoView
-  // moving the document/WebView and keeps the card below the real header edge.
+  // Keep movement inside the reader viewport so the document and WebView
+  // remain stationary while the focused card clears the visible header.
   el.reader.scrollTo({
     top: Math.max(0, targetTop),
     behavior: 'smooth'
