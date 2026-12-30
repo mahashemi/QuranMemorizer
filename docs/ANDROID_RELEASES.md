@@ -45,6 +45,22 @@ The current CI debug workflow generates a fresh Android project on each run, so 
 If the current installation was built locally with a retained signing key, we may be able to configure future builds to use that exact key and avoid a reinstall. Do not assume the key based only on the version name.
 
 
+## Safe migration from an older GitHub Actions debug APK
+
+Before changing signing keys or uninstalling the installed app:
+
+1. Update to a build that includes **Settings → Export app backup as ZIP**.
+2. Export the backup and copy it somewhere outside the phone (computer or cloud storage). Do not rely on the app's private storage for the only copy.
+3. Confirm the ZIP exists and has a non-zero size. Keep the app installed until you have the backup safely copied.
+4. Generate/configure the permanent release keystore and GitHub Actions secrets below.
+5. Run **Actions → Build signed Android release** and download the APK artifact.
+6. Only after the backup is safely stored, uninstall the old debug-signed app, install the signed release APK, open it, and use **Settings → Restore app backup from ZIP**.
+7. Confirm settings, last reading positions, and voice recordings are present before deleting the backup copy.
+
+The app backup includes saved display preferences, the last Qur'an/Dua/Ziyarat reading positions, and voice recordings from native app storage, browser fallback storage, or a connected recordings folder. The backup does not include the app's bundled content or downloaded offline recitation MP3 cache; those MP3s can be downloaded again after installation. Android folder permissions are not portable and must be granted again if using a user-selected folder.
+
+**Do not uninstall the existing app until the backup ZIP has been copied off the device and you have verified that it can be opened.** A successful APK build is not proof that the backup was saved or can be restored.
+
 ## GitHub Pages
 
 The Pages workflow builds the same static web assets and deploys them to:
