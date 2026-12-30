@@ -916,7 +916,7 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
   border-color: rgba(125,94,45,.34);
 }
 :root[data-theme="light"] .home-sura-search::placeholder,
-:root[data-theme="light"] .home-global-search-input::placeholder { color: #858779; }
+:root[data-theme="light"] .home-global-search-input::placeholder { color: #62685c; }
 :root[data-theme="light"] .home-sura-item {
   color: #354338;
   background: #fffaf0;
