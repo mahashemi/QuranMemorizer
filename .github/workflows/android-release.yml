@@ -1,4 +1,4 @@
-name: Build signed Android release
+name: Build signed Android releases
 
 on:
   workflow_dispatch:
@@ -10,16 +10,20 @@ jobs:
   android-release:
     runs-on: ubuntu-latest
     steps:
-      - name: Check required release-signing secrets
+      - name: Check required signing secrets
         env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          DIST_KEYSTORE: ${{ secrets.ANDROID_DISTRIBUTION_KEYSTORE_BASE64 }}
+          DIST_STORE_PASSWORD: ${{ secrets.ANDROID_DISTRIBUTION_STORE_PASSWORD }}
+          DIST_KEY_ALIAS: ${{ secrets.ANDROID_DISTRIBUTION_KEY_ALIAS }}
+          DIST_KEY_PASSWORD: ${{ secrets.ANDROID_DISTRIBUTION_KEY_PASSWORD }}
+          PLAY_KEYSTORE: ${{ secrets.ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          PLAY_STORE_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_STORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.ANDROID_PLAY_UPLOAD_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_KEY_PASSWORD }}
         run: |
-          for name in KEYSTORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          for name in DIST_KEYSTORE DIST_STORE_PASSWORD DIST_KEY_ALIAS DIST_KEY_PASSWORD PLAY_KEYSTORE PLAY_STORE_PASSWORD PLAY_KEY_ALIAS PLAY_KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
-              echo "::error::Missing GitHub Actions secret for ${name}. See docs/ANDROID_RELEASES.md."
+              echo "::error::Missing signing secret: ${name}. Follow docs/ANDROID_RELEASES.md."
               exit 1
             fi
           done
@@ -46,7 +50,7 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build Capacitor web assets
         run: npm run build
@@ -57,7 +61,7 @@ jobs:
       - name: Configure Android permissions and media service
         run: node scripts/prepare-android.mjs
 
-      - name: Configure version and release signing
+      - name: Configure app version and release signing
         env:
           QURAN_CONFIGURE_RELEASE_SIGNING: "true"
         run: npm run android:version
@@ -72,30 +76,71 @@ jobs:
       - name: Sync Capacitor plugins and web assets
         run: npx cap sync android
 
-      - name: Decode permanent release keystore
+      - name: Decode permanent distribution keystore
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_DISTRIBUTION_KEYSTORE_BASE64 }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/quran-release.keystore"
-          test -s "$RUNNER_TEMP/quran-release.keystore"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/quran-distribution.keystore"
+          test -s "$RUNNER_TEMP/quran-distribution.keystore"
 
-      - name: Build signed release APK and Android App Bundle
+      - name: Decode Google Play upload keystore
         env:
-          QURAN_RELEASE_STORE_FILE: ${{ runner.temp }}/quran-release.keystore
-          QURAN_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          QURAN_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          QURAN_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/quran-play-upload.keystore"
+          test -s "$RUNNER_TEMP/quran-play-upload.keystore"
+
+      - name: Build APK signed with permanent app-signing key (direct/Bazaar)
+        env:
+          QURAN_RELEASE_STORE_FILE: ${{ runner.temp }}/quran-distribution.keystore
+          QURAN_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_DISTRIBUTION_STORE_PASSWORD }}
+          QURAN_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_DISTRIBUTION_KEY_ALIAS }}
+          QURAN_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_DISTRIBUTION_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease bundleRelease
+          ./gradlew --no-daemon assembleRelease
 
-      - name: Upload signed release artifacts
+      - name: Verify distribution APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" > android/app/build/outputs/apk/release/SHA256SUMS.txt
+
+      - name: Build AAB signed with separate Google Play upload key
+        env:
+          QURAN_RELEASE_STORE_FILE: ${{ runner.temp }}/quran-play-upload.keystore
+          QURAN_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_STORE_PASSWORD }}
+          QURAN_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_PLAY_UPLOAD_KEY_ALIAS }}
+          QURAN_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_KEY_PASSWORD }}
+        run: |
+          cd android
+          ./gradlew --no-daemon bundleRelease
+
+      - name: Verify Google Play upload bundle signature
+        run: |
+          AAB="android/app/build/outputs/bundle/release/app-release.aab"
+          test -s "$AAB"
+          jarsigner -verify "$AAB"
+          sha256sum "$AAB" > android/app/build/outputs/bundle/release/SHA256SUMS.txt
+
+      - name: Upload permanent-signing APK for direct and Bazaar distribution
         uses: actions/upload-artifact@v4
         with:
-          name: QuranMemorizer-Android-release-v${{ github.run_number }}
+          name: QuranMemorizer-Android-APK-v${{ github.run_number }}
           path: |
             android/app/build/outputs/apk/release/app-release.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
+
+      - name: Upload Google Play App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuranMemorizer-Google-Play-AAB-v${{ github.run_number }}
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/bundle/release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
