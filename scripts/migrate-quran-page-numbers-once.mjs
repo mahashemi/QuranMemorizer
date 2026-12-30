@@ -10,7 +10,7 @@ const chunkRoot = 'data/quran/chunked';
 const allSuras = JSON.parse(readFileSync(allSurasPath, 'utf8'));
 const pages = JSON.parse(readFileSync(pagesPath, 'utf8'));
 const chapters = Object.entries(allSuras).map(([key, records]) => {
-  const match = key.match(/سورة\\s+(\\d+)/);
+  const match = key.match(/سورة\s+(\d+)/);
   return { key, number: match ? Number(match[1]) : NaN, records };
 }).sort((a, b) => a.number - b.number);
 
@@ -55,8 +55,8 @@ const changedChunks = [];
 for (const chapter of chapters) {
   const chapterDir = join(chunkRoot, 'chapter_' + chapter.number);
   const files = readdirSync(chapterDir)
-    .filter(name => /^ayat_\\d{3}_\\d{3}\\.json$/.test(name))
-    .sort((a, b) => Number(a.match(/ayat_(\\d+)/)[1]) - Number(b.match(/ayat_(\\d+)/)[1]));
+    .filter(name => /^ayat_\d{3}_\d{3}\.json$/.test(name))
+    .sort((a, b) => Number(a.match(/ayat_(\d+)/)[1]) - Number(b.match(/ayat_(\d+)/)[1]));
   assert.ok(files.length > 0, 'No chunk files found for Surah ' + chapter.number);
   const chunkRecords = [];
   for (const filename of files) {
@@ -78,5 +78,5 @@ assert.equal(changedChunks.length, 671, 'Expected exactly 671 Ayah chunk files.'
 assert.equal(changedChunks.reduce((sum, chunk) => sum + chunk.records.length, 0), 6236, 'Chunk files must cover all 6,236 Ayahs.');
 
 for (const chunk of changedChunks) writeFileSync(chunk.path, JSON.stringify(chunk.records));
-writeFileSync(allSurasPath, JSON.stringify(allSuras, null, 4) + '\\n');
+writeFileSync(allSurasPath, JSON.stringify(allSuras, null, 4) + '\n');
 console.log('Page metadata migration passed: 604 pages, 114 Surahs, 6,236 Ayahs, 671 chunk files.');
