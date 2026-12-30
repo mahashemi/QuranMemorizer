@@ -22,7 +22,9 @@ test('Settings exposes independent, accessible font-size sliders for every readi
   }
   assert.match(app, /fontSizes:\s*\{\s*arabic:\s*32/);
   assert.match(app, /fontSizes:\s*\{ \.\.\.state\.fontSizes \}/);
-  assert.match(app, /input\.addEventListener\('input'[\s\S]*?applyFontSizes\(\)[\s\S]*?saveDisplayPrefs\(\)/);
+  assert.match(app, /input\.addEventListener\('input', applyControlValue\)/);
+  assert.match(app, /input\.addEventListener\('change', applyControlValue\)/);
+  assert.match(app, /const applyControlValue = \(\) =>[\s\S]*?applyFontSizes\(\)[\s\S]*?saveDisplayPrefs\(\)/);
 });
 
 test('font-size preferences are clamped, persisted, and restored independently', () => {
