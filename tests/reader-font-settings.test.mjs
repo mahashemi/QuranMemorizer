@@ -59,9 +59,9 @@ test('responsive reader rules preserve user-selected font sizes at phone and nar
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     assert.match(styles, new RegExp('\\.' + escaped + '\\s*\\{[^}]*font-size:\\s*var\\(' + variable));
   }
-  assert.doesNotMatch(styles, /\\.arabic\\s*\\{\\s*font-size:\\s*(?:27|24)px/);
-  assert.doesNotMatch(styles, /\\.translit\\s*\\{[^}]*font-size:\\s*12\\.5px/);
-  assert.doesNotMatch(styles, /\\.english\\s*\\{[^}]*font-size:\\s*13\\.5px/);
-  assert.doesNotMatch(styles, /\\.urdu\\s*\\{[^}]*font-size:\\s*(?:17|16)px/);
-  assert.doesNotMatch(styles, /\\.persian\\s*\\{[^}]*font-size:\\s*(?:14\\.5|14)px/);
+  assert.doesNotMatch(styles, /\.arabic\s*\{\s*font-size:\s*(?:27|24)px/);
+  assert.doesNotMatch(styles, /\.translit\s*\{[^}]*font-size:\s*12\.5px/);
+  assert.doesNotMatch(styles, /\.english\s*\{[^}]*font-size:\s*13\.5px/);
+  assert.doesNotMatch(styles, /\.urdu\s*\{[^}]*font-size:\s*(?:17|16)px/);
+  assert.doesNotMatch(styles, /\.persian\s*\{[^}]*font-size:\s*(?:14\.5|14)px/);
 });
