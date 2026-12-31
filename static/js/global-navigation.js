@@ -106,11 +106,6 @@ async function openHome() {
 function openLibrary(domain) {
   closeNavigation();
   setMode(domain);
-  const button = $('.reading-domain-nav [data-domain="' + domain + '"]');
-  if (button) {
-    button.click();
-    return;
-  }
   location.hash = '#/' + domain;
 }
 function openSettings() {
