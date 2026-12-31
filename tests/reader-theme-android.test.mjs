@@ -54,3 +54,18 @@ test('mobile font-size controls commit both live input and final change events',
   assert.match(app, /applyFontSizes\(\);[\s\S]*?saveDisplayPrefs\(\)/);
   assert.match(theme, /\.font-size-control input\[type="range"\][\s\S]*?touch-action: pan-x/);
 });
+
+
+test('Android status-bar inset is isolated to the installed Android app', () => {
+  assert.match(app, /document\.body\.classList\.toggle\('native-android-app', isNativeAndroidApp\(\)\)/);
+  assert.match(theme, /body\.native-android-app\s*\{\s*--safe-top:\s*max\(env\(safe-area-inset-top, 0px\), 24px\)/);
+  assert.doesNotMatch(theme, /body\.native-android-app[^}]*--safe-bottom/);
+});
+
+test('global search results stack above the home reading cards on all viewport sizes', () => {
+  assert.match(theme, /\.home-global-search\s*\{[^}]*z-index:\s*5/);
+  assert.match(theme, /\.home-global-search\s*\{[^}]*isolation:\s*isolate/);
+  assert.match(theme, /\.home-global-search-results\s*\{[^}]*z-index:\s*30/);
+  assert.match(theme, /\.home-global-search-results\s*\{[^}]*pointer-events:\s*auto/);
+  assert.match(theme, /\.home-global-search-results\s*\{[^}]*max-height:\s*min\(55dvh, 430px\)/);
+});
