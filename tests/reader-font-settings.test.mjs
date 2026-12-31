@@ -42,7 +42,7 @@ test('Settings keeps Done and adds a top-right icon-only save button with toolti
   assert.match(app, /function closeSettings\(\) \{\s*saveDisplayPrefs\(\);/);
   assert.match(app, /el\.settingsBackdrop\.addEventListener\('click', closeSettings\)/);
   assert.match(app, /el\.sheetDone\.addEventListener\('click', closeSettings\)/);
-  assert.match(app, /saveDisplayPrefs\(\) \? 'Settings saved' : 'Could not save settings on this device\.'/);
+  assert.match(app, /const saved = saveDisplayPrefs\(\);[\s\S]*?closeSettings\(\);[\s\S]*?toast\(saved \?/);
   assert.match(app, /if \(el\.settingsSheet\.classList\.contains\('open'\)\) \{ closeSettings\(\); return; \}/);
   assert.match(theme, /\.sheet-save-btn:focus-visible/);
   assert.match(theme, /\.font-size-control input\[type="range"\]/);
