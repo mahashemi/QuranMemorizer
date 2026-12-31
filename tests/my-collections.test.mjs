@@ -65,3 +65,9 @@ test('Collections route replaces the Qur’an sidebar with collection and saved-
   assert.match(moduleSource, /my-collections-sidebar/);
   assert.match(moduleSource, /restoreQuranSidebar/);
 });
+
+
+test('leaving Collections restores the reader sidebar content, not only its styling', () => {
+  assert.match(moduleSource, /function restoreQuranSidebar\(\)[\s\S]*?api\.restoreSidebar\(\)/);
+  assert.match(moduleSource, /else restoreQuranSidebar\(\)/);
+});
