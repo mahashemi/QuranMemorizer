@@ -51,6 +51,14 @@ test('Media metadata follows the active Ayah and selected reciter and includes a
   assert.match(artwork, /#071f18/);
 });
 
+test('Generated Android service includes its own graphics imports for offline artwork', () => {
+  const service = android.match(/const serviceSource = `([\\s\\S]*?)`;/);
+  assert.ok(service, 'Android playback service template should exist');
+  for (const type of ['Bitmap', 'Canvas', 'Color', 'Paint', 'Path', 'RectF']) {
+    assert.ok(service[1].includes('import android.graphics.' + type + ';'), type + ' import should be in the service source');
+  }
+});
+
 test('Android notification and lock-screen metadata expose the same collection artwork and controls', () => {
   assert.match(android, /updateMediaMetadata\(String title, String artist, boolean playing, String album\)/);
   assert.match(android, /putBitmap\(MediaMetadata\.METADATA_KEY_ART, getArtworkBitmap\(\)\)/);
