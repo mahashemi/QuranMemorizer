@@ -17,7 +17,8 @@ test('collection reader presents numbered short lines with phrase-group translat
   assert.ok(app.includes('translation_group_start !== false'));
   assert.ok(app.includes('Phrase group · lines'));
   assert.ok(app.includes("isCollectionReading() ? 'Line' : 'Ayah'"));
-  assert.ok(app.includes('tap to play line'));
+  assert.ok(!app.includes('tap to play line'));
+  assert.ok(!app.includes("'click to play'"));
 });
 
 test('legacy numeric collection section links map to their original source phrase groups', () => {
@@ -226,6 +227,6 @@ test('collection Arabic uses a text font with standard Arabic punctuation glyphs
   assert.match(styles, /--arabic:\s*'UthmanicHafs'/);
   assert.doesNotMatch(styles, /\.collection-active \.brand-sub\s*\{\s*display:\s*none/);
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /class="sidebar-context"/);
-  assert.match(html, /Browse Qur’an/);
+  assert.doesNotMatch(html, /class="sidebar-context"/);
+  assert.doesNotMatch(html, /Browse Qur’an/);
 });
