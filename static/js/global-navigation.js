@@ -166,7 +166,7 @@ try {
   if (body.classList.contains('reader-active')) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
   else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
-  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = 'reading';
+  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
 } catch (_) {}
 drawer.inert = true;
 setMode(initialMode);
