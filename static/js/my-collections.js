@@ -136,6 +136,7 @@ function renderCollectionsSidebar() {
   if(search){search.placeholder='Search collections…';search.value='';}
   const first=tabs?.querySelector('[data-tab="sura"]'),second=tabs?.querySelector('[data-tab="aya"]');
   if(first)first.textContent='Collections';if(second)second.textContent='Passages';
+  if(body){body.dataset.tab='sura';tabs?.querySelectorAll('[data-tab]').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab==='sura'));}
   const selected=data.collections.find(c=>c.id===selectedCollectionId)||data.collections[0];
   selectedCollectionId=selected?.id||null;
   list.innerHTML=data.collections.map(c=>'<button type="button" class="sura-item collection-sidebar-choice '+(c.id===selectedCollectionId?'current':'')+'" data-sidebar-collection="'+esc(c.id)+'" data-search="'+esc(c.name.toLowerCase())+'"><span class="sura-num">'+c.items.length+'</span><span class="sura-names"><span class="en">'+esc(c.name)+'</span><span class="ar">Saved passages</span></span></button>').join('');
