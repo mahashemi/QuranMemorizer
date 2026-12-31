@@ -2180,6 +2180,7 @@ async function loadSura(num, opts) {
   const s = SURA_BY_NUM[num];
   if (!s) return;
   if (activePlaylist && !opts.playlistNavigation) {
+    stopAll();
     activePlaylist = null;
     activePlaylistIndex = 0;
     playlistRepeatCount = 0;
