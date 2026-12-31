@@ -2531,6 +2531,9 @@ async function advancePlaylist() {
     return;
   }
   stopAll();
+  activePlaylistIndex = 0;
+  state.sura = activePlaylist.items[0].surah;
+  state.aya = activePlaylist.items[0].startAyah;
   toast('Collection finished.');
 }
 
