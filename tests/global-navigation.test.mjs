@@ -78,3 +78,18 @@ test('navigation drawer and reader sidebar no longer repeat the application bran
   assert.match(html, /global-nav-group-label">Libraries/);
   assert.doesNotMatch(html, /global-nav-group-label">Learning/);
 });
+
+test('drawer selection closes immediately and active state follows the current route', () => {
+  assert.match(navigation, /action === 'collections'\) \{ closeNavigation\(\); setMode\('collections'\)/);
+  assert.match(navigation, /location\.hash\) setMode\('reading'\)/);
+  assert.match(navigation, /else if \(!location\.hash\) setMode\('home'\)/);
+});
+test('settings Save closes the sheet and only its content region scrolls', () => {
+  assert.match(appSourceForSettings(), /closeSettings\(\);\s*toast\(saved/);
+  assert.match(html, /class="sheet-scroll-content"/);
+  assert.match(styles, /\.sheet-scroll-content\s*\{[\s\S]*overflow-y:\s*auto/);
+  assert.match(styles, /\.settings-sheet\s*\{[\s\S]*overflow:\s*hidden/);
+});
+function appSourceForSettings() {
+  return readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+}
