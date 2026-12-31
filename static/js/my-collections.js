@@ -113,7 +113,7 @@ function decorateReader() {
       add.type='button';
       add.className='my-collections-trigger';
       add.dataset.addToCollection='';
-      add.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to collection</span>';
+      add.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
       add.title='Save this Ayah or a range to your collections';
       tools.append(add);
       top.append(tools);
@@ -122,8 +122,6 @@ function decorateReader() {
     if(!add)return;
     const savedInAny=data.collections.some(c=>c.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
     const label=savedInAny?'Manage collections':'Add to collection';
-    const span=add.querySelector('span');
-    if(span&&span.textContent!==label)span.textContent=label;
     add.setAttribute('aria-label',label);
     add.title=savedInAny?'Manage the collections containing this Ayah':'Save this Ayah or a range to your collections';
   });
