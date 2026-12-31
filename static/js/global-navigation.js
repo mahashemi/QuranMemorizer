@@ -36,6 +36,7 @@ function closeNavigation() {
   backdrop.classList.remove('show');
   backdrop.hidden = true;
   drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
   trigger.setAttribute('aria-expanded', 'false');
   body.classList.remove('global-nav-open');
   if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
@@ -46,6 +47,7 @@ function openNavigation() {
   backdrop.hidden = false;
   requestAnimationFrame(() => backdrop.classList.add('show'));
   drawer.setAttribute('aria-hidden', 'false');
+  drawer.inert = false;
   trigger.setAttribute('aria-expanded', 'true');
   body.classList.add('global-nav-open');
   const first = drawer.querySelector('button:not(:disabled)');
@@ -155,6 +157,8 @@ try {
   if (body.classList.contains('reader-active')) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
   else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
+  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = 'reading';
 } catch (_) {}
+drawer.inert = true;
 setMode(initialMode);
 })();
