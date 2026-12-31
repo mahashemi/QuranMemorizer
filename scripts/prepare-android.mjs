@@ -240,6 +240,7 @@ public class QuranPlaybackService extends Service {
     private String artist = "QuranMemorizer";
     private String album = "The Holy Qur’an";
     private boolean playing;
+    private Bitmap artworkBitmap;
     private PowerManager.WakeLock serviceWakeLock;
 
     @Override public void onCreate() {
@@ -309,8 +310,8 @@ public class QuranPlaybackService extends Service {
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
             .putString(MediaMetadata.METADATA_KEY_ALBUM, album)
-            .putBitmap(MediaMetadata.METADATA_KEY_ART, createArtworkBitmap())
-            .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, createArtworkBitmap())
+            .putBitmap(MediaMetadata.METADATA_KEY_ART, getArtworkBitmap())
+            .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, getArtworkBitmap())
             .build());
         long actions = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
             | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SKIP_TO_NEXT
@@ -329,7 +330,7 @@ public class QuranPlaybackService extends Service {
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
         builder.setSmallIcon(android.R.drawable.ic_media_play)
-            .setLargeIcon(createArtworkBitmap())
+            .setLargeIcon(getArtworkBitmap())
             .setContentTitle(title).setContentText(artist).setSubText(album)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(playing).setContentIntent(content)
@@ -345,7 +346,8 @@ public class QuranPlaybackService extends Service {
     }
 
     /** Original geometric artwork, generated locally so it is available offline. */
-    private Bitmap createArtworkBitmap() {
+    private Bitmap getArtworkBitmap() {
+        if (artworkBitmap != null) return artworkBitmap;
         final int size = 512;
         Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
@@ -394,7 +396,8 @@ public class QuranPlaybackService extends Service {
         inner.close();
         canvas.drawPath(inner, paint);
         canvas.drawCircle(256, 256, 10, paint);
-        return bitmap;
+        artworkBitmap = bitmap;
+        return artworkBitmap;
     }
 
     private PendingIntent actionIntent(String action, int requestCode) {
