@@ -71,3 +71,9 @@ test('leaving Collections restores the reader sidebar content, not only its styl
   assert.match(moduleSource, /function restoreQuranSidebar\(\)[\s\S]*?api\.restoreSidebar\(\)/);
   assert.match(moduleSource, /else restoreQuranSidebar\(\)/);
 });
+
+
+test('collection sidebar search supplies the reader search contract', () => {
+  assert.match(moduleSource, /data-search="'\+esc\(c\.name\.toLowerCase\(\)\)/);
+  assert.match(moduleSource, /search\.oninput=\(\)=>/);
+});
