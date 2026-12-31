@@ -20,7 +20,7 @@ test('the three learning modes are represented distinctly on the homepage', () =
   assert.match(html, /data-open-mode="reading"/);
   assert.match(html, /data-open-mode="tamreen"/);
   assert.match(html, /data-open-mode="hifz"/);
-  assert.match(html, /data-open-mode="hifz"[\s\S]*?disabled/);
+  assert.match(html, /<button[^>]*disabled[^>]*data-open-mode="hifz"/);
   assert.match(html, /Coming later/);
 });
 
@@ -43,7 +43,7 @@ test('Tamreen entry resumes Qur’an or opens a Surah picker and displays practi
 });
 
 test('Android safe-area height is reserved above the application and home content', () => {
-  assert.match(styles, /--global-header-height:\s*calc\(58px \+ var\(--safe-top\)\)/);
+  assert.match(theme, /--global-header-height:\s*calc\(58px \+ var\(--safe-top/);
   assert.match(styles, /height:calc\(100dvh - var\(--global-header-height, 58px\)\)/);
 });
 
