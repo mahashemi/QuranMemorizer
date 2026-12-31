@@ -19,6 +19,30 @@
 </head>
 <body>
 
+
+<header class="mobile-header app-global-header" id="appGlobalHeader" aria-label="Application header">
+  <button class="hdr-btn global-menu-trigger" id="btnOpenGlobalNav" type="button" aria-label="Open app navigation" aria-controls="globalNavDrawer" aria-expanded="false" title="Navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <div class="hdr-title global-header-title">
+    <div class="sura" id="mobHdrSura">Qur’an Memorizer</div>
+    <div class="sub" id="mobHdrSub">Read · Practise · Memorise</div>
+  </div>
+  <button class="hdr-btn" id="btnOpenDrawer" type="button" aria-label="Browse Surahs and Ayahs" title="Browse Surahs and Ayahs">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h8"/>
+    </svg>
+  </button>
+  <button class="hdr-btn" id="btnOpenSettings" type="button" aria-label="Settings" title="Settings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+</header>
+
 <!-- Home page with date-rotated Shia hadiths. -->
 <main class="home-page" id="homePage">
   <div class="home-shell">
@@ -38,11 +62,16 @@
       <input class="home-global-search-input" id="homeGlobalSearch" type="search" placeholder="Search a Surah, Dua, or Ziyarat…" autocomplete="off" aria-controls="homeGlobalSearchResults" />
       <div class="home-global-search-results" id="homeGlobalSearchResults" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </section>
-    <div class="home-actions home-actions-between home-mode-cards" data-reveal="up" aria-label="Choose a reading mode">
-      <button class="home-mode-card" type="button" data-open-domain="quran"><span class="home-mode-icon" aria-hidden="true">۞</span><strong>Qur’an</strong><span>Read and memorise the Book of Allah</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
-      <button class="home-mode-card" type="button" data-open-domain="duas"><span class="home-mode-icon" aria-hidden="true">✦</span><strong>Duas</strong><span>Recite and memorise supplications</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
-      <button class="home-mode-card" type="button" data-open-domain="ziyarats"><span class="home-mode-icon" aria-hidden="true">☾</span><strong>Ziyarats</strong><span>Read salutations and visitations</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+    <div class="home-actions home-actions-between home-mode-cards" data-reveal="up" aria-label="Choose how to engage with the Qur’an">
+      <button class="home-mode-card" type="button" data-open-mode="reading"><span class="home-mode-icon" aria-hidden="true">۞</span><strong>Reading</strong><span>Read the Qur’an and listen at your own pace</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card" type="button" data-open-mode="tamreen"><span class="home-mode-icon" aria-hidden="true">♫</span><strong>Tamreen</strong><span>Practise recitation, record and review</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card home-mode-card-disabled" type="button" disabled aria-disabled="true" data-open-mode="hifz"><span class="home-mode-icon" aria-hidden="true">✧</span><strong>Hifz Test</strong><span>Test your memorization</span><span class="home-mode-status">Coming later</span></button>
     </div>
+    <nav class="home-library-links" aria-label="Other reading libraries">
+      <span>Explore libraries</span>
+      <button type="button" data-open-domain="duas">Duas</button>
+      <button type="button" data-open-domain="ziyarats">Ziyarats</button>
+    </nav>
     <div class="home-feature-grid">
     <section class="imam-awaiting-card" data-reveal="up" aria-labelledby="imamAwaitingTitle">
       <span class="imam-awaiting-ornament" aria-hidden="true">✦</span>
@@ -79,31 +108,6 @@
 </main>
 
 <div class="app">
-
-  <header class="mobile-header">
-    <button class="hdr-btn" id="btnOpenDrawer" aria-label="Open sura & ayah picker" title="Browse suras & ayat">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-    </button>
-    <div class="hdr-title">
-      <div class="sura" id="mobHdrSura">Loading…</div>
-      <div class="sub" id="mobHdrSub">—</div>
-    </div>
-    <button class="hdr-btn" id="btnOpenSettings" aria-label="Settings" title="Settings">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </button>
-    <nav class="mobile-domain-nav" aria-label="Reading mode">
-      <button type="button" data-domain="quran" class="active" aria-pressed="true">Qur’an</button>
-      <button type="button" data-domain="duas" aria-pressed="false">Duas</button>
-      <button type="button" data-domain="ziyarats" aria-pressed="false">Ziyarat</button>
-    </nav>
-  </header>
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
@@ -158,6 +162,10 @@
       </button>
     </header>
 
+    <section class="tamreen-practice-banner" id="tamreenPracticeBanner" aria-label="Tamreen practice guidance" hidden>
+      <span class="tamreen-practice-mark" aria-hidden="true">♫</span>
+      <div><strong>Tamreen · Recitation practice</strong><p>Listen to the selected reciter, then use the recording controls beneath an Ayah to capture and replay your attempt. Your recordings stay on this device.</p></div>
+    </section>
     <section class="reader" id="reader"></section>
 
     <footer class="player">
@@ -380,6 +388,31 @@
   </div>
 </template>
 
+<aside class="global-nav-drawer" id="globalNavDrawer" aria-label="App navigation" aria-hidden="true">
+  <div class="global-nav-heading">
+    <div><span class="global-nav-kicker">QURAN MEMORIZER</span><strong>Navigate</strong></div>
+    <button class="global-nav-close" id="btnCloseGlobalNav" type="button" aria-label="Close navigation">×</button>
+  </div>
+  <nav class="global-nav-list" aria-label="Main navigation">
+    <div class="global-nav-group-label">Learning</div>
+    <button type="button" data-nav-action="home"><span aria-hidden="true">⌂</span><span>Home</span></button>
+    <button type="button" data-nav-action="reading"><span aria-hidden="true">۞</span><span>Reading</span></button>
+    <button type="button" data-nav-action="tamreen"><span aria-hidden="true">♫</span><span>Tamreen</span></button>
+    <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">✧</span><span>Hifz Test</span><small>Coming later</small></button>
+    <div class="global-nav-group-label">Libraries</div>
+    <button type="button" data-nav-action="duas"><span aria-hidden="true">✦</span><span>Duas</span></button>
+    <button type="button" data-nav-action="ziyarats"><span aria-hidden="true">☾</span><span>Ziyarats</span></button>
+    <div class="global-nav-group-label">Your space</div>
+    <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">♡</span><span>Favourites</span><small>Planned</small></button>
+    <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">◉</span><span>My Recordings</span><small>Planned</small></button>
+    <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">◷</span><span>Recent Activity</span><small>Planned</small></button>
+    <div class="global-nav-group-label">Application</div>
+    <button type="button" data-nav-action="settings"><span aria-hidden="true">⚙</span><span>Settings</span></button>
+  </nav>
+  <p class="global-nav-footer">A little each day. A lifetime with the Qur’an.</p>
+</aside>
+<div class="global-nav-backdrop" id="globalNavBackdrop" hidden></div>
+
 <div class="backdrop" id="drawerBackdrop"></div>
 <div class="backdrop" id="settingsBackdrop"></div>
 
@@ -388,6 +421,7 @@
 <script src="static/js/app.js" defer></script>
 <script src="static/js/collection-data.js" defer></script>
 <script src="static/js/reading-collections.js" defer></script>
+<script src="static/js/global-navigation.js" defer></script>
 <script>
 (function () {
   const enterReader = document.getElementById('enterReader');
