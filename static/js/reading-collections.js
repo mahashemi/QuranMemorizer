@@ -382,6 +382,11 @@ window.QuranMemorizerCollections = Object.freeze({
   writeRoute,
   openText,
   openCatalog,
+  openLibrary: collection => {
+    if (!['duas', 'ziyarats'].includes(collection)) return;
+    const next = rememberedCollectionRoute(collection) || '#/' + collection;
+    if (location.hash !== next) location.hash = next;
+  },
   resolveRecordingIdentity,
   getCatalog: collection => collection === activeCollection ? activeCatalog : null
 });
