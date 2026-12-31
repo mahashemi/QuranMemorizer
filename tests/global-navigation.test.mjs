@@ -93,3 +93,9 @@ test('settings Save closes the sheet and only its content region scrolls', () =>
 function appSourceForSettings() {
   return readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
 }
+
+test('navigation selection clears every previous destination before marking the current one', () => {
+  assert.match(navigation, /button\.classList\.remove\('active'\)/);
+  assert.match(navigation, /button\.removeAttribute\('aria-current'\)/);
+  assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
+});
