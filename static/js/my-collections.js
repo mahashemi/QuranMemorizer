@@ -126,6 +126,27 @@ function decorateReader() {
     add.title=savedInAny?'Manage the collections containing this Ayah':'Save this Ayah or a range to your collections';
   });
 }
+function renderCollectionsSidebar() {
+  const sidebar=$('#sidebar'),list=$('#suraList'),items=$('#ayaList'),search=$('#suraSearch'),tabs=$('#drawerTabs'),body=$('#sidebarBody');
+  if(!sidebar||!list||!items||!body)return;
+  sidebar.classList.add('my-collections-sidebar');
+  const heading=list.closest('.col')?.querySelector('.col-head');
+  if(heading)heading.textContent='Collections';
+  const itemHeading=$('#ayaColHead');if(itemHeading)itemHeading.textContent='Saved passages';
+  if(search){search.placeholder='Search collections…';search.value='';}
+  const first=tabs?.querySelector('[data-tab="sura"]'),second=tabs?.querySelector('[data-tab="aya"]');
+  if(first)first.textContent='Collections';if(second)second.textContent='Passages';
+  const selected=data.collections.find(c=>c.id===selectedCollectionId)||data.collections[0];
+  selectedCollectionId=selected?.id||null;
+  list.innerHTML=data.collections.map(c=>'<button type="button" class="sura-item collection-sidebar-choice '+(c.id===selectedCollectionId?'current':'')+'" data-sidebar-collection="'+esc(c.id)+'"><span class="sura-num">'+c.items.length+'</span><span class="sura-names"><span class="en">'+esc(c.name)+'</span><span class="ar">Saved passages</span></span></button>').join('');
+  if(search)search.oninput=()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll('[data-sidebar-collection]').forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);});};
+  items.innerHTML=selected&&selected.items.length?selected.items.map((x,i)=>'<button type="button" class="aya-btn collection-sidebar-item" data-sidebar-item="'+i+'"><span>Surah '+x.surah+'</span><small>Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</small></button>').join(''):'<div class="aya-empty">No saved passages in this collection yet.</div>';
+  list.onclick=e=>{const choice=e.target.closest('[data-sidebar-collection]');if(!choice)return;selectedCollectionId=choice.dataset.sidebarCollection;renderCollectionsSidebar();const card=$('[data-collection-card="'+selectedCollectionId+'"]');if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  items.onclick=e=>{const choice=e.target.closest('[data-sidebar-item]');if(!choice||!selected)return;const row=$('[data-collection-card="'+selected.id+'"] [data-sort-index="'+choice.dataset.sidebarItem+'"]');if(row)row.scrollIntoView({block:'center',behavior:'smooth'});};
+  if(tabs)tabs.onclick=e=>{const tab=e.target.closest('[data-tab]');if(!tab)return;body.dataset.tab=tab.dataset.tab;tabs.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===tab));};
+}
+let selectedCollectionId='favourites';
+function restoreQuranSidebar() { $('#sidebar')?.classList.remove('my-collections-sidebar'); }
 function renderPage() {
   const reader=$('#reader'),home=$('#homePage'); if(!reader)return;
   document.body.classList.add('reader-active','my-collections-active');
@@ -146,6 +167,7 @@ function renderPage() {
     item.addEventListener('dragover',e=>{if(dragged&&dragged.dataset.sortCollection===item.dataset.sortCollection)e.preventDefault();});
     item.addEventListener('drop',e=>{e.preventDefault();if(!dragged||dragged===item||dragged.dataset.sortCollection!==item.dataset.sortCollection)return;const c=data.collections.find(x=>x.id===item.dataset.sortCollection);if(!c)return;const from=Number(dragged.dataset.sortIndex),to=Number(item.dataset.sortIndex),[entry]=c.items.splice(from,1);c.items.splice(to,0,entry);c.updatedAt=Date.now();persist();renderPage();});
   });
+  renderCollectionsSidebar();
   reader.scrollTop=0;
 }
 function createCollection() {
@@ -184,7 +206,7 @@ async function openPage() {
   location.hash='#/collections';
   renderPage();
 }
-function handleRoute() { if(location.hash==='#/collections')renderPage(); }
+function handleRoute() { if(location.hash==='#/collections')renderPage(); else restoreQuranSidebar(); }
 document.addEventListener('click',e=>{
   const add=e.target.closest('[data-add-to-collection]');
   if(add){e.preventDefault();e.stopPropagation();const article=add.closest('.aya[data-surah][data-ayah]');if(article)openDialog(article);}
