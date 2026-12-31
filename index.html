@@ -39,7 +39,7 @@
     <button type="button" data-nav-action="quran" class="active">Qur’an</button>
     <button type="button" data-nav-action="duas">Duas</button>
     <button type="button" data-nav-action="ziyarats">Ziyarats</button>
-    <button type="button" data-nav-action="hadith">Hadith</button>
+    <button type="button" data-nav-action="collections">My Collections</button>
   </nav>
   <div class="global-header-spacer"></div>
   <button class="hdr-btn" id="btnOpenDrawer" type="button" aria-label="Browse Surahs and Ayahs" title="Browse Surahs and Ayahs">
@@ -53,12 +53,6 @@
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
     </svg>
   </button>
-  <nav class="desktop-subnav" id="desktopSubnav" aria-label="Qur’an workspace">
-    <span class="desktop-subnav-label">Your workspace</span>
-    <button type="button" data-nav-action="reading" class="active">Read &amp; Listen</button>
-    <button type="button" data-nav-action="collections">My Collections</button>
-    <button type="button" class="desktop-subnav-disabled" disabled aria-disabled="true">Hifz &amp; Revision <small>Coming later</small></button>
-  </nav>
 </header>
 
 <!-- Home page with date-rotated Shia hadiths. -->
@@ -80,15 +74,12 @@
       <input class="home-global-search-input" id="homeGlobalSearch" type="search" placeholder="Search a Surah, Dua, or Ziyarat…" autocomplete="off" aria-controls="homeGlobalSearchResults" />
       <div class="home-global-search-results" id="homeGlobalSearchResults" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </section>
-    <div class="home-actions home-actions-between home-mode-cards" data-reveal="up" aria-label="Choose how to engage with the Qur’an">
-      <button class="home-mode-card" type="button" data-open-mode="reading"><span class="home-mode-icon" aria-hidden="true">۞</span><strong>Reading</strong><span>Read the Qur’an and listen at your own pace</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
-      <button class="home-mode-card home-mode-card-disabled" type="button" disabled aria-disabled="true" data-open-mode="hifz"><span class="home-mode-icon" aria-hidden="true">✧</span><strong>Hifz &amp; Revision</strong><span>Tests and exercises for memorisation</span><span class="home-mode-status">Coming later</span></button>
+    <div class="home-actions home-actions-between home-mode-cards" data-reveal="up" aria-label="Choose a library or learning space">
+      <button class="home-mode-card" type="button" data-open-mode="reading"><span class="home-mode-icon" aria-hidden="true">۞</span><strong>Qur’an</strong><span>Read the Qur’an and listen at your own pace</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card" type="button" data-open-domain="duas"><span class="home-mode-icon" aria-hidden="true">✦</span><strong>Duas</strong><span>Explore supplications for everyday life and worship</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card" type="button" data-open-domain="ziyarats"><span class="home-mode-icon" aria-hidden="true">☾</span><strong>Ziyarats</strong><span>Read salutations and visitations of the Ahlulbayt</span><span class="home-mode-arrow" aria-hidden="true">→</span></button>
+      <button class="home-mode-card home-mode-card-disabled" type="button" disabled aria-disabled="true" data-open-mode="hifz"><span class="home-mode-icon" aria-hidden="true">✧</span><strong>Hifz &amp; Revision</strong><span>Memorisation, recall and revision exercises</span><span class="home-mode-status">Coming later</span></button>
     </div>
-    <nav class="home-library-links" aria-label="Other reading libraries">
-      <span>Explore libraries</span>
-      <button type="button" data-open-domain="duas">Duas</button>
-      <button type="button" data-open-domain="ziyarats">Ziyarats</button>
-    </nav>
     <div class="home-feature-grid">
     <section class="imam-awaiting-card" data-reveal="up" aria-labelledby="imamAwaitingTitle">
       <span class="imam-awaiting-ornament" aria-hidden="true">✦</span>
@@ -128,10 +119,6 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <div class="sidebar-context">
-        <strong>Browse Qur’an</strong>
-        <span>Surahs and Ayahs</span>
-      </div>
       <button class="hdr-btn" id="btnCloseDrawer" style="display:none" aria-label="Close" title="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -404,14 +391,11 @@
     <button class="global-nav-close" id="btnCloseGlobalNav" type="button" aria-label="Close navigation">×</button>
   </div>
   <nav class="global-nav-list" aria-label="Main navigation">
-    <div class="global-nav-group-label">Learning</div>
     <button type="button" data-nav-action="home"><span aria-hidden="true">⌂</span><span>Home</span></button>
-    <button type="button" data-nav-action="quran"><span aria-hidden="true">۞</span><span>Qur’an</span></button>
-    <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">✧</span><span>Hifz &amp; Revision</span><small>Coming later</small></button>
     <div class="global-nav-group-label">Libraries</div>
+    <button type="button" data-nav-action="quran"><span aria-hidden="true">۞</span><span>Qur’an</span></button>
     <button type="button" data-nav-action="duas"><span aria-hidden="true">✦</span><span>Duas</span></button>
     <button type="button" data-nav-action="ziyarats"><span aria-hidden="true">☾</span><span>Ziyarats</span></button>
-    <button type="button" data-nav-action="hadith"><span aria-hidden="true">۞</span><span>Hadith of the Day</span></button>
     <div class="global-nav-group-label">Your space</div>
     <button type="button" data-nav-action="collections"><span aria-hidden="true">♡</span><span>My Collections</span></button>
     <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">◉</span><span>My Recordings</span><small>Planned</small></button>
