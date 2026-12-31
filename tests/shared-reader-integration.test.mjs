@@ -215,8 +215,9 @@ test('home screen offers Qur’an and Hifz destinations while practice stays wit
   assert.match(html, /data-nav-action="duas"/);
   assert.match(html, /data-nav-action="ziyarats"/);
   assert.match(navigation, /function openLibrary\(domain\)/);
-  assert.match(collections, /const mobileNav = \$\('\.mobile-domain-nav'\)/);
-  assert.match(collections, /domainNavs\.forEach/);
+  assert.match(collections, /openLibrary: collection =>/);
+  assert.doesNotMatch(collections, /reading-domain-nav|mobile-domain-nav|domainNavs/);
+  assert.doesNotMatch(navigation, /reading-domain-nav|mobile-domain-nav/);
   assert.match(collections, /const domainTitle = domain === 'quran'/);
   assert.match(collections, /mobileTitle\.textContent = domainTitle/);
   assert.doesNotMatch(collections, /title\.textContent = domainTitle/);
