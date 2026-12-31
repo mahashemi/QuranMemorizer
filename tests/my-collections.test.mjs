@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const moduleSource = readFileSync(new URL('../static/js/my-collections.js', import.meta.url), 'utf8');
+const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const navigation = readFileSync(new URL('../static/js/global-navigation.js', import.meta.url), 'utf8');
+
+test('My Collections uses a versioned local store and stable Ayah-range references', () => {
+  assert.match(moduleSource, /quranMemorizer\.myCollections\.v1/);
+  assert.match(moduleSource, /quran-ayah-range/);
+  assert.match(moduleSource, /startAyah/);
+  assert.match(moduleSource, /endAyah/);
+  assert.match(moduleSource, /localStorage/);
+});
+test('Collections supports independent named groups and multi-collection membership', () => {
+  assert.match(moduleSource, /data\.collections\.push/);
+  assert.match(moduleSource, /selected\.includes\(c\.id\)/);
+  assert.match(moduleSource, /data-rename-collection/);
+  assert.match(moduleSource, /data-delete-collection/);
+});
+test('Reader offers quick Favourites and add-to-collection controls for Ayat', () => {
+  assert.match(moduleSource, /data-favourite-ayah/);
+  assert.match(moduleSource, /data-add-to-collection/);
+  assert.match(moduleSource, /aria-pressed/);
+});
+test('My Collections is reachable from global navigation and loaded by the app', () => {
+  assert.match(html, /static\/js\/my-collections\.js/);
+  assert.match(html, /data-nav-action="collections"/);
+  assert.match(navigation, /action === 'collections'/);
+});
+test('All primary content surfaces preserve vertical touch scrolling', () => {
+  const block=styles.slice(styles.lastIndexOf('/* Cross-platform vertical scrolling contract'));
+  for(const selector of ['.home-page','.reader','.scroll','.global-nav-drawer','.settings-sheet']) assert.ok(block.includes(selector));
+  assert.match(block,/touch-action:\s*pan-y/);
+  assert.match(block,/overflow-y:\s*auto/);
+});
