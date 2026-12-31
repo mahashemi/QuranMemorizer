@@ -414,6 +414,8 @@ function isNativeAndroidApp() {
     typeof capacitor.getPlatform === 'function' && capacitor.getPlatform() === 'android' &&
     typeof capacitor.isNativePlatform === 'function' && capacitor.isNativePlatform());
 }
+// Keep native Android safe-area styling isolated from every browser and iOS layout.
+document.body.classList.toggle('native-android-app', isNativeAndroidApp());
 const USE_QURAN_CHUNK_CACHE = !isNativeAndroidApp();
 
 const QURAN_CACHE_DB = 'quran-chunk-cache-v2';

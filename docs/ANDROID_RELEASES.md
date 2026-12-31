@@ -53,6 +53,17 @@ Use strong, unique passwords. Keep the passwords in a password manager. Back up 
 
 Print and record the public certificate fingerprints:
 
+**Signing-key custody record (keep this with your private backup, not in GitHub):**
+
+- Working folder on your Mac: `~/quranmemorizer-signing/`
+- Permanent distribution keystore: `quran-distribution.keystore` (this is the identity used for all direct APK and Cafe Bazaar releases, and should be imported as the Play app-signing key if cross-store update compatibility is required).
+- Separate Play upload keystore: `quran-play-upload.keystore` (upload-only; never use it to sign direct APKs or Bazaar releases).
+- Store both keystores in at least two encrypted backups in separate secure locations. Keep the passwords in your password manager.
+- Save the SHA-256 certificate fingerprints printed below in your password manager or private release record. The fingerprints are public identifiers; the keystores and passwords are secrets.
+- Never put either keystore, its Base64 representation, or passwords in this public repository or the shared APK Google Drive folder.
+
+Do not generate replacement keys for routine releases. Reuse the original distribution keystore and alias for the lifetime of this Android package. If the distribution keystore is lost, do not silently create another one; stop releases and recover from a verified backup.
+
 ```bash
 keytool -list -v -keystore quran-distribution.keystore -alias quranmemorizer
 keytool -list -v -keystore quran-play-upload.keystore -alias quran-play-upload
