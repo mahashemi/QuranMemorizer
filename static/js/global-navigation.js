@@ -60,6 +60,10 @@ function showPicker(mode) {
   if (welcome) welcome.hidden = true;
   if (picker) picker.hidden = false;
   if (pickerTitle) pickerTitle.textContent = mode === 'tamreen' ? 'Choose a Surah to practise' : 'Choose a Surah';
+  const headerTitle = $('#mobHdrSura');
+  const headerSub = $('#mobHdrSub');
+  if (headerTitle) headerTitle.textContent = mode === 'tamreen' ? 'Tamreen' : 'Reading';
+  if (headerSub) headerSub.textContent = mode === 'tamreen' ? 'Choose a Surah to practise' : 'Choose a Surah to read';
   const search = $('#homeSuraSearch');
   if (search) search.focus({ preventScroll: true });
   home.scrollTo({ top: 0, behavior: 'auto' });
@@ -95,6 +99,10 @@ async function openHome() {
   if (home) home.removeAttribute('aria-hidden');
   if (welcome) welcome.hidden = false;
   if (picker) picker.hidden = true;
+  const headerTitle = $('#mobHdrSura');
+  const headerSub = $('#mobHdrSub');
+  if (headerTitle) headerTitle.textContent = 'Qur’an Memorizer';
+  if (headerSub) headerSub.textContent = 'Read · Practise · Memorise';
   home.scrollTo({ top: 0, behavior: 'auto' });
 }
 function openLibrary(domain) {
