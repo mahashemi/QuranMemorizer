@@ -23,7 +23,7 @@
     --persian-font-size: 16px;
     --persian: 'Vazirmatn','Noto Naskh Arabic','Amiri',serif;
     --safe-top: env(safe-area-inset-top, 0px);
-    --safe-bottom: env(safe-area-inset-bottom, 0px);\n    --global-header-height: calc(58px + var(--safe-top));
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   html, body { height:100%; margin:0; overflow:hidden; }
