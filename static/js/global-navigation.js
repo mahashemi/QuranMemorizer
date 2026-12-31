@@ -129,7 +129,7 @@ function handleNavigationClick(event) {
   if (action === 'home') { openHome(); return; }
   if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
-  if (action === 'collections') { setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
+  if (action === 'collections') { closeNavigation(); setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
   if (action === 'settings') openSettings();
 }
 drawer.addEventListener('click', handleNavigationClick);
@@ -159,6 +159,8 @@ window.addEventListener('hashchange', () => {
   if (/^#\/(?:dua|duas)\b/i.test(location.hash)) setMode('duas');
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) setMode('ziyarats');
   else if (location.hash === '#/collections') setMode('collections');
+  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) setMode('reading');
+  else if (!location.hash) setMode('home');
 });
 
 let initialMode = 'home';
