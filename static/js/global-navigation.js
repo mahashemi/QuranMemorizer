@@ -132,18 +132,19 @@ function handleNavigationClick(event) {
   if (action === 'home') { openHome(); return; }
   if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
-  if (action === 'hadith') { openHome().then(() => $('#dailyHadithCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
   if (action === 'collections') { setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
   if (action === 'settings') openSettings();
 }
 drawer.addEventListener('click', handleNavigationClick);
 $('#desktopPrimaryNav')?.addEventListener('click', handleNavigationClick);
-$('#desktopSubnav')?.addEventListener('click', handleNavigationClick);
 document.addEventListener('click', event => {
   const modeButton = event.target.closest('[data-open-mode]');
-  if (!modeButton || modeButton.disabled) return;
-  const mode = modeButton.dataset.openMode;
-  if (mode === 'reading') openLearningMode('reading');
+  if (modeButton && !modeButton.disabled && modeButton.dataset.openMode === 'reading') {
+    openLearningMode('reading');
+    return;
+  }
+  const domainButton = event.target.closest('[data-open-domain]');
+  if (domainButton) openLibrary(domainButton.dataset.openDomain);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && drawer.classList.contains('open')) {
