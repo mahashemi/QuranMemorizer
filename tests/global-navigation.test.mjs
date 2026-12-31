@@ -25,7 +25,7 @@ test('the three learning modes are represented distinctly on the homepage', () =
 });
 
 test('global navigation exposes existing libraries and labels unfinished destinations', () => {
-  for (const action of ['home', 'reading', 'tamreen', 'duas', 'ziyarats', 'hadith', 'settings']) {
+  for (const action of ['home', 'quran', 'tamreen', 'duas', 'ziyarats', 'hadith', 'settings']) {
     assert.ok(html.includes('data-nav-action="' + action + '"'));
   }
   assert.match(html, /data-nav-action="duas"/);
@@ -36,11 +36,11 @@ test('global navigation exposes existing libraries and labels unfinished destina
   assert.match(html, /My Recordings[\s\S]*?Planned/);
 });
 
-test('Tamreen entry resumes Qur’an or opens a Surah picker and displays practice guidance', () => {
+test('Tamreen entry resumes Qur’an or opens a Surah picker without a redundant guidance banner', () => {
   assert.match(navigation, /async function openLearningMode\(mode\)/);
   assert.match(navigation, /api\.resumeQuran\(\)/);
   assert.match(navigation, /Choose a Surah to practise/);
-  assert.match(html, /id="tamreenPracticeBanner"/);
+  assert.doesNotMatch(html, /tamreenPracticeBanner/);
   assert.match(navigation, /body\.classList\.toggle\('tamreen-mode'/);
 });
 

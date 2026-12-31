@@ -11,7 +11,6 @@ const home = $('#homePage');
 const welcome = $('#homeWelcome');
 const picker = $('#homeSuraPicker');
 const pickerTitle = $('#homeSuraPickerTitle');
-const banner = $('#tamreenPracticeBanner');
 if (!drawer || !backdrop || !trigger || !home) return;
 
 let returnFocus = null;
@@ -22,7 +21,6 @@ function setMode(mode) {
   const learningMode = library ? 'reading' : mode;
   body.dataset.learningMode = learningMode;
   body.classList.toggle('tamreen-mode', learningMode === 'tamreen');
-  if (banner) banner.hidden = learningMode !== 'tamreen';
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
   drawer.querySelectorAll('[data-nav-action]').forEach(button => {
     const active = button.dataset.navAction === mode;
