@@ -17,16 +17,19 @@ let returnFocus = null;
 const reader = () => window.QuranMemorizerReader;
 
 function setMode(mode) {
-  const library = mode === 'duas' || mode === 'ziyarats';
-  const learningMode = library ? 'reading' : mode;
+  const normalized = mode === 'quran' ? 'reading' : mode;
+  const learningMode = normalized === 'duas' || normalized === 'ziyarats' ? 'reading' : normalized;
   body.dataset.learningMode = learningMode;
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
+  const activeAction = normalized === 'reading' ? 'quran' : normalized;
   document.querySelectorAll('[data-nav-action]').forEach(button => {
-    const action = button.dataset.navAction;
-    const active = action === mode || (mode === 'reading' && action === 'quran');
-    button.classList.toggle('active', active);
-    if (active) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
+    const active = button.dataset.navAction === activeAction;
+    button.classList.remove('active');
+    button.removeAttribute('aria-current');
+    if (active) {
+      button.classList.add('active');
+      button.setAttribute('aria-current', 'page');
+    }
   });
 }
 function closeNavigation() {
