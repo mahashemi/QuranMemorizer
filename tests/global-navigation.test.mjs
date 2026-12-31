@@ -54,3 +54,19 @@ test('validation checks the new navigation script and packaged asset', () => {
   assert.match(workflow, /node --check static\/js\/global-navigation\.js/);
   assert.match(workflow, /test -f www\/static\/js\/global-navigation\.js/);
 });
+
+test('desktop shell has one brand, horizontal primary navigation and workspace sub-navigation', () => {
+  assert.match(html, /id="desktopPrimaryNav"/);
+  assert.match(html, /id="desktopSubnav"/);
+  assert.match(html, /data-nav-action="reading"/);
+  assert.match(html, /data-nav-action="collections"/);
+  assert.match(styles, /\.desktop-primary-nav/);
+  assert.match(styles, /\.desktop-subnav/);
+  assert.match(navigation, /\$\('desktopPrimaryNav'\)\?\.addEventListener/);
+  assert.match(navigation, /\$\('desktopSubnav'\)\?\.addEventListener/);
+});
+test('navigation drawer and reader sidebar no longer repeat the application brand', () => {
+  assert.doesNotMatch(html, /global-nav-brand/);
+  assert.doesNotMatch(html, /brand-title.*Qur’an Memorizer/);
+  assert.match(html, /Browse Qur’an/);
+});
