@@ -83,3 +83,10 @@ test('collections route handler leaves Dua and Ziyarat sidebar ownership to the 
   assert.ok(moduleSource.includes('if (/^#\\/(?:dua|duas|ziyarat|ziyarats)(?:\\/|$)/i.test'));
   assert.match(moduleSource, /restoreQuranSidebar\(\);/);
 });
+
+
+test('collection playback stays on the cards and marks the passage currently playing', () => {
+  assert.match(moduleSource, /presentation:'collections',onPosition:position=>renderPage\(position\.index,c\.id\)/);
+  assert.match(moduleSource, /data-playlist-index=/);
+  assert.match(moduleSource, /class="'\+\(c\.id===playbackCollectionId&&index===playbackIndex\?'is-playing':''\)\+'/);
+});
