@@ -53,26 +53,9 @@ const topbar = $('.topbar');
 const home = $('#homePage');
 if (!reader || !topbar) return;
 
-const nav = document.createElement('nav');
-nav.className = 'reading-domain-nav';
-nav.setAttribute('aria-label', 'Reading mode');
-nav.innerHTML =
-  '<button type="button" data-domain="quran">Qur’an</button>' +
-  '<button type="button" data-domain="duas">Duas</button>' +
-  '<button type="button" data-domain="ziyarats">Ziyarat</button>';
-const spacer = $('.spacer', topbar);
-topbar.insertBefore(nav, spacer || null);
-const mobileNav = $('.mobile-domain-nav');
-const domainNavs = [nav, mobileNav].filter(Boolean);
-
 function setDomain(domain) {
   document.body.classList.toggle('collection-active', domain !== 'quran');
   document.body.dataset.readingMode = domain;
-  domainNavs.forEach(container => container.querySelectorAll('button').forEach(button => {
-    const selected = button.dataset.domain === domain;
-    button.classList.toggle('active', selected);
-    button.setAttribute('aria-pressed', String(selected));
-  }));
   const domainTitle = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
   // In catalogue view the mobile header must identify the active library,
   // rather than retaining the title of the last Quran Surah.
@@ -287,20 +270,6 @@ async function handleRoute() {
   }
   await openText(route.collection, route.id, route.section, route.legacy);
 }
-domainNavs.forEach(container => container.addEventListener('click', async event => {
-  const button = event.target.closest('[data-domain]');
-  if (!button) return;
-  const domain = button.dataset.domain;
-  if (domain === 'quran') {
-    const token = ++requestToken;
-    await window.QuranMemorizerReader.exitCollection();
-    if (token !== requestToken) return;
-    setDomain('quran');
-    return;
-  }
-  const next = rememberedCollectionRoute(domain) || '#/' + domain;
-  if (location.hash !== next) location.hash = next;
-}));
 document.addEventListener('click', async event => {
   const searchResult = event.target.closest('[data-global-search-result]');
   if (searchResult) {
