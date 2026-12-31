@@ -107,3 +107,9 @@ test('leaving My Collections restores the real Qur’an Surah and Ayah sidebar e
   assert.match(navigation, /await api\.restoreSidebar\?\.\(\)/);
   assert.match(navigation, /await api\?\.restoreSidebar\?\.\(\)/);
 });
+
+
+test('collection route takes precedence over the shared reader-active shell on startup', () => {
+  assert.match(navigation, /if \(location\.hash === '#\/collections'\) initialMode = 'collections';[\s\S]*?else if \(body\.classList\.contains\('reader-active'\)\) initialMode = 'reading'/);
+  assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
+});
