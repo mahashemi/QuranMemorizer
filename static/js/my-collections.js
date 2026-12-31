@@ -133,12 +133,19 @@ function renderPage() {
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
   reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
-    const items=c.items.map(x=>'<li><span>Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</span><button type="button" data-open-saved="'+esc(c.id)+'" data-surah="'+x.surah+'" data-ayah="'+x.startAyah+'">Open</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>').join('');
+    const items=c.items.map((x,index)=>'<li draggable="true" data-sort-collection="'+esc(c.id)+'" data-sort-index="'+index+'"><span class="my-collection-drag-handle" aria-hidden="true">⠿</span><span>Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</span><button type="button" data-move-saved="up" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move-saved="down" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage down" '+(index===c.items.length-1?'disabled':'')+'>↓</button><button type="button" data-open-saved="'+esc(c.id)+'" data-surah="'+x.surah+'" data-ayah="'+x.startAyah+'">Open</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>').join('');
     return '<article class="my-collection-card" data-collection-card="'+esc(c.id)+'"><header><div><h2>'+esc(c.name)+'</h2><span>'+c.items.length+' saved '+(c.items.length===1?'passage':'passages')+'</span></div><div><button type="button" data-rename-collection="'+esc(c.id)+'">Rename</button>'+(c.id==='favourites'?'':'<button type="button" data-delete-collection="'+esc(c.id)+'">Delete</button>')+'</div></header>'+(items?'<ul>'+items+'</ul>':'<p class="my-collection-empty">Your saved passages will appear here.</p>')+'</article>';
   }).join('')+'</div><button type="button" class="my-collections-back" id="backFromCollections">Back to Home</button></section>';
   $('#createCollectionPage').onclick=()=>createCollection();
   $('#backFromCollections').onclick=()=>{location.hash='';};
   reader.onclick=handlePageClick;
+  let dragged=null;
+  reader.querySelectorAll('[data-sort-collection]').forEach(item=>{
+    item.addEventListener('dragstart',()=>{dragged=item;item.classList.add('is-dragging');});
+    item.addEventListener('dragend',()=>{item.classList.remove('is-dragging');dragged=null;});
+    item.addEventListener('dragover',e=>{if(dragged&&dragged.dataset.sortCollection===item.dataset.sortCollection)e.preventDefault();});
+    item.addEventListener('drop',e=>{e.preventDefault();if(!dragged||dragged===item||dragged.dataset.sortCollection!==item.dataset.sortCollection)return;const c=data.collections.find(x=>x.id===item.dataset.sortCollection);if(!c)return;const from=Number(dragged.dataset.sortIndex),to=Number(item.dataset.sortIndex),[entry]=c.items.splice(from,1);c.items.splice(to,0,entry);c.updatedAt=Date.now();persist();renderPage();});
+  });
   reader.scrollTop=0;
 }
 function createCollection() {
@@ -148,6 +155,8 @@ function createCollection() {
   data.collections.push({id:id(),name:clean,createdAt:Date.now(),updatedAt:Date.now(),items:[]});persist();renderPage();
 }
 function handlePageClick(e) {
+  const move=e.target.closest('[data-move-saved]');
+  if(move){const c=data.collections.find(x=>x.id===move.dataset.collection),index=Number(move.dataset.index),next=index+(move.dataset.moveSaved==='up'?-1:1);if(c&&next>=0&&next<c.items.length){[c.items[index],c.items[next]]=[c.items[next],c.items[index]];c.updatedAt=Date.now();persist();renderPage();}return;}
   const open=e.target.closest('[data-open-saved]');
   if(open){const api=window.QuranMemorizerReader;if(api&&api.openSurah){api.openSurah(Number(open.dataset.surah),Number(open.dataset.ayah));}return;}
   const remove=e.target.closest('[data-remove-saved]');
