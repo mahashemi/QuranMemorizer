@@ -38,3 +38,9 @@ test('All primary content surfaces preserve vertical touch scrolling', () => {
   assert.match(block,/touch-action:\s*pan-y/);
   assert.match(block,/overflow-y:\s*auto/);
 });
+
+test('Reader decoration cannot retrigger its own observer indefinitely', () => {
+  assert.doesNotMatch(moduleSource, /tools\.innerHTML\s*!==\s*markup/);
+  assert.match(moduleSource, /new MutationObserver\(decorateReader\)\.observe\(reader,\{childList:true\}\)/);
+  assert.match(moduleSource, /dataset\.favouriteAyah/);
+});
