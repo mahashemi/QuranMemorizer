@@ -14,10 +14,10 @@ test('reciter selection is available in Settings, not duplicated in the reader t
   assert.doesNotMatch(app, /el\.reciterSelect|el\.reciterSub/);
 });
 
-test('the reader sidebar uses a contextual browse heading without duplicating the application brand', () => {
-  assert.match(html, /class="sidebar-context"/);
-  assert.match(html, /Browse Qur’an/);
-  assert.match(html, /Surahs and Ayahs/);
+test('the reader sidebar has no fixed Qur’an-only heading when switching libraries', () => {
+  assert.doesNotMatch(html, /class="sidebar-context"/);
+  assert.doesNotMatch(html, /Browse Qur’an/);
+  assert.doesNotMatch(html, /Surahs and Ayahs/);
   assert.doesNotMatch(collections, /title\.textContent = domainTitle/);
 });
 
