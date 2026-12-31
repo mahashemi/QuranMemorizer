@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+const collections = readFileSync(new URL('../static/js/my-collections.js', import.meta.url), 'utf8');
+const android = readFileSync(new URL('../scripts/prepare-android.mjs', import.meta.url), 'utf8');
+const artwork = readFileSync(new URL('../static/images/quran-player-artwork.svg', import.meta.url), 'utf8');
+
+test('A saved collection opens as an ordered playlist rather than a single Surah', () => {
+  assert.match(collections, /data-play-collection/);
+  assert.match(collections, /data-play-saved/);
+  assert.match(collections, /api\.openPlaylist\(\{id:c\.id,name:c\.name,items:c\.items,startIndex:/);
+  assert.match(app, /openPlaylist: playlist => openQuranPlaylist\(playlist\)/);
+  assert.match(app, /activePlaylist = \{ id: String\(playlist\.id/);
+});
+
+test('Collection playback advances through Ayah ranges and across Surah boundaries', () => {
+  assert.match(app, /async function advancePlaylist\(manual\)/);
+  assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
+  assert.match(app, /playPlaylistPosition\(activePlaylistIndex \+ 1, null, true\)/);
+  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false \}\)/);
+  assert.match(app, /async function retreatPlaylist\(\)/);
+  assert.match(app, /playPlaylistPosition\(activePlaylistIndex - 1, previous\.endAyah, true\)/);
+});
+
+test('Playlist transport is wired to the app player and Media Session actions', () => {
+  assert.match(app, /if \(activePlaylist\) \{ advancePlaylist\(true\); return; \}/);
+  assert.match(app, /if \(activePlaylist\) \{ retreatPlaylist\(\); return; \}/);
+  assert.match(app, /setActionHandler\('nexttrack'/);
+  assert.match(app, /setActionHandler\('previoustrack'/);
+  assert.match(app, /setActionHandler\('play'/);
+  assert.match(app, /setActionHandler\('pause'/);
+});
+
+test('Media metadata follows the active Ayah and selected reciter and includes artwork', () => {
+  assert.match(app, /navigator\.mediaSession\.metadata = new MediaMetadata/);
+  assert.match(app, /artist,/);
+  assert.match(app, /album,/);
+  assert.match(app, /sizes: '512x512'/);
+  assert.match(app, /quran-player-artwork\.svg/);
+  assert.match(artwork, /viewBox="0 0 512 512"/);
+  assert.match(artwork, /#071f18/);
+});
+
+test('Android notification and lock-screen metadata expose the same collection artwork and controls', () => {
+  assert.match(android, /updateMediaMetadata\(String title, String artist, boolean playing, String album\)/);
+  assert.match(android, /putBitmap\(MediaMetadata\.METADATA_KEY_ART, getArtworkBitmap\(\)\)/);
+  assert.match(android, /setLargeIcon\(getArtworkBitmap\(\)\)/);
+  assert.match(android, /setSubText\(album\)/);
+  assert.match(android, /ACTION_SKIP_TO_NEXT/);
+  assert.match(android, /ACTION_SKIP_TO_PREVIOUS/);
+});
