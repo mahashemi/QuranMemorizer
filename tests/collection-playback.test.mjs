@@ -19,7 +19,7 @@ test('Collection playback advances through Ayah ranges and across Surah boundari
   assert.match(app, /async function advancePlaylist\(\)/);
   assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
   assert.match(app, /playPlaylistPosition\(activePlaylistIndex \+ 1, null, true\)/);
-  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false \}\)/);
+  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false, playlistNavigation: true \}\)/);
   assert.match(app, /async function retreatPlaylist\(\)/);
   assert.match(app, /playPlaylistPosition\(activePlaylistIndex - 1, previous\.endAyah, true\)/);
 });
