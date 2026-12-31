@@ -11,7 +11,6 @@ const home = $('#homePage');
 const welcome = $('#homeWelcome');
 const picker = $('#homeSuraPicker');
 const pickerTitle = $('#homeSuraPickerTitle');
-const banner = $('#tamreenPracticeBanner');
 if (!drawer || !backdrop || !trigger || !home) return;
 
 let returnFocus = null;
@@ -21,8 +20,6 @@ function setMode(mode) {
   const library = mode === 'duas' || mode === 'ziyarats';
   const learningMode = library ? 'reading' : mode;
   body.dataset.learningMode = learningMode;
-  body.classList.toggle('tamreen-mode', learningMode === 'tamreen');
-  if (banner) banner.hidden = learningMode !== 'tamreen';
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
   drawer.querySelectorAll('[data-nav-action]').forEach(button => {
     const active = button.dataset.navAction === mode;
@@ -59,11 +56,11 @@ function showPicker(mode) {
   if (home) home.removeAttribute('aria-hidden');
   if (welcome) welcome.hidden = true;
   if (picker) picker.hidden = false;
-  if (pickerTitle) pickerTitle.textContent = mode === 'tamreen' ? 'Choose a Surah to practise' : 'Choose a Surah';
+  if (pickerTitle) pickerTitle.textContent = 'Choose a Surah';
   const headerTitle = $('#mobHdrSura');
   const headerSub = $('#mobHdrSub');
-  if (headerTitle) headerTitle.textContent = mode === 'tamreen' ? 'Tamreen' : 'Reading';
-  if (headerSub) headerSub.textContent = mode === 'tamreen' ? 'Choose a Surah to practise' : 'Choose a Surah to read';
+  if (headerTitle) headerTitle.textContent = 'Qur’an';
+  if (headerSub) headerSub.textContent = 'Choose a Surah to read';
   const search = $('#homeSuraSearch');
   if (search) search.focus({ preventScroll: true });
   home.scrollTo({ top: 0, behavior: 'auto' });
@@ -132,7 +129,7 @@ drawer.addEventListener('click', event => {
   if (!button || button.disabled) return;
   const action = button.dataset.navAction;
   if (action === 'home') { openHome(); return; }
-  if (action === 'reading' || action === 'tamreen') { openLearningMode(action); return; }
+  if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
   if (action === 'hadith') { openHome().then(() => $('#dailyHadithCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
   if (action === 'settings') openSettings();
@@ -141,7 +138,7 @@ document.addEventListener('click', event => {
   const modeButton = event.target.closest('[data-open-mode]');
   if (!modeButton || modeButton.disabled) return;
   const mode = modeButton.dataset.openMode;
-  if (mode === 'reading' || mode === 'tamreen') openLearningMode(mode);
+  if (mode === 'reading') openLearningMode('reading');
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && drawer.classList.contains('open')) {
@@ -163,10 +160,10 @@ window.addEventListener('hashchange', () => {
 let initialMode = 'home';
 try {
   const savedMode = localStorage.getItem('quranPlayer.learningMode.v1');
-  if (body.classList.contains('reader-active')) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
+  if (body.classList.contains('reader-active')) initialMode = 'reading';
   else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
-  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
+  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = 'reading';
 } catch (_) {}
 drawer.inert = true;
 setMode(initialMode);

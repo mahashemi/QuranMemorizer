@@ -16,16 +16,16 @@ test('the application-wide header and navigation are present on the home and rea
   assert.match(styles, /\.global-nav-drawer/);
 });
 
-test('the three learning modes are represented distinctly on the homepage', () => {
+test('Qur’an is the single reading destination and Hifz & Revision remains a separate future destination', () => {
   assert.match(html, /data-open-mode="reading"/);
-  assert.match(html, /data-open-mode="tamreen"/);
+  assert.doesNotMatch(html, /data-open-mode="tamreen"/);
   assert.match(html, /data-open-mode="hifz"/);
   assert.match(html, /<button[^>]*disabled[^>]*data-open-mode="hifz"/);
   assert.match(html, /Coming later/);
 });
 
 test('global navigation exposes existing libraries and labels unfinished destinations', () => {
-  for (const action of ['home', 'reading', 'tamreen', 'duas', 'ziyarats', 'hadith', 'settings']) {
+  for (const action of ['home', 'quran', 'duas', 'ziyarats', 'hadith', 'settings']) {
     assert.ok(html.includes('data-nav-action="' + action + '"'));
   }
   assert.match(html, /data-nav-action="duas"/);
@@ -36,12 +36,12 @@ test('global navigation exposes existing libraries and labels unfinished destina
   assert.match(html, /My Recordings[\s\S]*?Planned/);
 });
 
-test('Tamreen entry resumes Qur’an or opens a Surah picker and displays practice guidance', () => {
+test('Qur’an entry resumes reading or opens a Surah picker; practice is not a separate destination', () => {
   assert.match(navigation, /async function openLearningMode\(mode\)/);
   assert.match(navigation, /api\.resumeQuran\(\)/);
-  assert.match(navigation, /Choose a Surah to practise/);
-  assert.match(html, /id="tamreenPracticeBanner"/);
-  assert.match(navigation, /body\.classList\.toggle\('tamreen-mode'/);
+  assert.doesNotMatch(html, /tamreenPracticeBanner/);
+  assert.doesNotMatch(navigation, /tamreen-mode/);
+  assert.doesNotMatch(navigation, /action === 'tamreen'/);
 });
 
 test('Android safe-area height is reserved above the application and home content', () => {
