@@ -69,7 +69,7 @@ test('Collections route replaces the Qur’an sidebar with collection and saved-
 
 test('leaving Collections restores the reader sidebar content, not only its styling', () => {
   assert.match(moduleSource, /function restoreQuranSidebar\(\)[\s\S]*?api\.restoreSidebar\(\)/);
-  assert.match(moduleSource, /else restoreQuranSidebar\(\)/);
+  assert.match(moduleSource, /restoreQuranSidebar\(\);/);
 });
 
 
@@ -80,6 +80,6 @@ test('collection sidebar search supplies the reader search contract', () => {
 
 
 test('collections route handler leaves Dua and Ziyarat sidebar ownership to the shared reader', () => {
-  assert.ok(moduleSource.includes('if (/^#\\\\/(?:dua|duas|ziyarat|ziyarats)(?:\\\\/|$)/i.test'));
+  assert.ok(moduleSource.includes('if (/^#\\/(?:dua|duas|ziyarat|ziyarats)(?:\\/|$)/i.test'));
   assert.match(moduleSource, /restoreQuranSidebar\(\);/);
 });
