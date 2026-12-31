@@ -2176,6 +2176,11 @@ async function loadSura(num, opts) {
   ayaNavigationRequestId++;
   const s = SURA_BY_NUM[num];
   if (!s) return;
+  if (activePlaylist && !opts.playlistNavigation) {
+    activePlaylist = null;
+    activePlaylistIndex = 0;
+    playlistRepeatCount = 0;
+  }
   const wasCollection = Boolean(state.activeCollection);
   if (isCollectionReading()) stopAll();
   try {
@@ -2491,7 +2496,8 @@ async function playPlaylistPosition(index, aya, shouldPlay) {
   activePlaylistIndex = index;
   const target = Math.max(item.startAyah, Math.min(item.endAyah, Number(aya) || item.startAyah));
   if (state.sura !== item.surah) {
-    await loadSura(item.surah, { aya: target, play: false });
+    await loadSura(item.surah, { aya: target, play: false, playlistNavigation: true });
+    if (state.sura !== item.surah) return false;
   } else {
     state.aya = target;
     updateAyaUI(true);
@@ -2504,7 +2510,7 @@ async function playPlaylistPosition(index, aya, shouldPlay) {
   return true;
 }
 
-async function advancePlaylist(manual) {
+async function advancePlaylist() {
   if (!activePlaylist || !activePlaylist.items.length) return;
   const item = activePlaylist.items[activePlaylistIndex];
   if (item && state.aya < item.endAyah) {
