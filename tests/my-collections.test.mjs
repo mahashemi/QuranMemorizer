@@ -29,6 +29,8 @@ test('My Collections is reachable from global navigation and loaded by the app',
   assert.match(html, /static\/js\/my-collections\.js/);
   assert.match(html, /data-nav-action="collections"/);
   assert.match(navigation, /action === 'collections'/);
+  assert.doesNotMatch(html, /data-nav-action="tamreen"/);
+  assert.match(html, /data-nav-action="quran"/);
 });
 test('All primary content surfaces preserve vertical touch scrolling', () => {
   const block=styles.slice(styles.lastIndexOf('/* Cross-platform vertical scrolling contract'));
