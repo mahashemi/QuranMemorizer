@@ -60,11 +60,11 @@ test('desktop shell has one brand, horizontal primary navigation and workspace s
   assert.match(html, /id="desktopSubnav"/);
   assert.match(html, /data-nav-action="reading"/);
   assert.match(html, /data-nav-action="collections"/);
-  assert.match(styles, /\.desktop-primary-nav/);
+  assert.match(theme, /\.desktop-primary-nav/);
   assert.match(theme, /body \{ --global-header-height: 112px; \}/);
-  assert.match(styles, /\.desktop-subnav/);
-  assert.match(navigation, /\$\('desktopPrimaryNav'\)\?\.addEventListener/);
-  assert.match(navigation, /\$\('desktopSubnav'\)\?\.addEventListener/);
+  assert.match(theme, /\.desktop-subnav/);
+  assert.match(navigation, /\$\('#desktopPrimaryNav'\)\?\.addEventListener/);
+  assert.match(navigation, /\$\('#desktopSubnav'\)\?\.addEventListener/);
 });
 test('navigation drawer and reader sidebar no longer repeat the application brand', () => {
   assert.doesNotMatch(html, /global-nav-brand/);
