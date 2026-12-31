@@ -146,7 +146,11 @@ function renderCollectionsSidebar() {
   if(tabs)tabs.onclick=e=>{const tab=e.target.closest('[data-tab]');if(!tab)return;body.dataset.tab=tab.dataset.tab;tabs.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===tab));};
 }
 let selectedCollectionId='favourites';
-function restoreQuranSidebar() { $('#sidebar')?.classList.remove('my-collections-sidebar'); }
+function restoreQuranSidebar() {
+  const api = window.QuranMemorizerReader;
+  if (api && typeof api.restoreSidebar === 'function') api.restoreSidebar();
+  else $('#sidebar')?.classList.remove('my-collections-sidebar');
+}
 function renderPage() {
   const reader=$('#reader'),home=$('#homePage'); if(!reader)return;
   document.body.classList.add('reader-active','my-collections-active');
