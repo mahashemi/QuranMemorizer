@@ -10,7 +10,7 @@ const artwork = readFileSync(new URL('../static/images/quran-player-artwork.svg'
 test('A saved collection opens as an ordered playlist rather than a single Surah', () => {
   assert.match(collections, /data-play-collection/);
   assert.match(collections, /data-play-saved/);
-  assert.match(collections, /api\.openPlaylist\(\{id:c\.id,name:c\.name,items:c\.items,startIndex:/);
+  assert.match(collections, /api\.openPlaylist\(\{id:c\.id,name:c\.name,items:c\.items,repeat:Boolean\(c\.repeat\),startIndex:/);
   assert.match(app, /openPlaylist: playlist => openQuranPlaylist\(playlist\)/);
   assert.match(app, /activePlaylist = \{ id: String\(playlist\.id/);
 });
