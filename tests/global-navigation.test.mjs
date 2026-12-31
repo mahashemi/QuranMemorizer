@@ -99,3 +99,11 @@ test('navigation selection clears every previous destination before marking the 
   assert.match(navigation, /button\.removeAttribute\('aria-current'\)/);
   assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
 });
+
+
+test('leaving My Collections restores the real Qur’an Surah and Ayah sidebar even when navigation replaces the hash', () => {
+  const app = appSourceForSettings();
+  assert.match(app, /async restoreSidebar\(\)[\s\S]*?buildSidebar\(\);[\s\S]*?renderAyaList\(state\.sura\);[\s\S]*?markCurrentSura\(\)/);
+  assert.match(navigation, /await api\.restoreSidebar\?\.\(\)/);
+  assert.match(navigation, /await api\?\.restoreSidebar\?\.\(\)/);
+});
