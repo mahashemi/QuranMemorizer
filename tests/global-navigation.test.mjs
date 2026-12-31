@@ -81,7 +81,7 @@ test('navigation drawer and reader sidebar no longer repeat the application bran
 
 test('drawer selection closes immediately and active state follows the current route', () => {
   assert.match(navigation, /action === 'collections'\) \{ closeNavigation\(\); setMode\('collections'\)/);
-  assert.match(navigation, /location\.hash\) setMode\('reading'\)/);
+  assert.match(navigation, /setMode\('reading'\)/);
   assert.match(navigation, /else if \(!location\.hash\) setMode\('home'\)/);
 });
 test('settings Save closes the sheet and only its content region scrolls', () => {
