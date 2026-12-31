@@ -80,6 +80,6 @@ test('collection sidebar search supplies the reader search contract', () => {
 
 
 test('collections route handler leaves Dua and Ziyarat sidebar ownership to the shared reader', () => {
-  assert.match(moduleSource, /if \(\/\^#\\\/\(\?:dua\|duas\|ziyarat\|ziyarats\)/);
+  assert.ok(moduleSource.includes('if (/^#\\\\/(?:dua|duas|ziyarat|ziyarats)(?:\\\\/|$)/i.test'));
   assert.match(moduleSource, /restoreQuranSidebar\(\);/);
 });
