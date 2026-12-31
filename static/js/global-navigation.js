@@ -170,10 +170,12 @@ window.addEventListener('hashchange', () => {
 let initialMode = 'home';
 try {
   const savedMode = localStorage.getItem('quranPlayer.learningMode.v1');
-  if (body.classList.contains('reader-active')) initialMode = 'reading';
-  else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
-  else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
+  // The explicit route is authoritative; reader-active is a shared shell class.
+  if (location.hash === '#/collections') initialMode = 'collections';
+  else if (/^#\/(?:dua|duas)(?:\/|$)/i.test(location.hash)) initialMode = 'duas';
+  else if (/^#\/(?:ziyarat|ziyarats)(?:\/|$)/i.test(location.hash)) initialMode = 'ziyarats';
   else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = 'reading';
+  else if (body.classList.contains('reader-active')) initialMode = 'reading';
 } catch (_) {}
 drawer.inert = true;
 setMode(initialMode);
