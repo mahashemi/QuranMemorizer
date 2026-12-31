@@ -2101,3 +2101,11 @@ body.reader-active .reader {
   }
   .sheet-done { flex: 0 0 auto; margin-top: 10px; }
 }
+
+/* My Collections contextual reader sidebar */
+.my-collections-sidebar .drawer-tabs { display: flex; }
+.my-collections-sidebar .collection-sidebar-choice,
+.my-collections-sidebar .collection-sidebar-item { width: 100%; text-align: left; cursor: pointer; }
+.my-collections-sidebar .collection-sidebar-choice.current { background: var(--panel-2); color: var(--accent); outline: 1px solid var(--accent-border); }
+.my-collections-sidebar .collection-sidebar-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border); background:transparent; color:var(--text); }
+.my-collections-sidebar .collection-sidebar-item small { color:var(--muted); }
