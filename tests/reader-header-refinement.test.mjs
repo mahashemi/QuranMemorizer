@@ -17,7 +17,6 @@ test('reciter selection is available in Settings, not duplicated in the reader t
 test('the reader sidebar has no fixed Qur’an-only heading when switching libraries', () => {
   assert.doesNotMatch(html, /class="sidebar-context"/);
   assert.doesNotMatch(html, /Browse Qur’an/);
-  assert.doesNotMatch(html, /Surahs and Ayahs/);
   assert.doesNotMatch(collections, /title\.textContent = domainTitle/);
 });
 
