@@ -2507,7 +2507,7 @@ async function playPlaylistPosition(index, aya, shouldPlay) {
 async function advancePlaylist(manual) {
   if (!activePlaylist || !activePlaylist.items.length) return;
   const item = activePlaylist.items[activePlaylistIndex];
-  if (!manual && item && state.aya < item.endAyah) {
+  if (item && state.aya < item.endAyah) {
     goToAya(state.aya + 1, { play: true, opening: false });
     return;
   }
@@ -2553,11 +2553,12 @@ async function openQuranPlaylist(playlist) {
   });
   if (!items.length) { toast('This collection has no playable Ayah ranges.'); return false; }
   stopAll();
+  const startIndex = Math.max(0, Math.min(items.length - 1, Number(playlist.startIndex) || 0));
   activePlaylist = { id: String(playlist.id || ''), name: String(playlist.name || 'My Collection'), items, repeat: Boolean(playlist.repeat) };
-  activePlaylistIndex = 0;
+  activePlaylistIndex = startIndex;
   playlistRepeatCount = 0;
   activateReaderView();
-  await playPlaylistPosition(0, items[0].startAyah, false);
+  await playPlaylistPosition(startIndex, Number(playlist.startAyah) || items[startIndex].startAyah, false);
   toast('Ready to play ' + activePlaylist.name + ' · ' + items.length + ' saved passage(s).');
   return true;
 }
@@ -3215,6 +3216,15 @@ function bindEvents() {
   window.addEventListener('resize', syncViewport);
   window.addEventListener('orientationchange', () => setTimeout(syncViewport, 120));
   window.addEventListener('hashchange', handleQuranHashChange);
+  if (navigator.mediaSession && typeof navigator.mediaSession.setActionHandler === 'function') {
+    try {
+      navigator.mediaSession.setActionHandler('play', () => { if (audio.paused) el.btnPlay.click(); });
+      navigator.mediaSession.setActionHandler('pause', () => { if (!audio.paused) el.btnPlay.click(); });
+      navigator.mediaSession.setActionHandler('nexttrack', () => el.btnNext.click());
+      navigator.mediaSession.setActionHandler('previoustrack', () => el.btnPrev.click());
+      navigator.mediaSession.setActionHandler('stop', () => el.btnStop.click());
+    } catch (error) { console.warn('Some media-session actions are unavailable.', error); }
+  }
 }
 
 function setReciter(id) {
