@@ -323,7 +323,7 @@ body:not(.reader-active) .home-footer-ornament { color: #e8cb87; }
     repeating-linear-gradient(45deg, rgba(224,196,127,.012) 0 1px, transparent 1px 20px),
     linear-gradient(180deg,#0a211a,#081a15);
 }
-.collection-page { width: min(100%, 1320px); }
+.collection-page, .collection-reading { width: min(100%, 1320px); }
 .collection-heading, .collection-reading-heading {
   position: relative;
   border: 1px solid rgba(224,196,127,.24);
