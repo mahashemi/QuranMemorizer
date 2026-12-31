@@ -51,3 +51,9 @@ test('Add to collection is an icon-only control with an accessible name', () => 
   assert.doesNotMatch(moduleSource, /<span>Add to collection<\/span>/);
   assert.match(moduleSource, /add\.setAttribute\('aria-label',label\)/);
 });
+
+test('each saved passage has an individual Play control that queues only that passage', () => {
+  assert.match(moduleSource, /data-play-saved-one/);
+  assert.match(moduleSource, /items:\[item\],repeat:false,startIndex:0/);
+  assert.match(moduleSource, /aria-label="Play only this saved passage"/);
+});
