@@ -2109,3 +2109,7 @@ body.reader-active .reader {
 .my-collections-sidebar .collection-sidebar-choice.current { background: var(--panel-2); color: var(--accent); outline: 1px solid var(--accent-border); }
 .my-collections-sidebar .collection-sidebar-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border); background:transparent; color:var(--text); }
 .my-collections-sidebar .collection-sidebar-item small { color:var(--muted); }
+
+/* Keep the currently playing saved passage visible in its collection card. */
+.my-collection-card li.is-playing { border-radius:9px; padding-inline:8px; background:var(--panel-2); box-shadow:inset 3px 0 0 var(--accent); }
+.my-collection-card li.is-playing > span:not(.my-collection-drag-handle) { color:var(--accent); font-weight:700; }
