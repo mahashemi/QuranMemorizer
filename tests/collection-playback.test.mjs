@@ -52,7 +52,7 @@ test('Media metadata follows the active Ayah and selected reciter and includes a
 });
 
 test('Generated Android service includes its own graphics imports for offline artwork', () => {
-  const service = android.match(/const serviceSource = `([\\s\\S]*?)`;/);
+  const service = android.match(/const serviceSource = `([\s\S]*?)`;/);
   assert.ok(service, 'Android playback service template should exist');
   for (const type of ['Bitmap', 'Canvas', 'Color', 'Paint', 'Path', 'RectF']) {
     assert.ok(service[1].includes('import android.graphics.' + type + ';'), type + ' import should be in the service source');
