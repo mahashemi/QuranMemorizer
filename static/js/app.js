@@ -255,10 +255,13 @@ function updateNativeMediaMetadata(playing) {
     const aya = state.playingAya === 0 ? 1 : (state.playingAya || state.aya);
     const unit = isCollectionReading() ? 'Line' : 'Ayah';
     const playlistTitle = activePlaylist && activePlaylist.name;
-    const title = (sura.title || sura.englishName) + ' — ' + unit + ' ' + aya;
-    const artist = currentReciter().name;
+    const readingName = sura.title || sura.englishName;
+    const title = (!isCollectionReading() && sura.arabicName ? sura.arabicName + ' · ' : '') + readingName + ' — ' + unit + ' ' + aya;
+    const artist = isCollectionReading()
+      ? (state.activeCollection === 'ziyarats' ? 'Ziyarat recitation' : 'Dua recitation')
+      : currentReciter().name;
     const artwork = new URL('static/images/quran-player-artwork.svg', document.baseURI).href;
-    const album = playlistTitle || 'The Holy Qur’an';
+    const album = playlistTitle || (isCollectionReading() ? (state.activeCollection === 'ziyarats' ? 'Ziyarat' : 'Duas') : 'The Holy Qur’an');
     const nativePlayback = window.QuranMemorizerNative;
     if (nativePlayback && typeof nativePlayback.updateMediaMetadata === 'function') {
       nativePlayback.updateMediaMetadata(playlistTitle ? playlistTitle + ' · ' + title : title, artist, Boolean(playing), album);
