@@ -20,10 +20,11 @@ test('Collections supports independent named groups and multi-collection members
   assert.match(moduleSource, /data-rename-collection/);
   assert.match(moduleSource, /data-delete-collection/);
 });
-test('Reader offers quick Favourites and add-to-collection controls for Ayat', () => {
-  assert.match(moduleSource, /data-favourite-ayah/);
+test('Reader offers one collection control and defaults new saves to Favourites', () => {
+  assert.doesNotMatch(moduleSource, /data-favourite-ayah/);
   assert.match(moduleSource, /data-add-to-collection/);
-  assert.match(moduleSource, /aria-pressed/);
+  assert.match(moduleSource, /selected\.add\('favourites'\)/);
+  assert.match(moduleSource, /my-collections-trigger/);
 });
 test('My Collections is reachable from global navigation and loaded by the app', () => {
   assert.match(html, /static\/js\/my-collections\.js/);
@@ -42,5 +43,5 @@ test('All primary content surfaces preserve vertical touch scrolling', () => {
 test('Reader decoration cannot retrigger its own observer indefinitely', () => {
   assert.doesNotMatch(moduleSource, /tools\.innerHTML\s*!==\s*markup/);
   assert.match(moduleSource, /new MutationObserver\(decorateReader\)\.observe\(reader,\{childList:true\}\)/);
-  assert.match(moduleSource, /dataset\.favouriteAyah/);
+  assert.doesNotMatch(moduleSource, /dataset\.favouriteAyah/);
 });
