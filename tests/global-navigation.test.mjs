@@ -60,7 +60,7 @@ test('the reader uses the global navigation without a duplicate library switcher
   assert.doesNotMatch(theme, /reading-domain-nav|mobile-domain-nav|desktop-subnav/);
   assert.doesNotMatch(navigation, /reading-domain-nav|mobile-domain-nav/);
   assert.match(theme, /body\.reader-active \.reader \{ padding: 10px 26px 45vh; \}/);
-  assert.match(theme, /\.collection-page \{ width: min\(100%, 1320px\); \}/);
+  assert.match(theme, /\.collection-page, \.collection-reading \{ width: min\(100%, 1320px\); \}/);
 });
 
 test('desktop navigation is a single primary row with libraries and collections', () => {
