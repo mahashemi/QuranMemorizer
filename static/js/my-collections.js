@@ -151,14 +151,14 @@ function restoreQuranSidebar() {
   if (api && typeof api.restoreSidebar === 'function') api.restoreSidebar();
   else $('#sidebar')?.classList.remove('my-collections-sidebar');
 }
-function renderPage() {
+function renderPage(playbackIndex, playbackCollectionId) {
   const reader=$('#reader'),home=$('#homePage'); if(!reader)return;
   document.body.classList.add('reader-active','my-collections-active');
   document.body.classList.remove('collection-active','collection-reading');
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
   reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
-    const items=c.items.map((x,index)=>'<li draggable="true" data-sort-collection="'+esc(c.id)+'" data-sort-index="'+index+'"><span class="my-collection-drag-handle" aria-hidden="true">⠿</span><span>Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</span><button type="button" data-play-saved-one="'+esc(c.id)+'" data-index="'+index+'" aria-label="Play only this saved passage">▶ Play</button><button type="button" data-move-saved="up" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move-saved="down" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage down" '+(index===c.items.length-1?'disabled':'')+'>↓</button><button type="button" data-play-saved="'+esc(c.id)+'" data-index="'+index+'">Play from here</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>').join('');
+    const items=c.items.map((x,index)=>'<li draggable="true" data-sort-collection="'+esc(c.id)+'" data-sort-index="'+index+'" data-playlist-index="'+index+'" class="'+(c.id===playbackCollectionId&&index===playbackIndex?'is-playing':'')+'"><span class="my-collection-drag-handle" aria-hidden="true">⠿</span><span>Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</span><button type="button" data-play-saved-one="'+esc(c.id)+'" data-index="'+index+'" aria-label="Play only this saved passage">▶ Play</button><button type="button" data-move-saved="up" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move-saved="down" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage down" '+(index===c.items.length-1?'disabled':'')+'>↓</button><button type="button" data-play-saved="'+esc(c.id)+'" data-index="'+index+'">Play from here</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>').join('');
     return '<article class="my-collection-card" data-collection-card="'+esc(c.id)+'"><header><div><h2>'+esc(c.name)+'</h2><span>'+c.items.length+' saved '+(c.items.length===1?'passage':'passages')+'</span></div><div><button type="button" data-play-collection="'+esc(c.id)+'" '+(c.items.length?'':'disabled')+' aria-label="Play all passages in '+esc(c.name)+'">▶ Play all</button><button type="button" data-repeat-collection="'+esc(c.id)+'" aria-pressed="'+String(Boolean(c.repeat))+'">Repeat '+(c.repeat?'on':'off')+'</button><button type="button" data-rename-collection="'+esc(c.id)+'">Rename</button>'+(c.id==='favourites'?'':'<button type="button" data-delete-collection="'+esc(c.id)+'">Delete</button>')+'</div></header>'+(items?'<ul>'+items+'</ul>':'<p class="my-collection-empty">Your saved passages will appear here.</p>')+'</article>';
   }).join('')+'</div><button type="button" class="my-collections-back" id="backFromCollections">Back to Home</button></section>';
   $('#createCollectionPage').onclick=()=>createCollection();
@@ -172,7 +172,10 @@ function renderPage() {
     item.addEventListener('drop',e=>{e.preventDefault();if(!dragged||dragged===item||dragged.dataset.sortCollection!==item.dataset.sortCollection)return;const c=data.collections.find(x=>x.id===item.dataset.sortCollection);if(!c)return;const from=Number(dragged.dataset.sortIndex),to=Number(item.dataset.sortIndex),[entry]=c.items.splice(from,1);c.items.splice(to,0,entry);c.updatedAt=Date.now();persist();renderPage();});
   });
   renderCollectionsSidebar();
-  reader.scrollTop=0;
+  if (Number.isInteger(playbackIndex) && playbackCollectionId) {
+    const activeCard = reader.querySelector('[data-collection-card="'+CSS.escape(playbackCollectionId)+'"] [data-playlist-index="'+playbackIndex+'"]');
+    if (activeCard) requestAnimationFrame(() => activeCard.scrollIntoView({block:'nearest',behavior:'smooth'}));
+  } else reader.scrollTop=0;
 }
 function createCollection() {
   const name=window.prompt('Name your collection:'); if(!name||!name.trim())return;
@@ -184,11 +187,11 @@ function handlePageClick(e) {
   const repeatCollection=e.target.closest('[data-repeat-collection]');
   if(repeatCollection){const c=data.collections.find(x=>x.id===repeatCollection.dataset.repeatCollection);if(c){c.repeat=!c.repeat;c.updatedAt=Date.now();persist();renderPage();}return;}
   const playOne=e.target.closest('[data-play-saved-one]');
-  if(playOne){const c=data.collections.find(x=>x.id===playOne.dataset.playSavedOne),item=c?.items[Number(playOne.dataset.index)],api=window.QuranMemorizerReader;if(item&&api&&api.openPlaylist){api.openPlaylist({id:c.id+'-item-'+playOne.dataset.index,name:c.name,items:[item],repeat:false,startIndex:0});}return;}
+  if(playOne){const c=data.collections.find(x=>x.id===playOne.dataset.playSavedOne),item=c?.items[Number(playOne.dataset.index)],api=window.QuranMemorizerReader;if(item&&api&&api.openPlaylist){api.openPlaylist({id:c.id+'-item-'+playOne.dataset.index,name:c.name,items:[item],repeat:false,startIndex:0,presentation:'collections',onPosition:position=>renderPage(position.index,c.id)});}return;}
   const playCollection=e.target.closest('[data-play-collection]');
   const playSaved=e.target.closest('[data-play-saved]');
   const playTarget=playCollection||playSaved;
-  if(playTarget){const c=data.collections.find(x=>x.id===playTarget.dataset.playCollection||x.id===playTarget.dataset.playSaved);if(!c||!c.items.length)return;const api=window.QuranMemorizerReader;if(api&&api.openPlaylist){api.openPlaylist({id:c.id,name:c.name,items:c.items,repeat:Boolean(c.repeat),startIndex:playSaved?Number(playSaved.dataset.index):0});}return;}
+  if(playTarget){const c=data.collections.find(x=>x.id===playTarget.dataset.playCollection||x.id===playTarget.dataset.playSaved);if(!c||!c.items.length)return;const api=window.QuranMemorizerReader;if(api&&api.openPlaylist){api.openPlaylist({id:c.id,name:c.name,items:c.items,repeat:Boolean(c.repeat),startIndex:playSaved?Number(playSaved.dataset.index):0,presentation:'collections',onPosition:position=>renderPage(position.index,c.id)});}return;}
   const move=e.target.closest('[data-move-saved]');
   if(move){const c=data.collections.find(x=>x.id===move.dataset.collection),index=Number(move.dataset.index),next=index+(move.dataset.moveSaved==='up'?-1:1);if(c&&next>=0&&next<c.items.length){[c.items[index],c.items[next]]=[c.items[next],c.items[index]];c.updatedAt=Date.now();persist();renderPage();}return;}
   const open=e.target.closest('[data-open-saved]');
