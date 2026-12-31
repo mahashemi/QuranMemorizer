@@ -210,7 +210,11 @@ async function openPage() {
   location.hash='#/collections';
   renderPage();
 }
-function handleRoute() { if(location.hash==='#/collections')renderPage(); else restoreQuranSidebar(); }
+function handleRoute() {
+  if (location.hash === '#/collections') { renderPage(); return; }
+  if (/^#\/(?:dua|duas|ziyarat|ziyarats)(?:\/|$)/i.test(location.hash || '')) return;
+  restoreQuranSidebar();
+}
 document.addEventListener('click',e=>{
   const add=e.target.closest('[data-add-to-collection]');
   if(add){e.preventDefault();e.stopPropagation();const article=add.closest('.aya[data-surah][data-ayah]');if(article)openDialog(article);}
