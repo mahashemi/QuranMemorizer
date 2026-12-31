@@ -15,6 +15,14 @@ test('A saved collection opens as an ordered playlist rather than a single Surah
   assert.match(app, /activePlaylist = \{ id: String\(playlist\.id/);
 });
 
+test('Collections can persist a repeat preference and pass it into playlist playback', () => {
+  assert.match(collections, /repeat:Boolean\(c\.repeat\)/);
+  assert.match(collections, /data-repeat-collection/);
+  assert.match(collections, /repeat:Boolean\(c\.repeat\),startIndex:/);
+  assert.match(app, /repeat: Boolean\(playlist\.repeat\)/);
+  assert.match(app, /if \(activePlaylist\.repeat\)/);
+});
+
 test('Collection playback advances through Ayah ranges and across Surah boundaries', () => {
   assert.match(app, /async function advancePlaylist\(\)/);
   assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
