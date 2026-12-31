@@ -2495,7 +2495,7 @@ async function playPlaylistPosition(index, aya, shouldPlay) {
   if (!item || !SURA_BY_NUM[item.surah]) return false;
   activePlaylistIndex = index;
   const target = Math.max(item.startAyah, Math.min(item.endAyah, Number(aya) || item.startAyah));
-  if (state.sura !== item.surah) {
+  if (state.sura !== item.surah || isCollectionReading()) {
     await loadSura(item.surah, { aya: target, play: false, playlistNavigation: true });
     if (state.sura !== item.surah) return false;
   } else {
