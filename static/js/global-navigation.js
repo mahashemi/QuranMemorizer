@@ -75,7 +75,7 @@ async function openLearningMode(mode) {
   setMode(mode);
   if (api && typeof api.resumeQuran === 'function') {
     try {
-      if (await api.resumeQuran()) return;
+      if (await api.resumeQuran()) { await api.restoreSidebar?.(); return; }
     } catch (error) {
       console.warn('Could not resume the last Qur’an position.', error);
     }
@@ -95,6 +95,7 @@ async function openHome() {
     try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading.', error); }
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  await api?.restoreSidebar?.();
   setMode('home');
   body.classList.remove('reader-active', 'collection-active', 'collection-reading');
   if (home) home.removeAttribute('aria-hidden');
