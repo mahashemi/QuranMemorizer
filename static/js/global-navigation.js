@@ -106,7 +106,9 @@ async function openHome() {
 function openLibrary(domain) {
   closeNavigation();
   setMode(domain);
-  location.hash = '#/' + domain;
+  const collections = window.QuranMemorizerCollections;
+  if (collections && typeof collections.openLibrary === 'function') collections.openLibrary(domain);
+  else location.hash = '#/' + domain;
 }
 function openSettings() {
   closeNavigation();
