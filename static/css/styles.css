@@ -589,13 +589,9 @@
     .app { grid-template-columns:1fr; grid-template-rows:1fr; }
 
     .mobile-header {
-      display:flex; align-items:center; gap:10px;
-      padding:10px 12px;
-      padding-top: calc(10px + var(--safe-top));
-      background:var(--panel);
-      border-bottom:1px solid var(--border);
-      flex:0 0 auto;
-      z-index: 20;
+      display:flex; align-items:center; gap:8px;
+      min-height:var(--global-header-height);
+      padding:var(--safe-top) 12px 8px;
     }
     .hdr-btn {
       width:42px; height:42px; border-radius:12px; flex:0 0 42px;
@@ -2010,6 +2006,7 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
   .home-library-links { margin-top:0; }
   .tamreen-practice-banner { margin:8px 10px 0; padding:10px; }
 }
+body.global-nav-open { overflow:hidden; }
 @media (prefers-reduced-motion:reduce) {
   .global-nav-drawer,.global-nav-backdrop { transition:none; }
 }
