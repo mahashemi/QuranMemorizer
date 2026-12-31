@@ -132,7 +132,8 @@ drawer.addEventListener('click', event => {
   if (!button || button.disabled) return;
   const action = button.dataset.navAction;
   if (action === 'home') { openHome(); return; }
-  if (action === 'reading' || action === 'tamreen') { openLearningMode(action); return; }
+  if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
+  if (action === 'tamreen') { openLearningMode('tamreen'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
   if (action === 'hadith') { openHome().then(() => $('#dailyHadithCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
   if (action === 'settings') openSettings();
