@@ -105,13 +105,35 @@ function toggleFavourite(article) {
 }
 function decorateReader() {
   const reader=$('#reader'); if(!reader)return;
+  const favourites=data.collections.find(c=>c.id==='favourites');
   reader.querySelectorAll('.aya[data-surah][data-ayah]').forEach(article=>{
     const ayah=Number(article.dataset.ayah),surah=Number(article.dataset.surah);
-    const saved=data.collections.find(c=>c.id==='favourites')?.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah);
+    const saved=Boolean(favourites?.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
     let tools=$('.my-collections-actions',article);
-    if(!tools){tools=document.createElement('div');tools.className='my-collections-actions';$('.aya-top',article)?.append(tools);}
-    const markup='<button type="button" data-favourite-ayah aria-pressed="'+Boolean(saved)+'" aria-label="'+(saved?'Remove from':'Add to')+' Favourites" title="'+(saved?'Remove from':'Add to')+' Favourites">'+(saved?'♥':'♡')+'</button><button type="button" data-add-to-collection title="Add this Ayah or a range to collections">Add to collection</button>';
-    if(tools.innerHTML!==markup)tools.innerHTML=markup;
+    if(!tools){
+      tools=document.createElement('div');
+      tools.className='my-collections-actions';
+      const top=$('.aya-top',article);
+      if(!top)return;
+      const favourite=document.createElement('button');
+      favourite.type='button';
+      favourite.dataset.favouriteAyah='';
+      const add=document.createElement('button');
+      add.type='button';
+      add.dataset.addToCollection='';
+      add.textContent='Add to collection';
+      add.title='Add this Ayah or a range to collections';
+      tools.append(favourite,add);
+      top.append(tools);
+    }
+    const favourite=tools.querySelector('[data-favourite-ayah]');
+    if(!favourite)return;
+    const label=(saved?'Remove from':'Add to')+' Favourites';
+    if(favourite.getAttribute('aria-pressed')!==String(saved))favourite.setAttribute('aria-pressed',String(saved));
+    if(favourite.getAttribute('aria-label')!==label)favourite.setAttribute('aria-label',label);
+    if(favourite.title!==label)favourite.title=label;
+    const glyph=saved?'♥':'♡';
+    if(favourite.textContent!==glyph)favourite.textContent=glyph;
   });
 }
 function renderPage() {
@@ -162,7 +184,7 @@ document.addEventListener('click',e=>{
   if(add){e.preventDefault();e.stopPropagation();const article=add.closest('.aya[data-surah][data-ayah]');if(article)openDialog(article);}
 });
 const reader=$('#reader');
-if(reader&&'MutationObserver'in window)new MutationObserver(decorateReader).observe(reader,{childList:true,subtree:true});
+if(reader&&'MutationObserver'in window)new MutationObserver(decorateReader).observe(reader,{childList:true});
 window.addEventListener('hashchange',handleRoute);
 window.QuranMemorizerCollections=Object.freeze({open:openPage,refresh:()=>{data=load();decorateReader();}});
 ensureUI(); decorateReader();
