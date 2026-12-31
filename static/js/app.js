@@ -3034,7 +3034,9 @@ function bindEvents() {
   el.settingsBackdrop.addEventListener('click', closeSettings);
   el.sheetDone.addEventListener('click', closeSettings);
   if (el.btnSaveSettings) el.btnSaveSettings.addEventListener('click', () => {
-    toast(saveDisplayPrefs() ? 'Settings saved' : 'Could not save settings on this device.');
+    const saved = saveDisplayPrefs();
+    closeSettings();
+    toast(saved ? 'Settings saved' : 'Could not save settings on this device.');
   });
   if (el.btnConnectRecordingFolder) el.btnConnectRecordingFolder.addEventListener('click', connectRecordingFolder);
   if (el.btnUseBrowserStorage) el.btnUseBrowserStorage.addEventListener('click', useBrowserRecordingStorage);
