@@ -18,9 +18,12 @@ let returnFocus = null;
 const reader = () => window.QuranMemorizerReader;
 
 function setMode(mode) {
-  body.dataset.learningMode = mode;
-  body.classList.toggle('tamreen-mode', mode === 'tamreen');
-  if (banner) banner.hidden = mode !== 'tamreen';
+  const library = mode === 'duas' || mode === 'ziyarats';
+  const learningMode = library ? 'reading' : mode;
+  body.dataset.learningMode = learningMode;
+  body.classList.toggle('tamreen-mode', learningMode === 'tamreen');
+  if (banner) banner.hidden = learningMode !== 'tamreen';
+  try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
   drawer.querySelectorAll('[data-nav-action]').forEach(button => {
     const active = button.dataset.navAction === mode;
     button.classList.toggle('active', active);
@@ -85,7 +88,7 @@ async function openHome() {
     try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading.', error); }
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  setMode('reading');
+  setMode('home');
   body.classList.remove('reader-active', 'collection-active', 'collection-reading');
   if (home) home.removeAttribute('aria-hidden');
   if (welcome) welcome.hidden = false;
@@ -94,7 +97,7 @@ async function openHome() {
 }
 function openLibrary(domain) {
   closeNavigation();
-  setMode('reading');
+  setMode(domain);
   const button = $('.reading-domain-nav [data-domain="' + domain + '"]');
   if (button) {
     button.click();
@@ -142,8 +145,16 @@ document.addEventListener('keydown', event => {
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
 window.addEventListener('hashchange', () => {
-  if (/^#\/(?:dua|ziyarat|duas|ziyarats)\b/i.test(location.hash)) setMode('reading');
+  if (/^#\/(?:dua|duas)\b/i.test(location.hash)) setMode('duas');
+  else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) setMode('ziyarats');
 });
 
-setMode('reading');
+let initialMode = 'home';
+try {
+  const savedMode = localStorage.getItem('quranPlayer.learningMode.v1');
+  if (body.classList.contains('reader-active')) initialMode = savedMode === 'tamreen' ? 'tamreen' : 'reading';
+  else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
+  else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
+} catch (_) {}
+setMode(initialMode);
 })();
