@@ -416,7 +416,6 @@
   .mobile-header .hdr-title { flex:1; min-width:0; text-align:left; }
   .mobile-header .hdr-title .sura { font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .mobile-header .hdr-title .sub { margin-top:2px; color:var(--muted); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mobile-header .mobile-domain-nav { display:none !important; }
 
   /* ============ backdrop ============ */
   .backdrop {
@@ -1637,13 +1636,8 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 }
 
 
-/* Shared Dua / Ziyarat reading library */
-.reading-domain-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.reading-domain-nav button{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
-.reading-domain-nav button.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 .collection-active .topbar .field,.collection-active .topbar .now{display:none}
 .collection-active .main{min-width:0}
-.collection-active .reader{padding:24px 22px 70px}
 .collection-page,.collection-reading{width:min(100%,900px);margin:0 auto}
 .collection-heading,.collection-reading-heading{text-align:center;padding:24px 12px 28px;border-bottom:1px solid var(--border);margin-bottom:22px}
 .collection-group{margin:24px 0 34px}
@@ -1711,8 +1705,8 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 .home-collection-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .home-collection-links button{border:1px solid rgba(224,196,127,.32);border-radius:999px;background:rgba(255,255,255,.045);color:#e6d7ad;padding:10px 17px;font-size:12px;font-weight:650;cursor:pointer}
 .home-collection-links button span{margin-left:8px}
-@media(max-width:760px){.reading-domain-nav{gap:4px}.reading-domain-nav button{padding:8px 9px;font-size:11px}.collection-active .reader{padding:12px 14px 45px}.collection-record{padding:20px 5px}.collection-pagination{flex-wrap:wrap}.collection-pagination span{order:-1;flex-basis:100%}}
-@media(max-width:430px){.reading-domain-nav button{padding:7px 8px;font-size:10px}.collection-planned li{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:760px){.collection-record{padding:20px 5px}.collection-pagination{flex-wrap:wrap}.collection-pagination span{order:-1;flex-basis:100%}}
+@media(max-width:430px){.collection-planned li{align-items:flex-start;flex-direction:column;gap:2px}}
 
 
 
@@ -1751,9 +1745,6 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 
 @media (max-width: 900px) {
   .mobile-header { flex-wrap: wrap; row-gap: 9px; }
-  .mobile-domain-nav { display: grid; flex: 0 0 100%; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .mobile-domain-nav button { min-height: 38px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); color: var(--muted); font-size: 12px; font-weight: 700; }
-  .mobile-domain-nav button.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
   .home-shell { width: min(100%, 680px); }
   .home-mode-cards { grid-template-columns: 1fr; gap: 10px; margin: 24px auto; }
   .home-mode-card { min-height: 82px; padding: 14px 16px; }
@@ -1827,96 +1818,6 @@ body:not(.reader-active) [data-reveal].reveal-visible { opacity: 1; transform: t
 }
 
 
-/* Collection navigation refinement: consistent segmented controls on desktop
-   and a clear, thumb-friendly mode switcher on phones and small tablets. */
-.reading-domain-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-2);
-}
-.reading-domain-nav button {
-  min-height: 36px;
-  padding: 8px 13px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  transition: background .16s ease, color .16s ease, border-color .16s ease;
-}
-.reading-domain-nav button:hover,
-.reading-domain-nav button:focus-visible {
-  color: var(--text);
-  border-color: var(--border);
-  outline: none;
-}
-.reading-domain-nav button.active {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-.mobile-domain-nav { display: none; }
-@media (max-width: 900px) {
-  .mobile-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-    padding-bottom: 10px;
-  }
-  .mobile-header .hdr-title { min-width: 0; flex: 1 1 auto; }
-  .mobile-domain-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    flex: 0 0 100%;
-    width: 100%;
-    padding: 4px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    background: var(--panel-2);
-  }
-  .mobile-domain-nav button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 42px;
-    padding: 8px 5px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 750;
-    white-space: nowrap;
-    touch-action: manipulation;
-  }
-  .mobile-domain-nav button.active {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    box-shadow: inset 0 0 0 1px rgba(46,207,161,.08);
-  }
-  .mobile-domain-nav button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .reading-domain-nav { display: none; }
-}
-@media (max-width: 360px) {
-  .mobile-domain-nav { gap: 3px; padding: 3px; }
-  .mobile-domain-nav button { min-height: 40px; font-size: 11px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reading-domain-nav button,
-  .mobile-domain-nav button { transition: none; }
-}
 
 
 /* Responsive scroll containers: keep the viewport fixed while each content
