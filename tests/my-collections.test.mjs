@@ -45,3 +45,9 @@ test('Reader decoration cannot retrigger its own observer indefinitely', () => {
   assert.match(moduleSource, /new MutationObserver\(decorateReader\)\.observe\(reader,\{childList:true\}\)/);
   assert.doesNotMatch(moduleSource, /dataset\.favouriteAyah/);
 });
+
+test('Add to collection is an icon-only control with an accessible name', () => {
+  assert.match(moduleSource, /add\.innerHTML='<svg/);
+  assert.doesNotMatch(moduleSource, /<span>Add to collection<\/span>/);
+  assert.match(moduleSource, /add\.setAttribute\('aria-label',label\)/);
+});
