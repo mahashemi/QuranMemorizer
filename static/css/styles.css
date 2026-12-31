@@ -2109,9 +2109,9 @@ body.reader-active .reader {
 
 /* My Collections: compact controls that do not interfere with tapping an Ayah. */
 .my-collections-actions { display:inline-flex; align-items:center; gap:6px; margin-left:10px; }
-.my-collections-actions button { min-height:32px; padding:5px 9px; border:1px solid var(--border); border-radius:9px; background:var(--panel-2); color:var(--text); font-size:11px; cursor:pointer; }
-.my-collections-actions button[data-favourite-ayah] { min-width:34px; color:var(--accent); font-size:18px; line-height:1; }
-.my-collections-actions button[aria-pressed="true"] { color:#e8b75e; border-color:var(--accent-border); }
+.my-collections-trigger { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:6px 12px !important; border:1px solid var(--accent-border) !important; border-radius:10px !important; background:linear-gradient(145deg,var(--accent-soft),var(--panel-2)) !important; color:var(--accent) !important; font-size:11px !important; font-weight:750; letter-spacing:.01em; box-shadow:0 3px 10px rgba(0,0,0,.08); transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+.my-collections-trigger:hover,.my-collections-trigger:focus-visible { transform:translateY(-1px); border-color:var(--accent) !important; box-shadow:0 6px 16px rgba(0,0,0,.13); outline:none; }
+.my-collections-trigger svg { flex:0 0 auto; }
 .my-collections-page { width:min(100%,1120px); margin:0 auto; padding:12px 0 40px; }
 .my-collections-page-heading { padding:26px 22px; margin:0 0 22px; border:1px solid var(--border); border-radius:18px; background:var(--panel); }
 .my-collections-kicker { color:var(--accent); font-size:10px; letter-spacing:.16em; font-weight:750; }
