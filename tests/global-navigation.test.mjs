@@ -25,11 +25,13 @@ test('the three learning modes are represented distinctly on the homepage', () =
 });
 
 test('global navigation exposes existing libraries and labels unfinished destinations', () => {
-  for (const action of ['home', 'reading', 'tamreen', 'duas', 'ziyarats', 'settings']) {
+  for (const action of ['home', 'reading', 'tamreen', 'duas', 'ziyarats', 'hadith', 'settings']) {
     assert.ok(html.includes('data-nav-action="' + action + '"'));
   }
   assert.match(html, /data-nav-action="duas"/);
   assert.match(html, /data-nav-action="ziyarats"/);
+  assert.match(html, /data-nav-action="hadith"/);
+  assert.match(html, /id="dailyHadithCard"/);
   assert.match(html, /Favourites[\s\S]*?Planned/);
   assert.match(html, /My Recordings[\s\S]*?Planned/);
 });
