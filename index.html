@@ -21,15 +21,20 @@
 
 
 <header class="mobile-header app-global-header" id="appGlobalHeader" aria-label="Application header">
-  <button class="hdr-btn global-menu-trigger" id="btnOpenGlobalNav" type="button" aria-label="Open app navigation" aria-controls="globalNavDrawer" aria-expanded="false" title="Navigation">
+  <button class="hdr-btn global-menu-trigger" id="btnOpenGlobalNav" type="button" aria-label="Open app navigation" aria-controls="globalNavDrawer" aria-expanded="false" title="Menu">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
   </button>
-  <div class="hdr-title global-header-title">
-    <div class="sura" id="mobHdrSura">Qur’an Memorizer</div>
-    <div class="sub" id="mobHdrSub">Read · Practise · Memorise</div>
-  </div>
+  <a class="global-brand" href="./" aria-label="Qur’an Memorizer home">
+    <img src="assets/icon.svg" alt="" width="42" height="42" />
+    <span class="global-brand-copy">
+      <strong>Qur’an Memorizer</strong>
+      <small id="mobHdrSura">A Sanctuary for Recitation</small>
+      <span id="mobHdrSub" hidden></span>
+    </span>
+  </a>
+  <div class="global-header-spacer"></div>
   <button class="hdr-btn" id="btnOpenDrawer" type="button" aria-label="Browse Surahs and Ayahs" title="Browse Surahs and Ayahs">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h8"/>
@@ -162,10 +167,6 @@
       </button>
     </header>
 
-    <section class="tamreen-practice-banner" id="tamreenPracticeBanner" aria-label="Tamreen practice guidance" hidden>
-      <span class="tamreen-practice-mark" aria-hidden="true">♫</span>
-      <div><strong>Tamreen · Recitation practice</strong><p>Listen to the selected reciter, then use the recording controls beneath an Ayah to capture and replay your attempt. Your recordings stay on this device.</p></div>
-    </section>
     <section class="reader" id="reader"></section>
 
     <footer class="player">
@@ -390,13 +391,13 @@
 
 <aside class="global-nav-drawer" id="globalNavDrawer" aria-label="App navigation" aria-hidden="true">
   <div class="global-nav-heading">
-    <div><span class="global-nav-kicker">QURAN MEMORIZER</span><strong>Navigate</strong></div>
+    <a class="global-nav-brand" href="./" aria-label="Qur’an Memorizer home"><img src="assets/icon.svg" alt="" width="38" height="38"><strong>Qur’an Memorizer</strong></a>
     <button class="global-nav-close" id="btnCloseGlobalNav" type="button" aria-label="Close navigation">×</button>
   </div>
   <nav class="global-nav-list" aria-label="Main navigation">
     <div class="global-nav-group-label">Learning</div>
     <button type="button" data-nav-action="home"><span aria-hidden="true">⌂</span><span>Home</span></button>
-    <button type="button" data-nav-action="reading"><span aria-hidden="true">۞</span><span>Reading</span></button>
+    <button type="button" data-nav-action="quran"><span aria-hidden="true">۞</span><span>Qur’an</span></button>
     <button type="button" data-nav-action="tamreen"><span aria-hidden="true">♫</span><span>Tamreen</span></button>
     <button type="button" class="global-nav-unavailable" disabled aria-disabled="true"><span aria-hidden="true">✧</span><span>Hifz Test</span><small>Coming later</small></button>
     <div class="global-nav-group-label">Libraries</div>
