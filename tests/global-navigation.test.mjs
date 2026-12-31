@@ -5,6 +5,7 @@ import test from 'node:test';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const navigation = readFileSync(new URL('../static/js/global-navigation.js', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+const theme = readFileSync(new URL('../static/css/sanctuary-theme.css', import.meta.url), 'utf8');
 const workflow = readFileSync(new URL('../.github/workflows/validate.yml', import.meta.url), 'utf8');
 
 test('the application-wide header and navigation are present on the home and reader shell', () => {
