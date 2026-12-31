@@ -226,6 +226,6 @@ test('collection Arabic uses a text font with standard Arabic punctuation glyphs
   assert.match(styles, /--arabic:\s*'UthmanicHafs'/);
   assert.doesNotMatch(styles, /\.collection-active \.brand-sub\s*\{\s*display:\s*none/);
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<a class="brand" href="\.\/" aria-label="Quran Memorizer home">/);
-  assert.match(html, /<span class="brand-title" id="brandTitle">Qur’an Memorizer<\/span>/);
+  assert.match(html, /class="sidebar-context"/);
+  assert.match(html, /Browse Qur’an/);
 });

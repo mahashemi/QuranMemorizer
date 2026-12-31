@@ -34,6 +34,13 @@
       <span id="mobHdrSub" hidden></span>
     </span>
   </a>
+  <nav class="desktop-primary-nav" id="desktopPrimaryNav" aria-label="Main navigation">
+    <button type="button" data-nav-action="home">Home</button>
+    <button type="button" data-nav-action="quran" class="active">Qur’an</button>
+    <button type="button" data-nav-action="duas">Duas</button>
+    <button type="button" data-nav-action="ziyarats">Ziyarats</button>
+    <button type="button" data-nav-action="hadith">Hadith</button>
+  </nav>
   <div class="global-header-spacer"></div>
   <button class="hdr-btn" id="btnOpenDrawer" type="button" aria-label="Browse Surahs and Ayahs" title="Browse Surahs and Ayahs">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -46,6 +53,12 @@
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
     </svg>
   </button>
+  <nav class="desktop-subnav" id="desktopSubnav" aria-label="Qur’an workspace">
+    <span class="desktop-subnav-label">Your workspace</span>
+    <button type="button" data-nav-action="reading" class="active">Read &amp; Listen</button>
+    <button type="button" data-nav-action="collections">My Collections</button>
+    <button type="button" class="desktop-subnav-disabled" disabled aria-disabled="true">Hifz &amp; Revision <small>Coming later</small></button>
+  </nav>
 </header>
 
 <!-- Home page with date-rotated Shia hadiths. -->
@@ -115,13 +128,10 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <a class="brand" href="./" aria-label="Quran Memorizer home">
-        <span class="brand-icon" aria-hidden="true">☾</span>
-        <span class="brand-copy">
-          <span class="brand-title" id="brandTitle">Qur’an Memorizer</span>
-          <span class="brand-sub">Qur’an · Duas · Ziyarat — A Sanctuary for Recitation</span>
-        </span>
-      </a>
+      <div class="sidebar-context">
+        <strong>Browse Qur’an</strong>
+        <span>Surahs and Ayahs</span>
+      </div>
       <button class="hdr-btn" id="btnCloseDrawer" style="display:none" aria-label="Close" title="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"/>
@@ -390,7 +400,7 @@
 
 <aside class="global-nav-drawer" id="globalNavDrawer" aria-label="App navigation" aria-hidden="true">
   <div class="global-nav-heading">
-    <a class="global-nav-brand" href="./" aria-label="Qur’an Memorizer home"><img src="assets/icon.svg" alt="" width="38" height="38"><strong>Qur’an Memorizer</strong></a>
+    <div><span class="global-nav-kicker">APPLICATION</span><strong>Navigation</strong></div>
     <button class="global-nav-close" id="btnCloseGlobalNav" type="button" aria-label="Close navigation">×</button>
   </div>
   <nav class="global-nav-list" aria-label="Main navigation">
