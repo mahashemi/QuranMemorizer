@@ -3279,6 +3279,15 @@ function toast(msg) {
 updateOpts();
 window.QuranMemorizerReader = Object.freeze({
   ready: appReady,
+  async restoreSidebar() {
+    await appReady;
+    if (!SURAS.length || state.activeCollection) return false;
+    el.sidebar.classList.remove('my-collections-sidebar');
+    buildSidebar();
+    renderAyaList(state.sura);
+    markCurrentSura();
+    return true;
+  },
   openCollection: (...args) => appReady.then(() => openCollectionReading(...args)),
   openPlaylist: playlist => openQuranPlaylist(playlist),
   closePlaylist: () => closeQuranPlaylist(),
