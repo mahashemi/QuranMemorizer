@@ -3166,6 +3166,7 @@ window.QuranMemorizerReader = Object.freeze({
     await loadSura(number, { aya: Number(aya) || 1, play: false });
     return true;
   },
+  getAyahCount(sura) { const entry = SURA_BY_NUM[Number(sura)]; return entry ? entry.ayaCount : 0; },
   async resumeQuran() {
     await appReady;
     const last = readLastQuranPosition();

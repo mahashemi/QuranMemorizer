@@ -132,6 +132,7 @@ drawer.addEventListener('click', event => {
   if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
   if (action === 'hadith') { openHome().then(() => $('#dailyHadithCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
+  if (action === 'collections') { window.QuranMemorizerCollections?.open(); return; }
   if (action === 'settings') openSettings();
 });
 document.addEventListener('click', event => {
