@@ -25,12 +25,11 @@ test('Qur’an is the single reading destination and Hifz & Revision remains a s
 });
 
 test('global navigation exposes existing libraries and labels unfinished destinations', () => {
-  for (const action of ['home', 'quran', 'duas', 'ziyarats', 'hadith', 'collections', 'settings']) {
+  for (const action of ['home', 'quran', 'duas', 'ziyarats', 'collections', 'settings']) {
     assert.ok(html.includes('data-nav-action="' + action + '"'));
   }
   assert.match(html, /data-nav-action="duas"/);
   assert.match(html, /data-nav-action="ziyarats"/);
-  assert.match(html, /data-nav-action="hadith"/);
   assert.match(html, /id="dailyHadithCard"/);
   assert.match(html, /data-nav-action="collections"/);
   assert.match(html, /My Collections/);
@@ -55,19 +54,18 @@ test('validation checks the new navigation script and packaged asset', () => {
   assert.match(workflow, /test -f www\/static\/js\/global-navigation\.js/);
 });
 
-test('desktop shell has one brand, horizontal primary navigation and workspace sub-navigation', () => {
+test('desktop navigation is a single primary row with libraries and collections', () => {
   assert.match(html, /id="desktopPrimaryNav"/);
-  assert.match(html, /id="desktopSubnav"/);
-  assert.match(html, /data-nav-action="reading"/);
+  assert.doesNotMatch(html, /id="desktopSubnav"/);
   assert.match(html, /data-nav-action="collections"/);
+  assert.match(theme, /body \{ --global-header-height: 76px; \}/);
   assert.match(theme, /\.desktop-primary-nav/);
-  assert.match(theme, /body \{ --global-header-height: 112px; \}/);
-  assert.match(theme, /\.desktop-subnav/);
   assert.match(navigation, /\$\('#desktopPrimaryNav'\)\?\.addEventListener/);
-  assert.match(navigation, /\$\('#desktopSubnav'\)\?\.addEventListener/);
 });
 test('navigation drawer and reader sidebar no longer repeat the application brand', () => {
   assert.doesNotMatch(html, /global-nav-brand/);
   assert.doesNotMatch(html, /brand-title.*Qur’an Memorizer/);
-  assert.match(html, /Browse Qur’an/);
+  assert.doesNotMatch(html, /Browse Qur’an/);
+  assert.match(html, /global-nav-group-label">Libraries/);
+  assert.doesNotMatch(html, /global-nav-group-label">Learning/);
 });

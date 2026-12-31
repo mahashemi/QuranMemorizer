@@ -738,7 +738,7 @@ function renderSura(restoreScrollTop) {
     html += '<article class="aya" id="' + id + '" ' +
       (collectionMode ? 'data-collection="' + esc(state.activeCollection) + '" data-reading-id="' + esc(s.id) + '" ' : 'data-surah="' + state.sura + '" data-ayah="' + v.ayaNum + '" ') +
       'data-aya="' + v.ayaNum + '">' +
-      '<div class="aya-top"><span class="aya-num">' + v.ayaNum + '</span><span class="aya-hint">' + (collectionMode ? 'tap to play line' : 'click to play') + '</span></div>' +
+      '<div class="aya-top"><span class="aya-num">' + v.ayaNum + '</span></div>' +
       '<div class="arabic" dir="rtl" lang="ar">' + esc(v.arabic_text || '') + '</div>' +
       (showGroupTranslation ?
         ((collectionMode && v.translation_group_line_count > 1 ? '<div class="translation-group-note">Phrase group · lines ' + v.ayaNum + '–' + (v.ayaNum + v.translation_group_line_count - 1) + '</div>' : '') +

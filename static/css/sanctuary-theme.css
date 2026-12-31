@@ -1358,3 +1358,54 @@ body.reader-active .app-global-header #btnOpenDrawer { display:flex; }
   .global-nav-heading .global-nav-kicker { display: block; }
   .global-nav-heading > div { display: grid; gap: 4px; }
 }
+
+
+/* Simplified, single-level desktop navigation and a balanced four-destination home. */
+@media (min-width: 901px) {
+  body { --global-header-height: 76px; }
+  .app-global-header {
+    grid-template-columns: minmax(205px, 245px) minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    min-height: var(--global-header-height);
+    height: var(--global-header-height);
+    padding: 6px clamp(22px, 3vw, 48px);
+    column-gap: clamp(16px, 2.2vw, 32px);
+  }
+  .app-global-header .global-brand { grid-row: 1; }
+  .desktop-primary-nav { grid-row: 1; gap: clamp(3px, .55vw, 9px); }
+  .desktop-primary-nav button { min-height: 38px; padding-inline: clamp(9px, .95vw, 15px); }
+  .desktop-primary-nav button.active::after { bottom: -10px; }
+  .app-global-header .global-header-spacer { display:none; }
+  .desktop-subnav { display:none !important; }
+  .app-global-header > #btnOpenSettings { grid-column:3; grid-row:1; }
+}
+@media (max-width: 900px) {
+  .desktop-subnav { display:none !important; }
+}
+@media (min-width: 901px) {
+  body:not(.reader-active) .home-shell { width:min(100%,1120px); }
+  .home-mode-cards {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:920px;
+    gap:18px;
+    margin:30px auto 34px;
+  }
+  .home-mode-card {
+    min-height:142px;
+    padding:24px 25px;
+    grid-template-columns:54px minmax(0,1fr) auto;
+    gap:7px 16px;
+    border-radius:20px;
+  }
+  .home-mode-icon { width:54px; height:54px; border-radius:16px; font-size:28px; }
+  .home-mode-card strong { font-size:21px; }
+  .home-mode-card>span:nth-of-type(2) { font-size:13px; line-height:1.6; max-width:32ch; }
+  .home-feature-grid { max-width:920px; margin:0 auto; gap:20px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-mode-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+  .home-mode-card { min-height:124px; padding:18px; }
+}
+@media (max-width: 600px) {
+  .home-mode-cards { grid-template-columns:1fr; }
+}
