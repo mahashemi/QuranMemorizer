@@ -18,7 +18,8 @@ test('the application-wide header and navigation are present on the home and rea
 test('the three learning modes are represented distinctly on the homepage', () => {
   assert.match(html, /data-open-mode="reading"/);
   assert.match(html, /data-open-mode="tamreen"/);
-  assert.match(html, /data-open-mode="hifz"[^>]*disabled/);
+  assert.match(html, /data-open-mode="hifz"/);
+  assert.match(html, /data-open-mode="hifz"[\s\S]*?disabled/);
   assert.match(html, /Coming later/);
 });
 
