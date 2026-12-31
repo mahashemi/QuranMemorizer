@@ -21,6 +21,7 @@ jobs:
           node --check static/js/collection-data.js
           node --check static/js/deep-links.mjs
           node --check static/js/reading-collections.js
+          node --check static/js/global-navigation.js
           node --check static/js/native-storage-adapter.mjs
           node --check static/js/recording-archive.mjs
           node --check scripts/build-web.mjs
@@ -39,6 +40,7 @@ jobs:
           test -f www/static/js/app.js
           test -f www/static/js/collection-data.js
           test -f www/static/js/reading-collections.js
+          test -f www/static/js/global-navigation.js
           test -f www/static/js/native-storage-adapter.js
           test -f www/data/quran/chunked/manifest.json
           test -f www/data/quran/chunked/chapter_1/manifest.json

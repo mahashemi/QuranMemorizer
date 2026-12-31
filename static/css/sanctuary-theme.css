@@ -1178,3 +1178,45 @@ body:not(.reader-active) .home-page::after { content: none; display: none; }
 body.native-android-app {
   --safe-top: max(env(safe-area-inset-top, 0px), 24px);
 }
+
+
+/* Global app header: reserve system insets once, above both the home page and reader. */
+body {
+  --global-header-height: calc(58px + var(--safe-top, 0px));
+}
+body.native-android-app {
+  --safe-top: max(env(safe-area-inset-top, 0px), 24px);
+  --global-header-height: calc(58px + var(--safe-top));
+}
+.app-global-header {
+  display:flex !important;
+  min-height:var(--global-header-height);
+  padding:var(--safe-top, 0px) 14px 8px;
+}
+body:not(.reader-active) .home-page {
+  height:calc(100vh - var(--global-header-height, 58px));
+  height:calc(100dvh - var(--global-header-height, 58px));
+  min-height:0;
+  padding-top:20px;
+}
+body.reader-active .app {
+  height:calc(100vh - var(--global-header-height, 58px));
+  height:calc(100dvh - var(--global-header-height, 58px));
+}
+@media (max-width:900px) {
+  .app-global-header { gap:8px; padding:var(--safe-top, 0px) 12px 8px; }
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px) {
+  .app-global-header { display:flex !important; }
+}
+
+@media (min-width:901px) {
+  .app-global-header #btnOpenDrawer { display:none; }
+  .topbar .topbar-btn { display:none; }
+}
+
+body:not(.reader-active) .app-global-header #btnOpenDrawer { display:none; }
+body.reader-active .app-global-header #btnOpenDrawer { display:flex; }
+@media (min-width:901px) {
+  body.reader-active .app-global-header #btnOpenDrawer { display:none; }
+}

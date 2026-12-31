@@ -200,13 +200,20 @@ test('no imported reading is silently promoted to verified status', () => {
 });
 
 
-test('home screen offers three clear reading modes and mobile mode navigation remains available', () => {
+test('home screen offers three learning modes and global navigation preserves library access', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const collections = readFileSync(new URL('../static/js/reading-collections.js', import.meta.url), 'utf8');
-  assert.match(html, /data-open-domain="quran"/);
+  const navigation = readFileSync(new URL('../static/js/global-navigation.js', import.meta.url), 'utf8');
+  assert.match(html, /data-open-mode="reading"/);
+  assert.match(html, /data-open-mode="tamreen"/);
+  assert.match(html, /data-open-mode="hifz"/);
   assert.match(html, /data-open-domain="duas"/);
   assert.match(html, /data-open-domain="ziyarats"/);
-  assert.match(html, /class="mobile-domain-nav"/);
+  assert.match(html, /id="appGlobalHeader"/);
+  assert.match(html, /id="globalNavDrawer"/);
+  assert.match(html, /data-nav-action="duas"/);
+  assert.match(html, /data-nav-action="ziyarats"/);
+  assert.match(navigation, /function openLibrary\(domain\)/);
   assert.match(collections, /const mobileNav = \$\('\.mobile-domain-nav'\)/);
   assert.match(collections, /domainNavs\.forEach/);
   assert.match(collections, /const domainTitle = domain === 'quran'/);
