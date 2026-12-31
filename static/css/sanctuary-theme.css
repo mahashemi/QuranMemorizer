@@ -1209,3 +1209,8 @@ body.reader-active .app {
 @media (max-width:900px) and (orientation:landscape) and (max-height:520px) {
   .app-global-header { display:flex !important; }
 }
+
+@media (min-width:901px) {
+  .app-global-header #btnOpenDrawer { display:none; }
+  .topbar .topbar-btn { display:none; }
+}
