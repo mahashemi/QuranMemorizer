@@ -16,7 +16,7 @@ test('A saved collection opens as an ordered playlist rather than a single Surah
 });
 
 test('Collection playback advances through Ayah ranges and across Surah boundaries', () => {
-  assert.match(app, /async function advancePlaylist\(manual\)/);
+  assert.match(app, /async function advancePlaylist\(\)/);
   assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
   assert.match(app, /playPlaylistPosition\(activePlaylistIndex \+ 1, null, true\)/);
   assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false \}\)/);
