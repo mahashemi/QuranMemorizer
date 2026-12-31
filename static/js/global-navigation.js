@@ -21,8 +21,9 @@ function setMode(mode) {
   const learningMode = library ? 'reading' : mode;
   body.dataset.learningMode = learningMode;
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
-  drawer.querySelectorAll('[data-nav-action]').forEach(button => {
-    const active = button.dataset.navAction === mode;
+  document.querySelectorAll('[data-nav-action]').forEach(button => {
+    const action = button.dataset.navAction;
+    const active = action === mode || (mode === 'reading' && action === 'quran');
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -124,7 +125,7 @@ trigger.addEventListener('click', () => {
 });
 closeButton?.addEventListener('click', closeNavigation);
 backdrop.addEventListener('click', closeNavigation);
-drawer.addEventListener('click', event => {
+function handleNavigationClick(event) {
   const button = event.target.closest('[data-nav-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.navAction;
@@ -132,9 +133,12 @@ drawer.addEventListener('click', event => {
   if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
   if (action === 'hadith') { openHome().then(() => $('#dailyHadithCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
-  if (action === 'collections') { window.QuranMemorizerCollections?.open(); return; }
+  if (action === 'collections') { setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
   if (action === 'settings') openSettings();
-});
+}
+drawer.addEventListener('click', handleNavigationClick);
+$('#desktopPrimaryNav')?.addEventListener('click', handleNavigationClick);
+$('#desktopSubnav')?.addEventListener('click', handleNavigationClick);
 document.addEventListener('click', event => {
   const modeButton = event.target.closest('[data-open-mode]');
   if (!modeButton || modeButton.disabled) return;
@@ -156,6 +160,7 @@ document.addEventListener('keydown', event => {
 window.addEventListener('hashchange', () => {
   if (/^#\/(?:dua|duas)\b/i.test(location.hash)) setMode('duas');
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) setMode('ziyarats');
+  else if (location.hash === '#/collections') setMode('collections');
 });
 
 let initialMode = 'home';
