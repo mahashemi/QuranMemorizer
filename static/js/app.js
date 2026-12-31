@@ -261,7 +261,7 @@ function updateNativeMediaMetadata(playing) {
     const album = playlistTitle || 'The Holy Qur’an';
     const nativePlayback = window.QuranMemorizerNative;
     if (nativePlayback && typeof nativePlayback.updateMediaMetadata === 'function') {
-      nativePlayback.updateMediaMetadata(playlistTitle ? playlistTitle + ' · ' + title : title, artist, Boolean(playing), artwork, album);
+      nativePlayback.updateMediaMetadata(playlistTitle ? playlistTitle + ' · ' + title : title, artist, Boolean(playing), album);
     }
     if ('mediaSession' in navigator && typeof window.MediaMetadata === 'function') {
       navigator.mediaSession.metadata = new MediaMetadata({
