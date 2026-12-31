@@ -44,7 +44,7 @@ test('Tamreen entry resumes Qur’an or opens a Surah picker and displays practi
 
 test('Android safe-area height is reserved above the application and home content', () => {
   assert.match(theme, /--global-header-height:\s*calc\(58px \+ var\(--safe-top/);
-  assert.match(styles, /height:calc\(100dvh - var\(--global-header-height, 58px\)\)/);
+  assert.match(theme, /height:calc\(100dvh - var\(--global-header-height, 58px\)\)/);
 });
 
 test('validation checks the new navigation script and packaged asset', () => {
