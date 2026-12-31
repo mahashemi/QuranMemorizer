@@ -57,3 +57,11 @@ test('each saved passage has an individual Play control that queues only that pa
   assert.match(moduleSource, /items:\[item\],repeat:false,startIndex:0/);
   assert.match(moduleSource, /aria-label="Play only this saved passage"/);
 });
+
+test('Collections route replaces the Qur’an sidebar with collection and saved-passage navigation', () => {
+  assert.match(moduleSource, /function renderCollectionsSidebar\(\)/);
+  assert.match(moduleSource, /data-sidebar-collection/);
+  assert.match(moduleSource, /data-sidebar-item/);
+  assert.match(moduleSource, /my-collections-sidebar/);
+  assert.match(moduleSource, /restoreQuranSidebar/);
+});
