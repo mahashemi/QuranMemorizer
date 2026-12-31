@@ -1214,3 +1214,9 @@ body.reader-active .app {
   .app-global-header #btnOpenDrawer { display:none; }
   .topbar .topbar-btn { display:none; }
 }
+
+body:not(.reader-active) .app-global-header #btnOpenDrawer { display:none; }
+body.reader-active .app-global-header #btnOpenDrawer { display:flex; }
+@media (min-width:901px) {
+  body.reader-active .app-global-header #btnOpenDrawer { display:none; }
+}
