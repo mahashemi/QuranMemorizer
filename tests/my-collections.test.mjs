@@ -77,3 +77,9 @@ test('collection sidebar search supplies the reader search contract', () => {
   assert.match(moduleSource, /data-search="'\+esc\(c\.name\.toLowerCase\(\)\)/);
   assert.match(moduleSource, /search\.oninput=\(\)=>/);
 });
+
+
+test('collections route handler leaves Dua and Ziyarat sidebar ownership to the shared reader', () => {
+  assert.match(moduleSource, /if \(\/\^#\\\/\(\?:dua\|duas\|ziyarat\|ziyarats\)/);
+  assert.match(moduleSource, /restoreQuranSidebar\(\);/);
+});
