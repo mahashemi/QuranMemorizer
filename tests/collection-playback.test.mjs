@@ -27,7 +27,7 @@ test('Collection playback advances through Ayah ranges and across Surah boundari
   assert.match(app, /async function advancePlaylist\(\)/);
   assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
   assert.match(app, /playPlaylistPosition\(activePlaylistIndex \+ 1, null, true\)/);
-  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false, playlistNavigation: true \}\)/);
+  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false, playlistNavigation: true, suppressRoute: activePlaylist\.presentation === 'collections' \}\)/);
   assert.match(app, /async function retreatPlaylist\(\)/);
   assert.match(app, /playPlaylistPosition\(activePlaylistIndex - 1, previous\.endAyah, true\)/);
 });
@@ -66,4 +66,12 @@ test('Android notification and lock-screen metadata expose the same collection a
   assert.match(android, /setSubText\(album\)/);
   assert.match(android, /ACTION_SKIP_TO_NEXT/);
   assert.match(android, /ACTION_SKIP_TO_PREVIOUS/);
+});
+
+
+test('collection playlists retain their presentation and do not switch to the Qur’an route', () => {
+  assert.match(app, /presentation: playlist\.presentation === 'collections' \? 'collections' : 'reader'/);
+  assert.match(app, /if \(activePlaylist\.presentation !== 'collections'\) activateReaderView\(\)/);
+  assert.match(app, /!opts\.suppressRoute\) writeQuranHash/);
+  assert.match(app, /activePlaylist\.onPosition\(\{ index, item: \{ \.\.\.item \}/);
 });
