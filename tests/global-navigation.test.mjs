@@ -46,12 +46,21 @@ test('Qur’an entry resumes reading or opens a Surah picker; practice is not a 
 
 test('Android safe-area height is reserved above the application and home content', () => {
   assert.match(theme, /--global-header-height:\s*calc\(58px \+ var\(--safe-top/);
-  assert.match(theme, /height:calc\(100dvh - var\(--global-header-height, 58px\)\)/);
+  assert.match(theme, /--safe-top:\s*max\(env\(safe-area-inset-top, 0px\), 24px\)/);
+  assert.match(theme, /--safe-bottom:\s*max\(env\(safe-area-inset-bottom, 0px\), 24px\)/);
+  assert.match(theme, /height: calc\(100dvh - var\(--global-header-height, 58px\)\)/);
 });
 
 test('validation checks the new navigation script and packaged asset', () => {
   assert.match(workflow, /node --check static\/js\/global-navigation\.js/);
   assert.match(workflow, /test -f www\/static\/js\/global-navigation\.js/);
+});
+
+test('the reader uses the global navigation without a duplicate library switcher', () => {
+  assert.doesNotMatch(theme, /reading-domain-nav|mobile-domain-nav|desktop-subnav/);
+  assert.doesNotMatch(navigation, /reading-domain-nav|mobile-domain-nav/);
+  assert.match(theme, /body\.reader-active \.reader \{ padding: 10px 26px 45vh; \}/);
+  assert.match(theme, /\.collection-page, \.collection-reading \{ width: min\(100%, 1320px\); \}/);
 });
 
 test('desktop navigation is a single primary row with libraries and collections', () => {

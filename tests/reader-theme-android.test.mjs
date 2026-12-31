@@ -18,7 +18,7 @@ test('Dark Green is the default and System, Light, and Dark Green are selectable
     assert.match(html, new RegExp('<option value="' + value + '"[^>]*>' + label + '<\\/option>'));
   }
   assert.match(theme, /:root\[data-theme="light"\]/);
-  for (const selector of ['.home-mode-card', '.aya.active', '.player', '.collection-card', '.settings-sheet', '.mobile-domain-nav']) {
+  for (const selector of ['.home-mode-card', '.aya.active', '.player', '.collection-card', '.collection-reading-heading', '.settings-sheet']) {
     assert.ok(theme.includes(selector), 'light theme should cover ' + selector);
   }
 });
@@ -58,8 +58,8 @@ test('mobile font-size controls commit both live input and final change events',
 
 test('Android status-bar inset is isolated to the installed Android app', () => {
   assert.match(app, /document\.body\.classList\.toggle\('native-android-app', isNativeAndroidApp\(\)\)/);
-  assert.match(theme, /body\.native-android-app\s*\{\s*--safe-top:\s*max\(env\(safe-area-inset-top, 0px\), 24px\)/);
-  assert.doesNotMatch(theme, /body\.native-android-app[^}]*--safe-bottom/);
+  assert.match(theme, /body\.native-android-app\s*\{[\s\S]*?--safe-top:\s*max\(env\(safe-area-inset-top, 0px\), 24px\);[\s\S]*?--safe-bottom:\s*max\(env\(safe-area-inset-bottom, 0px\), 24px\)/);
+  assert.match(theme, /padding-bottom: max\(38px, var\(--safe-bottom, 0px\)\)/);
 });
 
 test('global search results stack above the home reading cards on all viewport sizes', () => {

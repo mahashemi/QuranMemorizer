@@ -46,7 +46,7 @@ test('Dua and Ziyarat download icons export every recitation line as UTF-8 text'
 });
 
 test('Sanctuary header ornamentation and compact mobile controls are responsive and accessible', () => {
-  for (const selector of ['.reader-heading-row', '.sura-heading::after', '.mobile-header::after', '.sidebar-top::after', '.sidebar-context']) {
+  for (const selector of ['.reader-heading-row', '.sura-heading::after', '.mobile-header::after', '.sidebar-top::after']) {
     assert.ok(theme.includes(selector), 'missing ' + selector);
   }
   assert.match(theme, /@media \(max-width: 900px\)/);
