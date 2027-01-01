@@ -233,20 +233,28 @@
     }
   }
   function waveformEnvelope(buffer, startSeconds, endSeconds, bins = 128) {
-    if (!buffer) return null;
+    if (!buffer || !buffer.numberOfChannels || !buffer.length || !Number.isFinite(buffer.sampleRate)) return null;
     const channel = buffer.getChannelData(0);
-    const from = Math.max(0, Math.min(channel.length - 1, Math.floor(startSeconds * buffer.sampleRate)));
-    const to = Math.max(from + 1, Math.min(channel.length, Math.floor(endSeconds * buffer.sampleRate)));
+    const duration = Number.isFinite(buffer.duration) && buffer.duration > 0
+      ? buffer.duration : channel.length / buffer.sampleRate;
+    // Metadata and decoded waveform data can become ready in either order.
+    // A zero end value means the default full recording, not a zero-length selection.
+    const requestedStart = Number.isFinite(startSeconds) ? startSeconds : 0;
+    const requestedEnd = Number.isFinite(endSeconds) && endSeconds > 0 ? endSeconds : duration;
+    const from = Math.max(0, Math.min(channel.length - 1, Math.floor(requestedStart * buffer.sampleRate)));
+    const to = Math.max(from + 1, Math.min(channel.length, Math.floor(Math.min(duration, requestedEnd) * buffer.sampleRate)));
+    if (to <= from) return null;
     const envelope = new Array(bins).fill(0);
     for (let i = 0; i < bins; i++) {
       const binStart = from + Math.floor(i * (to - from) / bins);
-      const binEnd = Math.max(binStart + 1, from + Math.floor((i + 1) * (to - from) / bins));
+      const binEnd = Math.min(to, Math.max(binStart + 1, from + Math.floor((i + 1) * (to - from) / bins)));
       let sum = 0;
-      for (let j = binStart; j < Math.min(to, binEnd); j++) sum += Math.abs(channel[j] || 0);
-      envelope[i] = sum / Math.max(1, Math.min(to, binEnd) - binStart);
+      for (let j = binStart; j < binEnd; j++) sum += Math.abs(channel[j] || 0);
+      envelope[i] = sum / Math.max(1, binEnd - binStart);
     }
     const total = envelope.reduce((sum, value) => sum + value, 0);
-    return total > 0 ? envelope.map(value => value / total) : null;
+    if (!Number.isFinite(total) || total <= 1e-10) return null;
+    return envelope.map(value => value / total);
   }
   function setSimilarityState(message, buttonLabel) {
     const state = dialog.querySelector('[data-tamreen-similarity-state]');
@@ -268,10 +276,16 @@
     if (!similarityCalculated) setSimilarityState('Ready when you are', 'Calculate similarity');
   }
   function calculateSimilarity() {
-    const ustad = waveformEnvelope(buffers.ustad, ustadTrimStart, ustadTrimEnd);
-    const student = waveformEnvelope(buffers.student, trimStart, trimEnd);
+    if (!buffers.ustad || !buffers.student) {
+      setSimilarityState('Audio analysis is still loading. Please try again shortly.', 'Try again');
+      return;
+    }
+    const ustadEnd = ustadTrimEnd > ustadTrimStart ? ustadTrimEnd : buffers.ustad.duration;
+    const studentEnd = trimEnd > trimStart ? trimEnd : buffers.student.duration;
+    const ustad = waveformEnvelope(buffers.ustad, ustadTrimStart, ustadEnd);
+    const student = waveformEnvelope(buffers.student, trimStart, studentEnd);
     if (!ustad || !student) {
-      setSimilarityState('Could not analyse a silent or unavailable section', 'Try again');
+      setSimilarityState('One selected section contains no usable audio. Please choose another section.', 'Try again');
       return;
     }
     // Bhattacharyya coefficient measures overlap between normalized amplitude envelopes.
