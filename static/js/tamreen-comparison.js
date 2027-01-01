@@ -263,7 +263,11 @@
     if (to - from < Math.floor(rate * 0.08)) return null;
 
     const fftSize = 2048, frameSize = Math.min(Math.round(rate * 0.025), fftSize);
-    const hop = Math.max(1, Math.round(rate * 0.010));
+    // Keep DTW bounded for full-length recordings without rejecting them.
+    // At least 400 frames are retained per section; short sections keep 10 ms hops.
+    const maxFrames = 400;
+    const adaptiveHop = Math.ceil(Math.max(1, to - from - frameSize) / (maxFrames - 1));
+    const hop = Math.max(1, Math.round(rate * 0.010), adaptiveHop);
     const filters = 24, coefficients = 12;
     const hzToMel = hz => 2595 * Math.log10(1 + hz / 700);
     const melToHz = mel => 700 * (Math.pow(10, mel / 2595) - 1);
@@ -323,7 +327,7 @@
   function dtwAcousticDistance(reference, student) {
     if (!reference || !student) return null;
     const n = reference.length, m = student.length;
-    if (!n || !m || n * m > 250000) return null;
+    if (!n || !m) return null;
     const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.22));
     const previous = new Float64Array(m + 1).fill(Infinity);
     const current = new Float64Array(m + 1).fill(Infinity);
@@ -377,7 +381,7 @@
     }
     const distance = dtwAcousticDistance(ustad, student);
     if (!Number.isFinite(distance)) {
-      setSimilarityState('These sections could not be aligned for comparison. Try shorter sections.', 'Try again');
+      setSimilarityState('The audio features could not be aligned. Check that both selected sections contain clear audio, then try again.', 'Try again');
       return;
     }
     // Exponential mapping keeps the result bounded while preserving distance ordering.
