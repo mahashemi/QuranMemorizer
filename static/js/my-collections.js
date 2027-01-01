@@ -16,10 +16,17 @@ function normalize(data) {
   return {version:1,collections:clean};
 }
 function validItem(item) {
-  return item && item.type === 'quran-ayah-range' &&
-    Number.isInteger(item.surah) && item.surah >= 1 && item.surah <= 114 &&
-    Number.isInteger(item.startAyah) && item.startAyah >= 1 &&
-    Number.isInteger(item.endAyah) && item.endAyah >= item.startAyah;
+  if (!item || typeof item !== 'object') return false;
+  if (item.type === 'quran-ayah-range') {
+    return Number.isInteger(item.surah) && item.surah >= 1 && item.surah <= 114 &&
+      Number.isInteger(item.startAyah) && item.startAyah >= 1 &&
+      Number.isInteger(item.endAyah) && item.endAyah >= item.startAyah;
+  }
+  const collection = item.type === 'dua-line-range' ? 'duas' : item.type === 'ziyarat-line-range' ? 'ziyarats' : null;
+  return Boolean(collection && item.collection === collection &&
+    typeof item.readingId === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.readingId) &&
+    Number.isInteger(item.startLine) && item.startLine >= 1 &&
+    Number.isInteger(item.endLine) && item.endLine >= item.startLine);
 }
 function load() {
   try { return normalize(JSON.parse(localStorage.getItem(KEY) || 'null')); }
@@ -34,10 +41,33 @@ function notify(message) {
   const toast = $('#toast');
   if (toast) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); }
 }
-function itemKey(item) { return [item.type,item.surah,item.startAyah,item.endAyah].join(':'); }
+function itemKey(item) {
+  return item.type === 'quran-ayah-range'
+    ? [item.type,item.surah,item.startAyah,item.endAyah].join(':')
+    : [item.type,item.collection,item.readingId,item.startLine,item.endLine].join(':');
+}
 function currentItem(article, start, end) {
+  if (article.dataset.collection && article.dataset.readingId) {
+    const collection = article.dataset.collection;
+    return {
+      type: collection === 'ziyarats' ? 'ziyarat-line-range' : 'dua-line-range',
+      collection,
+      readingId: article.dataset.readingId,
+      startLine: Number(start),
+      endLine: Number(end),
+      title: article.closest('#reader')?.querySelector('.sura-heading h1')?.textContent?.trim() || article.dataset.readingId
+    };
+  }
   return {type:'quran-ayah-range',surah:Number(article.dataset.surah),startAyah:Number(start),endAyah:Number(end),
     ref:'quran:'+Number(article.dataset.surah)+':'+Number(start)+'-'+Number(end)};
+}
+function itemBounds(article) {
+  const isReadingLine = Boolean(article.dataset.collection && article.dataset.readingId);
+  const current = Number(article.dataset.aya);
+  const max = isReadingLine
+    ? Number(window.QuranMemorizerReader?.getActiveReading?.()?.ayaCount) || current
+    : Number(window.QuranMemorizerReader?.getAyahCount?.(article.dataset.surah)) || 286;
+  return { isReadingLine, current, max, unit: isReadingLine ? 'Line' : 'Ayah' };
 }
 function ensureUI() {
   if ($('#collectionDialog')) return;
@@ -68,7 +98,9 @@ let dialogArticle = null;
 function renderChoices() {
   const host=$('#collectionChoices'); if(!host)return;
   const start=Number($('#collectionStartAyah').value),end=Number($('#collectionEndAyah').value);
-  const selected = new Set(data.collections.filter(c=>c.items.some(x=>x.surah===Number(dialogArticle.dataset.surah)&&x.startAyah===start&&x.endAyah===end)).map(c=>c.id));
+  const candidate = currentItem(dialogArticle,start,end);
+  const key = itemKey(candidate);
+  const selected = new Set(data.collections.filter(c=>c.items.some(x=>itemKey(x)===key)).map(c=>c.id));
   if (!selected.size) selected.add('favourites');
   host.innerHTML=data.collections.map(c=>'<label><input type="checkbox" value="'+esc(c.id)+'" '+(selected.has(c.id)?'checked':'')+'><span>'+esc(c.name)+'</span><small>'+c.items.length+' saved</small></label>').join('');
 }
@@ -77,16 +109,23 @@ function openDialog(article) {
   const surah=Number(article.dataset.surah), ayah=Number(article.dataset.ayah);
   $('#collectionStartAyah').value=ayah; $('#collectionEndAyah').value=ayah;
   const max=(window.QuranMemorizerReader && window.QuranMemorizerReader.getAyahCount) ? window.QuranMemorizerReader.getAyahCount(surah) : 286;
+  const bounds = itemBounds(article);
   $('#collectionStartAyah').min='1'; $('#collectionEndAyah').min='1';
-  $('#collectionStartAyah').max=String(max); $('#collectionEndAyah').max=String(max);
+  $('#collectionStartAyah').max=String(bounds.max); $('#collectionEndAyah').max=String(bounds.max);
+  $('#collectionDialog').querySelector('.my-collections-dialog-help').textContent =
+    bounds.isReadingLine ? 'Save this Dua or Ziyarat line in one or more collections. Playback uses a personal recording saved for each line.' :
+    'Choose one or more collections. The same Ayah range can belong to several collections.';
+  $('#collectionDialog').querySelectorAll('.my-collections-range').forEach(label => {
+    label.firstChild.textContent = label === $('#collectionStartAyah').parentElement ? 'From ' + bounds.unit + ' ' : 'To ' + bounds.unit + ' ';
+  });
   $('#collectionDialog').hidden=false; renderChoices(); $('#collectionStartAyah').focus();
   ['collectionStartAyah','collectionEndAyah'].forEach(key=>$('#'+key).onchange=renderChoices);
 }
 function closeDialog() { const d=$('#collectionDialog'); if(d)d.hidden=true; dialogArticle=null; }
 function saveSelection() {
   if(!dialogArticle)return;
-  const surah=Number(dialogArticle.dataset.surah), start=Number($('#collectionStartAyah').value), end=Number($('#collectionEndAyah').value);
-  if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>(window.QuranMemorizerReader?.getAyahCount(Number(dialogArticle.dataset.surah))||286)){notify('Enter a valid Ayah range.');return;}
+  const bounds=itemBounds(dialogArticle), start=Number($('#collectionStartAyah').value), end=Number($('#collectionEndAyah').value);
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>bounds.max){notify('Enter a valid '+bounds.unit.toLowerCase()+' range.');return;}
   const selected=Array.from($('#collectionChoices').querySelectorAll('input:checked')).map(input=>input.value);
   const item=currentItem(dialogArticle,start,end), key=itemKey(item);
   data.collections.forEach(c=>{
@@ -100,9 +139,13 @@ function saveSelection() {
 function decorateReader() {
   const reader=$('#reader'); if(!reader)return;
   const favourites=data.collections.find(c=>c.id==='favourites');
-  reader.querySelectorAll('.aya[data-surah][data-ayah]').forEach(article=>{
-    const ayah=Number(article.dataset.ayah),surah=Number(article.dataset.surah);
-    const saved=Boolean(favourites?.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
+  reader.querySelectorAll('.aya[data-aya]').forEach(article=>{
+    const isReadingLine=Boolean(article.dataset.collection&&article.dataset.readingId);
+    if(!isReadingLine&&(!article.dataset.surah||!article.dataset.ayah))return;
+    const ayah=Number(article.dataset.aya),surah=Number(article.dataset.surah);
+    const saved=Boolean(favourites?.items.some(x=>isReadingLine
+      ? x.collection===article.dataset.collection&&x.readingId===article.dataset.readingId&&x.startLine<=ayah&&x.endLine>=ayah
+      : x.type==='quran-ayah-range'&&x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
     let tools=$('.my-collections-actions',article);
     if(!tools){
       tools=document.createElement('div');
@@ -122,8 +165,9 @@ function decorateReader() {
     if(!add)return;
     const savedInAny=data.collections.some(c=>c.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
     const label=savedInAny?'Manage collections':'Add to collection';
+    const unit=isReadingLine?'line':'Ayah';
     add.setAttribute('aria-label',label);
-    add.title=savedInAny?'Manage the collections containing this Ayah':'Save this Ayah or a range to your collections';
+    add.title=savedInAny?'Manage the collections containing this '+unit:'Save this '+unit+' or a range to your collections';
   });
 }
 function renderCollectionsSidebar() {
@@ -159,8 +203,12 @@ function renderPage(playbackIndex, playbackCollectionId) {
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
   reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
-    const items=c.items.map((x,index)=>'<li draggable="true" data-sort-collection="'+esc(c.id)+'" data-sort-index="'+index+'" data-playlist-index="'+index+'" class="'+(c.id===playbackCollectionId&&index===playbackIndex?'is-playing':'')+'"><span class="my-collection-drag-handle" aria-hidden="true">⠿</span><span>Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</span><button type="button" data-play-saved-one="'+esc(c.id)+'" data-index="'+index+'" aria-label="Play only this saved passage">▶ Play</button><button type="button" data-move-saved="up" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move-saved="down" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage down" '+(index===c.items.length-1?'disabled':'')+'>↓</button><button type="button" data-play-saved="'+esc(c.id)+'" data-index="'+index+'">Play from here</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>').join('');
-    return '<article class="my-collection-card" data-collection-card="'+esc(c.id)+'"><header><div><h2>'+esc(c.name)+'</h2><span>'+c.items.length+' saved '+(c.items.length===1?'passage':'passages')+'</span></div><div><button type="button" data-play-collection="'+esc(c.id)+'" '+(c.items.length?'':'disabled')+' aria-label="Play all passages in '+esc(c.name)+'">▶ Play all</button><button type="button" data-repeat-collection="'+esc(c.id)+'" aria-pressed="'+String(Boolean(c.repeat))+'">Repeat '+(c.repeat?'on':'off')+'</button><button type="button" data-rename-collection="'+esc(c.id)+'">Rename</button>'+(c.id==='favourites'?'':'<button type="button" data-delete-collection="'+esc(c.id)+'">Delete</button>')+'</div></header>'+(items?'<ul>'+items+'</ul>':'<p class="my-collection-empty">Your saved passages will appear here.</p>')+'</article>';
+    const items=c.items.map((x,index)=>{
+      const label=x.type==='quran-ayah-range'?'Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:''):
+        (x.collection==='ziyarats'?'Ziyarat':'Dua')+' · '+(x.title||x.readingId)+' · Line '+x.startLine+(x.endLine!==x.startLine?'–'+x.endLine:'');
+      return '<li draggable="true" data-sort-collection="'+esc(c.id)+'" data-sort-index="'+index+'" data-playlist-index="'+index+'" class="'+(c.id===playbackCollectionId&&index===playbackIndex?'is-playing':'')+'"><span class="my-collection-drag-handle" aria-hidden="true">⠿</span><span>'+esc(label)+'</span><button type="button" data-play-saved-one="'+esc(c.id)+'" data-index="'+index+'" aria-label="Play only this saved passage">▶ Play</button><button type="button" data-move-saved="up" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move-saved="down" data-collection="'+esc(c.id)+'" data-index="'+index+'" aria-label="Move passage down" '+(index===c.items.length-1?'disabled':'')+'>↓</button><button type="button" data-play-saved="'+esc(c.id)+'" data-index="'+index+'">Play from here</button><button type="button" data-remove-saved="'+esc(c.id)+'" data-item="'+esc(itemKey(x))+'" aria-label="Remove saved passage">×</button></li>';
+    }).join('');
+    return '<article class="my-collection-card" data-collection-card="'+esc(c.id)+'"><div class="my-collection-cover" aria-hidden="true"><img src="static/images/quran-player-artwork.svg" alt="" loading="lazy"><span>✦</span></div><header><div><h2>'+esc(c.name)+'</h2><span>'+c.items.length+' saved '+(c.items.length===1?'passage':'passages')+'</span></div><div><button type="button" data-play-collection="'+esc(c.id)+'" '+(c.items.length?'':'disabled')+' aria-label="Play all passages in '+esc(c.name)+'">▶ Play all</button><button type="button" data-repeat-collection="'+esc(c.id)+'" aria-pressed="'+String(Boolean(c.repeat))+'">Repeat '+(c.repeat?'on':'off')+'</button><button type="button" data-rename-collection="'+esc(c.id)+'">Rename</button>'+(c.id==='favourites'?'':'<button type="button" data-delete-collection="'+esc(c.id)+'">Delete</button>')+'</div></header>'+(items?'<ul>'+items+'</ul>':'<p class="my-collection-empty">Your saved passages will appear here.</p>')+'</article>';
   }).join('')+'</div><button type="button" class="my-collections-back" id="backFromCollections">Back to Home</button></section>';
   $('#createCollectionPage').onclick=()=>createCollection();
   $('#backFromCollections').onclick=()=>{location.hash='';};
