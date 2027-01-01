@@ -281,5 +281,5 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /data-tamreen-calculate/);\n  assert.match(tamreen, /data-tamreen-reset-track="ustad"/);\n  assert.match(tamreen, /data-tamreen-reset-track="student"/);\n  assert.match(tamreen, /Selection changed · calculate again/);
   assert.match(css, /\.tamreen-close svg path \{[^}]*stroke:currentColor/s);
   assert.match(css, /\.tamreen-transport/);
-  assert.match(css, /\.tamreen-metrics/);
+  assert.match(css, /\.tamreen-similarity-card/);
 });
