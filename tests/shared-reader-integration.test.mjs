@@ -247,3 +247,17 @@ test('Ustad and student Ayah playback use separate audio sources', () => {
   assert.match(styles, /\.aya-recording \.aya-ustad-btn/);
   assert.match(styles, /\.aya-recording \.aya-play-recording/);
 });
+
+
+test('Tamreen comparison loads both tracks and exposes a draggable visual listening window', () => {
+  const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
+  const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+  assert.match(tamreen, /ustadAudio\.load\(\); studentAudio\.load\(\)/);
+  assert.match(tamreen, /function updateCompareAvailability\(\)/);
+  assert.match(tamreen, /const ustadPlayback = ustadAudio\.play\(\);[\s\S]*?const studentPlayback = studentAudio\.play\(\)/);
+  assert.match(tamreen, /canvas\.addEventListener\('pointerdown'/);
+  assert.match(tamreen, /mode==='move'/);
+  assert.match(tamreen, /data-tamreen-length/);
+  assert.doesNotMatch(tamreen, /data-tamreen-in type="range"|data-tamreen-out type="range"/);
+  assert.match(styles, /\.tamreen-selection-readout/);
+});
