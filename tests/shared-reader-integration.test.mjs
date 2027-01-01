@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import { buildRecitationLines } from '../scripts/build-readings.mjs';
 
@@ -263,6 +264,51 @@ test('Tamreen comparison loads both tracks and exposes a draggable visual listen
 });
 
 
+test('Tamreen MFCC-DTW comparison handles identical, time-stretched, different, silent, and long waveforms', () => {
+  const source = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
+  const start = source.indexOf('function mfccFrames(');
+  const end = source.indexOf('function setSimilarityState(', start);
+  assert.ok(start >= 0 && end > start, 'MFCC and DTW functions must be present');
+  const api = runInNewContext('(() => {' + source.slice(start, end) + '; return { mfccFrames, dtwAcousticDistance }; })()');
+  const sampleRate = 16000;
+  const makeBuffer = (seconds, frequency, phase = 0) => {
+    const samples = new Float32Array(Math.floor(seconds * sampleRate));
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / sampleRate;
+      const envelope = 0.55 + 0.25 * Math.sin(2 * Math.PI * 1.1 * t);
+      samples[i] = envelope * (0.65 * Math.sin(2 * Math.PI * frequency * t + phase) + 0.2 * Math.sin(2 * Math.PI * frequency * 2.03 * t));
+    }
+    return { numberOfChannels: 1, length: samples.length, sampleRate, duration: seconds, getChannelData: () => samples };
+  };
+  const score = (a, b) => {
+    const left = api.mfccFrames(a, 0, a.duration);
+    const right = api.mfccFrames(b, 0, b.duration);
+    assert.ok(left && right, 'non-silent example waveforms should produce MFCC frames');
+    const distance = api.dtwAcousticDistance(left, right);
+    assert.ok(Number.isFinite(distance), 'DTW should return a finite distance');
+    return distance;
+  };
+  const reference = makeBuffer(7, 220);
+  const same = makeBuffer(7, 220);
+  const phaseShifted = makeBuffer(7, 220, 0.8);
+  const different = makeBuffer(7, 730);
+  const slower = makeBuffer(9, 220);
+  const identicalDistance = score(reference, same);
+  const shiftedDistance = score(reference, phaseShifted);
+  const differentDistance = score(reference, different);
+  const stretchedDistance = score(reference, slower);
+  assert.ok(identicalDistance < 0.015, 'identical waveforms should be nearly identical');
+  assert.ok(shiftedDistance < 0.08, 'a phase-shifted waveform with the same spectral content should remain similar');
+  assert.ok(differentDistance > identicalDistance + 0.08, 'different spectral content should have a larger distance');
+  assert.ok(stretchedDistance < 0.18, 'DTW should tolerate a moderate duration difference');
+  const silence = { numberOfChannels: 1, length: sampleRate, sampleRate, duration: 1, getChannelData: () => new Float32Array(sampleRate) };
+  assert.equal(api.mfccFrames(silence, 0, 1), null, 'silence must not produce a misleading score');
+  const longA = api.mfccFrames(makeBuffer(75, 220), 0, 75);
+  const longB = api.mfccFrames(makeBuffer(82, 220), 0, 82);
+  assert.ok(longA && longB, 'long recordings should still produce bounded feature sequences');
+  assert.ok(Number.isFinite(api.dtwAcousticDistance(longA, longB)), 'long recordings must not fail because of the DTW matrix cap');
+});
+
 test('Tamreen recording shows a live elapsed-time clock and comparison has dual-window transport', () => {
   const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
   const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
@@ -279,9 +325,9 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /const ustadEnd = ustadTrimEnd > ustadTrimStart \? ustadTrimEnd : buffers\.ustad\.duration/);
   assert.match(tamreen, /const studentEnd = trimEnd > trimStart \? trimEnd : buffers\.student\.duration/);
   assert.match(css, /\.tamreen-track-head > div:not\(\.tamreen-track-actions\) \{[\s\S]*?flex-direction:row/);
-  assert.match(css, /\[data-tamreen-play\] \{[\s\S]*?background:#21865a/);
-  assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
-  assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
+  assert.match(css, /\[data-tamreen-play\]::before \{[^}]*background:#21865a/);
+  assert.match(css, /\[data-tamreen-reset-track\]::before \{[^}]*background:#3978bd/);
+  assert.match(css, /\[data-tamreen-mute\]::before \{[^}]*background:#b87920/);
   assert.match(tamreen, /function mfccFrames\(/);
   assert.match(tamreen, /function dtwAcousticDistance\(/);
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);

@@ -252,6 +252,8 @@
   }
   // Compact MFCC extraction: spectral features are substantially more discriminative
   // than an amplitude envelope, while remaining dependency-free in the browser.
+  // MFCC extraction is bounded to a manageable number of frames for long recordings.
+  // A longer hop is used for longer selections; this avoids freezing the UI before DTW starts.
   function mfccFrames(buffer, startSeconds, endSeconds) {
     if (!buffer || !buffer.numberOfChannels || !buffer.length || !Number.isFinite(buffer.sampleRate)) return null;
     const channel = buffer.getChannelData(0);
@@ -263,7 +265,7 @@
     if (to - from < Math.floor(rate * 0.08)) return null;
 
     const fftSize = 2048, frameSize = Math.min(Math.round(rate * 0.025), fftSize);
-    const hop = Math.max(1, Math.round(rate * 0.010));
+    const hop = Math.max(Math.round(rate * 0.010), Math.ceil((to - from) / 600));
     const filters = 24, coefficients = 12;
     const hzToMel = hz => 2595 * Math.log10(1 + hz / 700);
     const melToHz = mel => 700 * (Math.pow(10, mel / 2595) - 1);
@@ -279,7 +281,6 @@
         real[i] = (sample - 0.97 * previous) * window[i];
         previous = sample;
       }
-      // Iterative radix-2 FFT.
       for (let i = 1, j = 0; i < fftSize; i++) {
         let bit = fftSize >> 1;
         for (; j & bit; bit >>= 1) j ^= bit;
@@ -320,29 +321,51 @@
     }
     return frames.length >= 3 ? frames : null;
   }
+
+  // Average neighbouring feature vectors when necessary. This preserves the whole
+  // recording's timeline while keeping the DTW matrix bounded for long selections.
+  function compactFeatureFrames(frames, maximum = 440) {
+    if (!frames || frames.length <= maximum) return frames;
+    const compacted = [];
+    for (let bucket = 0; bucket < maximum; bucket++) {
+      const start = Math.floor(bucket * frames.length / maximum);
+      const end = Math.max(start + 1, Math.floor((bucket + 1) * frames.length / maximum));
+      const vector = new Array(frames[0].length).fill(0);
+      for (let i = start; i < end; i++) {
+        for (let k = 0; k < vector.length; k++) vector[k] += frames[i][k];
+      }
+      const count = end - start;
+      const norm = Math.sqrt(vector.reduce((sum, value) => sum + (value / count) ** 2, 0));
+      if (norm > 1e-9) compacted.push(vector.map(value => value / count / norm));
+    }
+    return compacted.length >= 3 ? compacted : null;
+  }
+
   function dtwAcousticDistance(reference, student) {
-    if (!reference || !student) return null;
-    const n = reference.length, m = student.length;
+    const aFrames = compactFeatureFrames(reference), bFrames = compactFeatureFrames(student);
+    if (!aFrames || !bFrames) return null;
+    const n = aFrames.length, m = bFrames.length;
     if (!n || !m || n * m > 250000) return null;
     const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.22));
-    const previous = new Float64Array(m + 1).fill(Infinity);
-    const current = new Float64Array(m + 1).fill(Infinity);
+    let previous = new Float64Array(m + 1).fill(Infinity);
+    let current = new Float64Array(m + 1).fill(Infinity);
     previous[0] = 0;
     for (let i = 1; i <= n; i++) {
       current.fill(Infinity);
       const from = Math.max(1, i - band), to = Math.min(m, i + band);
       for (let j = from; j <= to; j++) {
-        const a = reference[i - 1], b = student[j - 1];
+        const a = aFrames[i - 1], b = bFrames[j - 1];
         let dot = 0;
         for (let k = 0; k < a.length; k++) dot += a[k] * b[k];
         const cost = 1 - Math.max(-1, Math.min(1, dot));
         current[j] = cost + Math.min(previous[j], current[j - 1], previous[j - 1]);
       }
-      previous.set(current);
+      const swap = previous; previous = current; current = swap;
     }
     const distance = previous[m] / Math.max(n, m);
     return Number.isFinite(distance) ? distance : null;
   }
+
   function setSimilarityState(message, buttonLabel) {
     const state = dialog.querySelector('[data-tamreen-similarity-state]');
     const button = dialog.querySelector('[data-tamreen-calculate]');
