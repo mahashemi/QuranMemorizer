@@ -3317,17 +3317,21 @@ function bindEvents() {
 function setReciter(id) {
   if (isCollectionReading()) { toast('Reciter selection applies to Qur’an audio. Dua and Ziyarat lines use your saved recordings.'); return; }
   if (!RECITERS.some(reciter => reciter.id === id)) return;
+  const activeItem = activePlaylist && activePlaylist.items[activePlaylistIndex];
+  const playingNonQuranItem = Boolean(activeItem && activeItem.type !== 'quran-ayah-range');
   state.reciter = id;
   saveDisplayPrefs();
   configDirty = true;
   syncReciterUI();
-  if (state.playingAya !== null && state.started) {
+  if (!playingNonQuranItem && state.playingAya !== null && state.started) {
     const wasPlaying = !audio.paused;
     const aya = state.playingAya;
     playTrack(state.sura, aya);
     if (!wasPlaying) audio.pause();
   }
-  toast('Reciter: ' + currentReciter().name);
+  toast(playingNonQuranItem
+    ? 'Reciter: ' + currentReciter().name + ' · applies to Qur’an items in this collection'
+    : 'Reciter: ' + currentReciter().name);
 }
 
 /* ==================================================================
