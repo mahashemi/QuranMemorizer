@@ -275,10 +275,10 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /data-tamreen-mute="student"/);
   assert.match(tamreen, /function updateTrackPlayLabel/);
   assert.match(tamreen, /function updateSimilarity/);
-  assert.match(tamreen, /earthMover\/Math\.max\(1,a\.length-1\)/);
+  assert.match(tamreen, /Math\.sqrt\(value \* student\[index\]\)/);
   assert.match(tamreen, /ustadTrimStart/);
-  assert.match(tamreen, /data-tamreen-emd/);
-  assert.match(tamreen, /data-tamreen-euclidean/);
+  assert.match(tamreen, /data-tamreen-similarity/);
+  assert.match(tamreen, /data-tamreen-calculate/);\n  assert.match(tamreen, /data-tamreen-reset-track="ustad"/);\n  assert.match(tamreen, /data-tamreen-reset-track="student"/);\n  assert.match(tamreen, /Selection changed · calculate again/);
   assert.match(css, /\.tamreen-close svg path \{[^}]*stroke:currentColor/s);
   assert.match(css, /\.tamreen-transport/);
   assert.match(css, /\.tamreen-metrics/);
