@@ -80,8 +80,8 @@ async function openLearningMode(mode) {
       console.warn('Could not resume the last Qur’an position.', error);
     }
   }
-  if (api && typeof api.isCollectionReading === 'function' && api.isCollectionReading()) {
-    try { await api.exitCollection(); } catch (error) { console.warn('Could not leave the collection reader.', error); }
+  if (api && typeof api.getState === 'function' && api.getState()?.collection) {
+    try { await api.exitCollection(); } catch (error) { console.warn('Could not leave the active reading library.', error); }
   }
   if (api && typeof api.stopPlayback === 'function') api.stopPlayback();
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -91,8 +91,8 @@ async function openHome() {
   closeNavigation();
   const api = reader();
   if (api && typeof api.stopPlayback === 'function') api.stopPlayback();
-  if (api && typeof api.isCollectionReading === 'function' && api.isCollectionReading()) {
-    try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading.', error); }
+  if (api && typeof api.getState === 'function' && api.getState()?.collection) {
+    try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading library.', error); }
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   await api?.restoreSidebar?.();
