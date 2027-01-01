@@ -95,7 +95,7 @@ test('Collections preserve typed Dua and Ziyarat references and display the curr
   assert.match(moduleSource, /dua-line-range/);
   assert.match(moduleSource, /ziyarat-line-range/);
   assert.match(moduleSource, /data-collection/);
-  assert.match(moduleSource, /data-reading-id/);
+  assert.match(moduleSource, /article\.dataset\.readingId/);
   assert.match(moduleSource, /mobileTitle\.textContent='My Collections'/);
   assert.match(moduleSource, /my-collection-cover/);
 });
