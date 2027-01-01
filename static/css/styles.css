@@ -2587,3 +2587,17 @@ body.tamreen-open { overflow:hidden; }
   .tamreen-track-actions { gap:5px; }
   .tamreen-track-actions .tamreen-icon-btn { flex-basis:32px; width:32px; height:32px; border-radius:10px; }
 }
+
+
+/* Explain the experimental waveform score without obscuring the result. */
+.tamreen-score-line{display:flex;align-items:center;gap:8px}
+.tamreen-info{position:relative;flex:0 0 auto}
+.tamreen-info>summary{display:grid;place-items:center;width:21px;height:21px;border:1px solid currentColor;border-radius:50%;font-size:13px;font-weight:800;line-height:1;cursor:pointer;list-style:none;opacity:.78}
+.tamreen-info>summary::-webkit-details-marker{display:none}
+.tamreen-info>summary:focus-visible{outline:2px solid var(--tamreen-accent,#6b9bd5);outline-offset:3px}
+.tamreen-info[open]>summary{background:rgba(107,155,213,.18);opacity:1}
+.tamreen-info-popover{position:absolute;z-index:20;right:0;bottom:calc(100% + 10px);width:min( min(360px, calc(100vw - 48px)), 360px);max-height:min(60vh,420px);overflow:auto;padding:14px 16px;border:1px solid rgba(130,150,170,.35);border-radius:12px;background:var(--tamreen-panel,#17221f);color:var(--tamreen-text,#f4f7f5);box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:12px;line-height:1.5;text-align:left}
+.tamreen-info-popover strong{display:block;margin-bottom:6px}
+.tamreen-info-popover p{margin:7px 0}
+.tamreen-info-popover ol{margin:7px 0;padding-left:19px}
+.tamreen-info-popover li{margin:3px 0}
