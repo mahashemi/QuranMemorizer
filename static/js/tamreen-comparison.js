@@ -79,7 +79,7 @@
         let mode = null, origin = 0, initialStart = 0, initialEnd = 0;
         const ratioAt = event => { const r = canvas.getBoundingClientRect(); return Math.max(0,Math.min(1,(event.clientX-r.left)/Math.max(1,r.width))); };
         canvas.addEventListener('pointerdown', event => {
-          const d = studentAudio.duration; if (!Number.isFinite(d) || !d <= 0) return;
+          const d = studentAudio.duration; if (!Number.isFinite(d) || d <= 0) return;
           const p=ratioAt(event), a=trimStart/d, b=trimEnd/d; origin=p; initialStart=trimStart; initialEnd=trimEnd;
           mode=Math.abs(p-a)<.06?'start':Math.abs(p-b)<.06?'end':(p>a&&p<b?'move':(p<a?'start':'end'));
           canvas.setPointerCapture(event.pointerId); event.preventDefault();
