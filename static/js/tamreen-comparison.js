@@ -21,7 +21,7 @@
   let dialog, ustadAudio, studentAudio, objectUrl, buffers = { ustad: null, student: null };
   let active = false, trimStart = 0, trimEnd = 0, ustadTrimStart = 0, ustadTrimEnd = 0, currentSura = 0, currentAya = 0;
   const muted = { ustad: false, student: false };
-  let isComparing = false, balanceValue = 0.5;
+  let isComparing = false, balanceValue = 0.5, similarityCalculated = false;
 
   function build() {
     dialog = document.createElement('section');
@@ -39,12 +39,12 @@
         </header>
         <div class="tamreen-tracks">
           <article class="tamreen-track tamreen-ustad">
-            <div class="tamreen-track-head"><span class="tamreen-avatar">U</span><div><strong>Ustad</strong><small>Reference</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="ustad" aria-label="Play Ustad">${icon('play')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="ustad" aria-label="Mute Ustad">${icon('mute')}</button></div></div>
+            <div class="tamreen-track-head"><span class="tamreen-avatar">U</span><div><strong>Ustad</strong><small>Reference</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="ustad" aria-label="Play Ustad">${icon('play')}</button><button class="tamreen-icon-btn tamreen-reset-track" type="button" data-tamreen-reset-track="ustad" aria-label="Reset Ustad to selection start">${icon('reset')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="ustad" aria-label="Mute Ustad">${icon('mute')}</button></div></div>
             <canvas class="tamreen-wave" data-tamreen-wave="ustad" height="76" aria-label="Ustad waveform"></canvas>
             <div class="tamreen-track-foot"><span data-tamreen-time="ustad">0:00</span><span data-tamreen-duration="ustad">—</span></div>
           </article>
           <article class="tamreen-track tamreen-student">
-            <div class="tamreen-track-head"><span class="tamreen-avatar">S</span><div><strong>Student</strong><small>Your recording</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="student" aria-label="Play student recording">${icon('play')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="student" aria-label="Mute student recording">${icon('mute')}</button></div></div>
+            <div class="tamreen-track-head"><span class="tamreen-avatar">S</span><div><strong>Student</strong><small>Your recording</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="student" aria-label="Play student recording">${icon('play')}</button><button class="tamreen-icon-btn tamreen-reset-track" type="button" data-tamreen-reset-track="student" aria-label="Reset student to selection start">${icon('reset')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="student" aria-label="Mute student recording">${icon('mute')}</button></div></div>
             <canvas class="tamreen-wave" data-tamreen-wave="student" height="76" aria-label="Student recording. Drag the highlighted window to select the part to compare."></canvas>
             <div class="tamreen-track-foot"><span data-tamreen-time="student">0:00</span><span data-tamreen-duration="student">—</span></div>
           </article>
@@ -54,7 +54,7 @@
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
         <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On either waveform, drag the highlighted window to move it or drag an edge to resize it. Each recording has its own listening window; your saved recording is never altered.</p></section>
-        <footer class="tamreen-foot"><div class="tamreen-metrics"><div><strong data-tamreen-emd>—</strong><small>Earth Mover’s Distance</small></div><div><strong data-tamreen-euclidean>—</strong><small>Euclidean distance</small></div></div><p>Lower distances indicate more similar amplitude envelopes. This experimental signal comparison is not a Tajweed, pronunciation, or recitation-quality score.</p></footer>
+        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">SELECTED AUDIO MATCH</span><strong data-tamreen-similarity>—%</strong><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><p>Experimental comparison of the two selected amplitude patterns. This is not a Tajweed, pronunciation, or recitation-quality score.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
     document.body.appendChild(dialog);
@@ -231,25 +231,55 @@
         : 'Waiting for both recordings to load…';
     }
   }
-  function waveformEnvelope(buffer, bins = 128) {
+  function waveformEnvelope(buffer, startSeconds, endSeconds, bins = 128) {
     if (!buffer) return null;
-    const channel = buffer.getChannelData(0), envelope = new Array(bins).fill(0);
-    for (let i=0;i<bins;i++) {
-      const from=Math.floor(i*channel.length/bins), to=Math.max(from+1,Math.floor((i+1)*channel.length/bins));
-      let sum=0; for(let j=from;j<to;j++) sum += Math.abs(channel[j] || 0);
-      envelope[i]=sum/Math.max(1,to-from);
+    const channel = buffer.getChannelData(0);
+    const from = Math.max(0, Math.min(channel.length - 1, Math.floor(startSeconds * buffer.sampleRate)));
+    const to = Math.max(from + 1, Math.min(channel.length, Math.floor(endSeconds * buffer.sampleRate)));
+    const envelope = new Array(bins).fill(0);
+    for (let i = 0; i < bins; i++) {
+      const binStart = from + Math.floor(i * (to - from) / bins);
+      const binEnd = Math.max(binStart + 1, from + Math.floor((i + 1) * (to - from) / bins));
+      let sum = 0;
+      for (let j = binStart; j < Math.min(to, binEnd); j++) sum += Math.abs(channel[j] || 0);
+      envelope[i] = sum / Math.max(1, Math.min(to, binEnd) - binStart);
     }
-    const total=envelope.reduce((sum,value)=>sum+value,0);
-    return total>0?envelope.map(value=>value/total):envelope;
+    const total = envelope.reduce((sum, value) => sum + value, 0);
+    return total > 0 ? envelope.map(value => value / total) : null;
+  }
+  function setSimilarityState(message, buttonLabel) {
+    const state = dialog.querySelector('[data-tamreen-similarity-state]');
+    const button = dialog.querySelector('[data-tamreen-calculate]');
+    if (state) state.textContent = message;
+    if (button) button.querySelector('span').textContent = buttonLabel;
+  }
+  function invalidateSimilarity() {
+    const value = dialog.querySelector('[data-tamreen-similarity]');
+    const button = dialog.querySelector('[data-tamreen-calculate]');
+    if (value) value.textContent = '—%';
+    similarityCalculated = false;
+    setSimilarityState('Selection changed · calculate again', 'Recalculate similarity');
+    if (button) button.disabled = !(buffers.ustad && buffers.student);
   }
   function updateSimilarity() {
-    const a=waveformEnvelope(buffers.ustad), b=waveformEnvelope(buffers.student);
-    const emdNode=dialog.querySelector('[data-tamreen-emd]'), euclideanNode=dialog.querySelector('[data-tamreen-euclidean]');
-    if(!a||!b){emdNode.textContent='—';euclideanNode.textContent='—';return;}
-    let cumulative=0, earthMover=0, squared=0;
-    for(let i=0;i<a.length;i++){cumulative+=a[i]-b[i];earthMover+=Math.abs(cumulative);squared+=(a[i]-b[i])**2;}
-    emdNode.textContent=(earthMover/Math.max(1,a.length-1)).toFixed(4);
-    euclideanNode.textContent=Math.sqrt(squared).toFixed(4);
+    const button = dialog.querySelector('[data-tamreen-calculate]');
+    if (button) button.disabled = !(buffers.ustad && buffers.student);
+    if (!similarityCalculated) setSimilarityState('Ready when you are', 'Calculate similarity');
+  }
+  function calculateSimilarity() {
+    const ustad = waveformEnvelope(buffers.ustad, ustadTrimStart, ustadTrimEnd);
+    const student = waveformEnvelope(buffers.student, trimStart, trimEnd);
+    if (!ustad || !student) {
+      setSimilarityState('Could not analyse a silent or unavailable section', 'Try again');
+      return;
+    }
+    // Bhattacharyya coefficient measures overlap between normalized amplitude envelopes.
+    const overlap = ustad.reduce((sum, value, index) => sum + Math.sqrt(value * student[index]), 0);
+    const percent = Math.max(0, Math.min(100, overlap * 100));
+    dialog.querySelector('[data-tamreen-similarity]').textContent = Math.round(percent) + '%';
+    similarityCalculated = true;
+    setSimilarityState('Based on the current selected sections', 'Recalculate similarity');
+    if (button) button.disabled = false;
   }
   function syncTrimLabels() {
     dialog.querySelector('[data-tamreen-in-label]').textContent = formatTime(trimStart);
