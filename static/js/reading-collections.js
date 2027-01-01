@@ -57,14 +57,11 @@ function setDomain(domain) {
   document.body.classList.toggle('collection-active', domain !== 'quran');
   document.body.dataset.readingMode = domain;
   const domainTitle = domain === 'quran' ? 'Qur’an' : (domain === 'duas' ? 'Duas' : 'Ziyarats');
-  // In catalogue view the mobile header must identify the active library,
-  // rather than retaining the title of the last Quran Surah.
-  if (domain !== 'quran') {
-    const mobileTitle = $('#mobHdrSura');
-    const mobileSubtitle = $('#mobHdrSub');
-    if (mobileTitle) mobileTitle.textContent = domainTitle;
-    if (mobileSubtitle) { mobileSubtitle.hidden = false; mobileSubtitle.textContent = 'Reading library'; }
-  }
+  // Show only the current reading domain in the compact header badge.
+  const mobileTitle = $('#mobHdrSura');
+  const mobileSubtitle = $('#mobHdrSub');
+  if (mobileTitle) mobileTitle.textContent = domain === 'duas' ? 'Dua' : domain === 'ziyarats' ? 'Ziyarat' : 'Qur’an';
+  if (mobileSubtitle) { mobileSubtitle.hidden = true; mobileSubtitle.textContent = ''; }
   document.title = domainTitle + ' — QuranMemorizer';
 }
 function showReader() {
