@@ -283,6 +283,12 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
   assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
   assert.match(tamreen, /Math\.sqrt\(value \* student\[index\]\)/);
+  assert.match(tamreen, /decodeAudioData\(bytes\.slice\(0\), succeed, fail\)/);
+  assert.match(tamreen, /class="tamreen-info"/);
+  assert.match(tamreen, /128 equal time bins/);
+  assert.match(tamreen, /Bhattacharyya overlap/);
+  assert.match(tamreen, /does not recognize speech/);
+  assert.match(css, /\.tamreen-info-popover/);
   assert.match(tamreen, /ustadTrimStart/);
   assert.match(tamreen, /data-tamreen-similarity/);
   assert.match(tamreen, /WAVEFORM SIMILARITY/);
