@@ -100,3 +100,16 @@ test('Collection Play actions start playback immediately and report startup fail
   assert.match(collections, /Collection playback failed/);
   assert.match(collections, /Saved passage playback failed/);
 });
+
+test('Collection Qur’an items use the explicit Qur’an playback adapter, not stale Dua/Ziyarat reader state', () => {
+  assert.match(app, /async function playTrack\(sura, aya, options\)/);
+  assert.match(app, /const forceQuran = Boolean\(options && options\.forceQuran\)/);
+  assert.match(app, /playTrack\(item\.surah, target, \{ forceQuran: true \}\)/);
+  assert.match(app, /Could not play this Qur’an passage/);
+});
+
+test('Collection playback contains asynchronous failures and stops cleanly instead of leaking rejected promises', () => {
+  assert.match(app, /advancePlaylist\(\)\.catch\(error =>/);
+  assert.match(app, /Collection playback stopped because the next passage could not be started/);
+  assert.match(app, /if \(!started\) return false/);
+});
