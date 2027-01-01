@@ -60,7 +60,13 @@
       canvas.tabIndex = 0;
       canvas.setAttribute('role', 'slider');
       canvas.setAttribute('aria-label', canvas.dataset.tamreenWave + ' playback position');
+      let suppressNextClick = false;
       canvas.addEventListener('click', event => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          event.preventDefault();
+          return;
+        }
         const rect = canvas.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
         const audio = canvas.dataset.tamreenWave === 'ustad' ? ustadAudio : studentAudio;
@@ -85,7 +91,11 @@
           canvas.setPointerCapture(event.pointerId); event.preventDefault();
         });
         canvas.addEventListener('pointermove', event => {
-          if(!mode)return; const d=studentAudio.duration, delta=(ratioAt(event)-origin)*d, min=Math.min(.25,d);
+          if (!mode) return;
+          const d = studentAudio.duration;
+          const delta = (ratioAt(event) - origin) * d;
+          const min = Math.min(.25, d);
+          if (Math.abs(delta) > .015) suppressNextClick = true;
           if(mode==='move'){const len=initialEnd-initialStart;trimStart=Math.max(0,Math.min(d-len,initialStart+delta));trimEnd=trimStart+len;}
           else if(mode==='start')trimStart=Math.max(0,Math.min(trimEnd-min,initialStart+delta));
           else trimEnd=Math.min(d,Math.max(trimStart+min,initialEnd+delta));
@@ -93,7 +103,9 @@
           if(!studentAudio.paused&&(studentAudio.currentTime<trimStart||studentAudio.currentTime>=trimEnd))studentAudio.currentTime=trimStart;
           event.preventDefault();
         });
-        const done=()=>{mode=null;};canvas.addEventListener('pointerup',done);canvas.addEventListener('pointercancel',done);
+        const done = () => { mode = null; };
+        canvas.addEventListener('pointerup', done);
+        canvas.addEventListener('pointercancel', done);
       }
     });
     dialog.addEventListener('input', onInput);
@@ -191,11 +203,18 @@
       ctx.fillStyle='rgba(0,0,0,.34)';ctx.fillRect(0,0,a,height);ctx.fillRect(b,0,width-b,height);
     }
   }
-  function updateCompareAvailability(){
-    const ready=ustadAudio.dataset.ready==='true'&&studentAudio.dataset.ready==='true';
-    const button=dialog.querySelector('[data-tamreen-both]');if(button)button.disabled=!ready;
-    const status=dialog.querySelector('[data-tamreen-status]');
-    if(status)status.textContent=ready?'Both recordings are ready. Select a section, then play together.':'Waiting for both recordings to load…';
+  function updateCompareAvailability() {
+    const ustadReady = ustadAudio.dataset.ready === 'true';
+    const studentReady = studentAudio.dataset.ready === 'true';
+    const ready = ustadReady && studentReady;
+    const button = dialog.querySelector('[data-tamreen-both]');
+    if (button) button.disabled = !ready;
+    const status = dialog.querySelector('[data-tamreen-status]');
+    if (status) {
+      status.textContent = ready
+        ? 'Both recordings are ready. Select a section, then play together.'
+        : 'Waiting for both recordings to load…';
+    }
   }
   function updateMatch() {
     const a = ustadAudio.duration, b = studentAudio.duration;
@@ -227,16 +246,30 @@
   function playBoth() {
     if(ustadAudio.dataset.ready!=='true'||studentAudio.dataset.ready!=='true')return;
     if(!ustadAudio.paused||!studentAudio.paused){stopAll();return;}
-    ustadAudio.currentTime=0;studentAudio.currentTime=trimStart;
-    const speed=Number(dialog.querySelector('[data-tamreen-speed]').value);
-    ustadAudio.playbackRate=speed;studentAudio.playbackRate=speed;
-    const balance=Number(dialog.querySelector('[data-tamreen-balance]').value)/100;
-    ustadAudio.volume=1-balance;studentAudio.volume=balance;
-    // Call play() synchronously inside the user's click gesture for mobile browsers.
-    const first=ustadAudio.play(),second=studentAudio.play();
-    Promise.allSettled([first,second]).then(results=>{
-      const ok=results.every(result=>result.status==='fulfilled');setBothLabel(ok);
-      if(!ok){ustadAudio.pause();studentAudio.pause();const status=dialog.querySelector('[data-tamreen-status]');if(status)status.textContent='Could not start both recordings. Try each track once, then compare again.';const failed=results.find(result=>result.status==='rejected');if(failed)console.warn('Comparison playback failed.',failed.reason);}
+    ustadAudio.currentTime = 0;
+    studentAudio.currentTime = trimStart;
+    const speed = Number(dialog.querySelector('[data-tamreen-speed]').value);
+    ustadAudio.playbackRate = speed;
+    studentAudio.playbackRate = speed;
+    const balance = Number(dialog.querySelector('[data-tamreen-balance]').value) / 100;
+    ustadAudio.volume = 1 - balance;
+    studentAudio.volume = balance;
+
+    // Start both tracks synchronously within the user's click gesture.
+    const ustadPlayback = ustadAudio.play();
+    const studentPlayback = studentAudio.play();
+    Promise.allSettled([ustadPlayback, studentPlayback]).then(results => {
+      const bothStarted = results.every(result => result.status === 'fulfilled');
+      setBothLabel(bothStarted);
+      if (bothStarted) return;
+
+      stopAll();
+      const status = dialog.querySelector('[data-tamreen-status]');
+      if (status) {
+        status.textContent = 'Could not start both recordings. Try each track once, then compare again.';
+      }
+      const failed = results.find(result => result.status === 'rejected');
+      if (failed) console.warn('Comparison playback failed.', failed.reason);
     });
   }
   function onInput(event) {
