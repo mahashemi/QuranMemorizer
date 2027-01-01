@@ -168,7 +168,8 @@ test('Collection sidebar rows use structured labels, content types and compact r
 test('Saved collection passage tiles use compact Q/D/Z monograms and canonical references', () => {
   assert.match(moduleSource, /const symbol=isQuran\?'Q':x\.collection==='ziyarats'\?'Z':'D'/);
   assert.match(moduleSource, /Surah '\+x\.surah\+'\:'\+x\.startAyah/);
-  assert.match(moduleSource, /collection-sidebar-item-quran/);
+  assert.match(moduleSource, /collection-sidebar-item-'\+\(isQuran/);
+  assert.match(styles, /\.collection-sidebar-item-quran/);
   assert.match(styles, /\.my-collections-sidebar \.collection-sidebar-item-icon/);
   assert.match(styles, /@media\(max-width:900px\)[\s\S]*?\.my-collections-sidebar \.collection-sidebar-item/);
 });
