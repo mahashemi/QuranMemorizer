@@ -242,7 +242,7 @@ test('Ustad and student Ayah playback use separate audio sources', () => {
   assert.match(app, /aya > 0 && !\(options && options\.forceUstad\)/);
   assert.match(app, /else if \(playRecordingButton\) \{\s*playUserRecording\(identity\)/);
   assert.match(tamreen, /audio\.dataset\.ready !== 'true'/);
-  assert.match(tamreen, /trimEnd > trimStart/);
+  assert.match(tamreen, /active && end > start/);
   assert.match(tamreen, /bothStarted/);
   assert.match(styles, /\.aya-recording \.aya-ustad-btn/);
   assert.match(styles, /\.aya-recording \.aya-play-recording/);
@@ -260,4 +260,26 @@ test('Tamreen comparison loads both tracks and exposes a draggable visual listen
   assert.match(tamreen, /data-tamreen-length/);
   assert.doesNotMatch(tamreen, /data-tamreen-in type="range"|data-tamreen-out type="range"/);
   assert.match(styles, /\.tamreen-selection-readout/);
+});
+
+
+test('Tamreen recording shows a live elapsed-time clock and comparison has dual-window transport', () => {
+  const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+  const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+  assert.match(app, /Recording · ' \+ Math\.floor\(elapsed \/ 60\)/);
+  assert.match(app, /recordingClock = setInterval\(updateRecordingClock, 250\)/);
+  assert.match(app, /clearRecordingClock\(\)/);
+  assert.match(tamreen, /data-tamreen-stop/);
+  assert.match(tamreen, /data-tamreen-mute="ustad"/);
+  assert.match(tamreen, /data-tamreen-mute="student"/);
+  assert.match(tamreen, /function updateTrackPlayLabel/);
+  assert.match(tamreen, /function updateSimilarity/);
+  assert.match(tamreen, /earthMover\/Math\.max\(1,a\.length-1\)/);
+  assert.match(tamreen, /ustadTrimStart/);
+  assert.match(tamreen, /data-tamreen-emd/);
+  assert.match(tamreen, /data-tamreen-euclidean/);
+  assert.match(css, /\.tamreen-close svg path \{[^}]*stroke:currentColor/s);
+  assert.match(css, /\.tamreen-transport/);
+  assert.match(css, /\.tamreen-metrics/);
 });
