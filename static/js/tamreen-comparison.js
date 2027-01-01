@@ -52,7 +52,7 @@
           <div class="tamreen-transport"><button class="tamreen-main-play" type="button" data-tamreen-both disabled>${icon('both')}<span>Play together</span></button><button class="tamreen-stop" type="button" data-tamreen-stop disabled aria-label="Stop both recordings">${icon('stop')}<span>Stop</span></button></div><p class="tamreen-status" data-tamreen-status role="status">Loading both recordings…</p>
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
-        <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On the Student waveform, drag the highlighted window to move it. Drag either edge to change its length. Your saved recording is never altered.</p></section>
+        <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On either waveform, drag the highlighted window to move it or drag an edge to resize it. Each recording has its own listening window; your saved recording is never altered.</p></section>
         <footer class="tamreen-foot"><div class="tamreen-metrics"><div><strong data-tamreen-emd>—</strong><small>Earth Mover’s Distance</small></div><div><strong data-tamreen-euclidean>—</strong><small>Euclidean distance</small></div></div><p>Lower distances indicate more similar amplitude envelopes. This experimental signal comparison is not a Tajweed, pronunciation, or recitation-quality score.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
@@ -257,7 +257,7 @@
   }
   function stopAll() {
     ustadAudio.pause(); studentAudio.pause(); setBothLabel(false);
-    const stopButton=dialog.querySelector('[data-tamreen-stop]'); if(stopButton) stopButton.disabled=false;
+    const stopButton=dialog.querySelector('[data-tamreen-stop]'); if(stopButton) stopButton.disabled=!(ustadAudio.dataset.ready==='true'&&studentAudio.dataset.ready==='true');
   }
   function setBothLabel(playing) {
     const button = dialog.querySelector('[data-tamreen-both]');
