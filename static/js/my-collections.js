@@ -226,7 +226,7 @@ function renderPage(playbackIndex, playbackCollectionId) {
     return '<article class="my-collection-card" data-collection-card="'+esc(c.id)+'"><div class="my-collection-cover" aria-hidden="true"><img src="static/images/quran-player-artwork.svg" alt="" loading="lazy"><span>✦</span></div><header><div><h2>'+esc(c.name)+'</h2><span>'+c.items.length+' saved '+(c.items.length===1?'passage':'passages')+'</span></div><div><button type="button" data-play-collection="'+esc(c.id)+'" '+(c.items.length?'':'disabled')+' aria-label="Play all passages in '+esc(c.name)+'">▶ Play all</button><button type="button" data-repeat-collection="'+esc(c.id)+'" aria-pressed="'+String(Boolean(c.repeat))+'">Repeat '+(c.repeat?'on':'off')+'</button><button type="button" data-rename-collection="'+esc(c.id)+'">Rename</button>'+(c.id==='favourites'?'':'<button type="button" data-delete-collection="'+esc(c.id)+'">Delete</button>')+'</div></header>'+(items?'<ul>'+items+'</ul>':'<p class="my-collection-empty">Your saved passages will appear here.</p>')+'</article>';
   }).join('')+'</div><button type="button" class="my-collections-back" id="backFromCollections">Back to Home</button></section>';
   $('#createCollectionPage').onclick=()=>createCollection();
-  $('#backFromCollections').onclick=()=>{location.hash='';};
+  $('#backFromCollections').onclick=()=>{const homeNav=document.querySelector('[data-nav-action="home"]');if(homeNav)homeNav.click();else location.hash='';};
   reader.onclick=handlePageClick;
   let dragged=null;
   reader.querySelectorAll('[data-sort-collection]').forEach(item=>{
@@ -280,6 +280,10 @@ async function openPage() {
 function handleRoute() {
   if (location.hash === '#/collections') { renderPage(); return; }
   if (/^#\/(?:dua|duas|ziyarat|ziyarats)(?:\/|$)/i.test(location.hash || '')) return;
+  if (!location.hash && document.body.classList.contains('my-collections-active')) {
+    const homeNav=document.querySelector('[data-nav-action="home"]');
+    if(homeNav){homeNav.click();return;}
+  }
   restoreQuranSidebar();
 }
 document.addEventListener('click',e=>{
