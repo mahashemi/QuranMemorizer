@@ -325,9 +325,9 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /const ustadEnd = ustadTrimEnd > ustadTrimStart \? ustadTrimEnd : buffers\.ustad\.duration/);
   assert.match(tamreen, /const studentEnd = trimEnd > trimStart \? trimEnd : buffers\.student\.duration/);
   assert.match(css, /\.tamreen-track-head > div:not\(\.tamreen-track-actions\) \{[\s\S]*?flex-direction:row/);
-  assert.match(css, /\[data-tamreen-play\] \{[\s\S]*?background:#21865a/);
-  assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
-  assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
+  assert.match(css, /\[data-tamreen-play\]::before \{[^}]*background:#21865a/);
+  assert.match(css, /\[data-tamreen-reset-track\]::before \{[^}]*background:#3978bd/);
+  assert.match(css, /\[data-tamreen-mute\]::before \{[^}]*background:#b87920/);
   assert.match(tamreen, /function mfccFrames\(/);
   assert.match(tamreen, /function dtwAcousticDistance\(/);
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);
