@@ -310,14 +310,17 @@ test('Tamreen MFCC-DTW comparison handles identical, time-stretched, different, 
 });
 
 
-test('Tamreen score calibration remaps raw DTW distance without recalculating audio', () => {
+test('Tamreen composite score uses adjustable component weights instead of distance calibration', () => {
   const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
-  assert.match(tamreen, /data-tamreen-full-distance/);
-  assert.match(tamreen, /data-tamreen-zero-distance/);
+  assert.match(tamreen, /data-tamreen-weight="spectral"/);
+  assert.match(tamreen, /data-tamreen-weight="envelope"/);
+  assert.match(tamreen, /data-tamreen-weight="timing"/);
+  assert.match(tamreen, /function amplitudeEnvelopeSimilarity\(/);
+  assert.match(tamreen, /function normalizeComponentWeights\(/);
+  assert.match(tamreen, /function renderComponentBreakdown\(/);
   assert.match(tamreen, /lastAcousticDistance = distance/);
-  assert.match(tamreen, /function renderCalibratedSimilarity\(/);
-  assert.match(tamreen, /Raw acoustic distance:/);
   assert.match(tamreen, /stop: '<rect x="6" y="6" width="12" height="12" fill="currentColor"/);
+  assert.doesNotMatch(tamreen, /data-tamreen-full-distance|data-tamreen-zero-distance/);
 });
 
 test('Tamreen recording shows a live elapsed-time clock and comparison has dual-window transport', () => {
@@ -344,7 +347,6 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);
   assert.match(tamreen, /\(zeroDistance - lastAcousticDistance\) \/ \(zeroDistance - fullDistance\) \* 100/);
   assert.match(tamreen, /coefficients = 12/);
-  assert.ok(tamreen.includes('function renderCalibratedSimilarity('));
   assert.match(tamreen, /Dynamic Time Warping/);
   assert.match(tamreen, /This is not speech recognition/);
   assert.doesNotMatch(tamreen, /Bhattacharyya overlap/);
