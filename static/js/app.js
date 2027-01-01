@@ -887,8 +887,10 @@ function updateAyaUI(scrollReader) {
 function showMobileHeader() {
   const s = getCurrentReading();
   if (!s) return;
-  el.mobHdrSura.textContent = getReadingHeaderTitle(s);
-  el.mobHdrSub.textContent = (isCollectionReading() ? 'Line ' : 'Aya ') + state.aya + ' of ' + s.ayaCount;
+  const domain = state.activeCollection === 'duas' ? 'Dua' : state.activeCollection === 'ziyarats' ? 'Ziyarat' : 'Qur’an';
+  el.mobHdrSura.textContent = domain;
+  el.mobHdrSub.hidden = true;
+  el.mobHdrSub.textContent = '';
 }
 
 function updateStatus() {
