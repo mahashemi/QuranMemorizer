@@ -293,7 +293,7 @@ document.addEventListener('click',e=>{
 const reader=$('#reader');
 if(reader&&'MutationObserver'in window)new MutationObserver(decorateReader).observe(reader,{childList:true});
 window.addEventListener('hashchange',handleRoute);
-window.QuranMemorizerCollections=Object.freeze({open:openPage,refresh:()=>{data=load();decorateReader();}});
+window.QuranMemorizerCollections=Object.freeze({...window.QuranMemorizerCollections,open:openPage,refresh:()=>{data=load();decorateReader();}});
 ensureUI();
 if(location.hash==='#/collections')renderPage();
 decorateReader();
