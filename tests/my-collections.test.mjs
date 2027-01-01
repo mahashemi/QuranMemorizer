@@ -144,3 +144,8 @@ test('A direct Collections route waits for the shared reader to finish initializ
   assert.match(moduleSource, /Promise\.resolve\(window\.QuranMemorizerReader\?\.ready\)/);
   assert.match(moduleSource, /if\(location\.hash==='#\/collections'\)renderPage\(\)/);
 });
+
+test('The drawer never hard-codes Qur’an as active; only the selected navigation action is highlighted', () => {
+  assert.doesNotMatch(styles, /\.global-nav-list \\[data-nav-action="quran"\\] \\{/);
+  assert.match(styles, /\.global-nav-list button\.active/);
+});
