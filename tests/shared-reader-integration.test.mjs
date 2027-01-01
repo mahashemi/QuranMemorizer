@@ -345,7 +345,8 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /function mfccFrames\(/);
   assert.match(tamreen, /function dtwAcousticDistance\(/);
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);
-  assert.match(tamreen, /\(zeroDistance - lastAcousticDistance\) \/ \(zeroDistance - fullDistance\) \* 100/);
+  assert.match(tamreen, /Math\.exp\(-3\.2 \* distance\) \* 100/);
+  assert.match(tamreen, /activeWeight \? sum\/activeWeight : 0/);
   assert.match(tamreen, /coefficients = 12/);
   assert.match(tamreen, /Dynamic Time Warping/);
   assert.match(tamreen, /This is not speech recognition/);
