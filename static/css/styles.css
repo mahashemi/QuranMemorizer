@@ -2490,3 +2490,114 @@ body.tamreen-open { overflow:hidden; }
   .tamreen-similarity-card { align-items:stretch; flex-direction:column; gap:11px; padding:12px; }
   .tamreen-calculate { width:100%; }
 }
+
+
+/* Tamreen track header: keep identity and transport controls on one line. */
+.tamreen-track-head {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+.tamreen-track-head > div:not(.tamreen-track-actions) {
+  display:flex;
+  flex:0 1 auto;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.tamreen-track-head > div:not(.tamreen-track-actions) strong {
+  white-space:nowrap;
+}
+.tamreen-track-head > div:not(.tamreen-track-actions) small {
+  white-space:nowrap;
+}
+.tamreen-track-actions {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  margin-left:auto;
+}
+.tamreen-track-actions .tamreen-icon-btn {
+  display:grid;
+  flex:0 0 36px;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:12px;
+  transition:transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.tamreen-track-actions .tamreen-icon-btn:hover:not(:disabled) {
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tamreen-track-actions [data-tamreen-play] {
+  color:#fff;
+  background:#21865a;
+  border-color:#21865a;
+}
+.tamreen-track-actions [data-tamreen-play]:hover:not(:disabled) {
+  color:#fff;
+  background:#176b47;
+  border-color:#176b47;
+}
+.tamreen-track-actions [data-tamreen-reset-track] {
+  color:#fff;
+  background:#3978bd;
+  border-color:#3978bd;
+}
+.tamreen-track-actions [data-tamreen-reset-track]:hover:not(:disabled) {
+  color:#fff;
+  background:#285f9c;
+  border-color:#285f9c;
+}
+.tamreen-track-actions [data-tamreen-mute] {
+  color:#fff;
+  background:#b87920;
+  border-color:#b87920;
+}
+.tamreen-track-actions [data-tamreen-mute]:hover:not(:disabled) {
+  color:#fff;
+  background:#945c13;
+  border-color:#945c13;
+}
+.tamreen-track-actions [data-tamreen-mute].is-muted {
+  color:#344054;
+  background:#e4e8ef;
+  border-color:#c8d0dc;
+}
+.tamreen-track-actions [data-tamreen-mute].is-muted:hover:not(:disabled) {
+  color:#202b3a;
+  background:#d4dce7;
+  border-color:#aeb9c8;
+}
+.tamreen-track-actions .tamreen-icon-btn:disabled {
+  opacity:.42;
+  cursor:not-allowed;
+}
+@media(max-width:560px) {
+  .tamreen-track-head { gap:7px; }
+  .tamreen-track-head > div:not(.tamreen-track-actions) { flex-direction:column; align-items:flex-start; gap:1px; }
+  .tamreen-track-actions { gap:5px; }
+  .tamreen-track-actions .tamreen-icon-btn { flex-basis:32px; width:32px; height:32px; border-radius:10px; }
+}
+
+
+/* Explain the experimental waveform score without obscuring the result. */
+.tamreen-score-line{display:flex;align-items:center;gap:8px}
+.tamreen-info{position:relative;flex:0 0 auto}
+.tamreen-info>summary{display:grid;place-items:center;width:21px;height:21px;border:1px solid currentColor;border-radius:50%;font-size:13px;font-weight:800;line-height:1;cursor:pointer;list-style:none;opacity:.78}
+.tamreen-info>summary::-webkit-details-marker{display:none}
+.tamreen-info>summary:focus-visible{outline:2px solid var(--tamreen-accent,#6b9bd5);outline-offset:3px}
+.tamreen-info[open]>summary{background:rgba(107,155,213,.18);opacity:1}
+.tamreen-info-popover{position:absolute;z-index:20;right:0;bottom:calc(100% + 10px);width:min( min(360px, calc(100vw - 48px)), 360px);max-height:min(60vh,420px);overflow:auto;padding:14px 16px;border:1px solid rgba(130,150,170,.35);border-radius:12px;background:var(--tamreen-panel,#17221f);color:var(--tamreen-text,#f4f7f5);box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:12px;line-height:1.5;text-align:left}
+.tamreen-info-popover strong{display:block;margin-bottom:6px}
+.tamreen-info-popover p{margin:7px 0}
+.tamreen-info-popover ol{margin:7px 0;padding-left:19px}
+.tamreen-info-popover li{margin:3px 0}

@@ -54,7 +54,7 @@
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
         <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On either waveform, drag the highlighted window to move it or drag an edge to resize it. Each recording has its own listening window; your saved recording is never altered.</p></section>
-        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">WAVEFORM SIMILARITY</span><strong data-tamreen-similarity>—%</strong><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><p>An experimental pattern-overlap indicator for the selected sections. It does not judge words, Tajweed, pronunciation, or recitation quality.</p></footer>
+        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">ACOUSTIC SIMILARITY</span><div class="tamreen-score-line"><strong data-tamreen-similarity>—%</strong><details class="tamreen-info"><summary aria-label="How acoustic similarity is calculated" title="How is this calculated?">i</summary><div class="tamreen-info-popover" role="note"><strong>What does this score mean?</strong><p>This compares the <b>sound characteristics</b> of the selected recordings. It is more informative than comparing loudness patterns alone.</p><ol><li>Audio is analysed in short, overlapping frames.</li><li>Each frame is converted into 12 MFCC sound-feature values, which describe its spectral shape.</li><li>Cosine distance compares frame features; Dynamic Time Warping aligns similar sounds despite differences in speaking speed.</li><li>The average alignment distance is converted to a 0–100 acoustic similarity score.</li></ol><p>A higher score means the recordings have more similar acoustic patterns. Different words will often sound less similar, but this is <b>not guaranteed</b>.</p><p>This is not speech recognition. It does not verify the words, phonemes, Tajweed, pronunciation correctness, or recitation quality. Treat the score as experimental feedback, not an accuracy grade.</p></div></details></div><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><p>Experimental acoustic feedback for the selected sections—not a word-accuracy, Tajweed, or recitation-quality grade.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
     document.body.appendChild(dialog);
@@ -181,13 +181,31 @@
         bytes = await response.arrayBuffer();
       }
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) throw new Error('This browser does not provide Web Audio decoding.');
       const ctx = new Ctx();
-      try { buffers[which] = await ctx.decodeAudioData(bytes.slice(0)); }
-      finally { await ctx.close(); }
+      try {
+        // Support both Promise-based and callback-based decodeAudioData implementations.
+        // Firefox and Chromium have differed across versions in how the returned value is exposed.
+        buffers[which] = await new Promise((resolve, reject) => {
+          let settled = false;
+          const succeed = decoded => { if (!settled) { settled = true; resolve(decoded); } };
+          const fail = error => { if (!settled) { settled = true; reject(error || new Error('Audio decoding failed')); } };
+          try {
+            const result = ctx.decodeAudioData(bytes.slice(0), succeed, fail);
+            if (result && typeof result.then === 'function') result.then(succeed, fail);
+          } catch (error) { fail(error); }
+        });
+      } finally {
+        // A close failure must not discard audio that was decoded successfully.
+        try { await ctx.close(); } catch (_) {}
+      }
       drawWave(which);
-    } catch (_) {
+    } catch (error) {
       canvas.classList.add('is-unavailable');
+      canvas.dataset.decodeError = error && error.message ? error.message : 'Audio decoding failed';
+      console.warn('Tamreen waveform decoding failed for ' + which + '.', error);
+      const status = dialog.querySelector('[data-tamreen-status]');
+      if (status) status.textContent = 'Waveform analysis could not decode one recording in this browser. Try reloading the recording; audio playback may still work.';
     }
   }
   function drawWave(which) {
@@ -232,21 +250,98 @@
         : 'Waiting for both recordings to load…';
     }
   }
-  function waveformEnvelope(buffer, startSeconds, endSeconds, bins = 128) {
-    if (!buffer) return null;
+  // Compact MFCC extraction: spectral features are substantially more discriminative
+  // than an amplitude envelope, while remaining dependency-free in the browser.
+  function mfccFrames(buffer, startSeconds, endSeconds) {
+    if (!buffer || !buffer.numberOfChannels || !buffer.length || !Number.isFinite(buffer.sampleRate)) return null;
     const channel = buffer.getChannelData(0);
-    const from = Math.max(0, Math.min(channel.length - 1, Math.floor(startSeconds * buffer.sampleRate)));
-    const to = Math.max(from + 1, Math.min(channel.length, Math.floor(endSeconds * buffer.sampleRate)));
-    const envelope = new Array(bins).fill(0);
-    for (let i = 0; i < bins; i++) {
-      const binStart = from + Math.floor(i * (to - from) / bins);
-      const binEnd = Math.max(binStart + 1, from + Math.floor((i + 1) * (to - from) / bins));
-      let sum = 0;
-      for (let j = binStart; j < Math.min(to, binEnd); j++) sum += Math.abs(channel[j] || 0);
-      envelope[i] = sum / Math.max(1, Math.min(to, binEnd) - binStart);
+    const rate = buffer.sampleRate;
+    const duration = channel.length / rate;
+    const from = Math.max(0, Math.min(channel.length, Math.floor(Math.max(0, startSeconds || 0) * rate)));
+    const requestedEnd = Number.isFinite(endSeconds) && endSeconds > 0 ? endSeconds : duration;
+    const to = Math.max(from, Math.min(channel.length, Math.floor(requestedEnd * rate)));
+    if (to - from < Math.floor(rate * 0.08)) return null;
+
+    const fftSize = 2048, frameSize = Math.min(Math.round(rate * 0.025), fftSize);
+    const hop = Math.max(1, Math.round(rate * 0.010));
+    const filters = 24, coefficients = 12;
+    const hzToMel = hz => 2595 * Math.log10(1 + hz / 700);
+    const melToHz = mel => 700 * (Math.pow(10, mel / 2595) - 1);
+    const maxMel = hzToMel(rate / 2);
+    const points = Array.from({ length: filters + 2 }, (_, i) => Math.floor((fftSize + 1) * melToHz(maxMel * i / (filters + 1)) / rate));
+    const window = Array.from({ length: frameSize }, (_, i) => 0.54 - 0.46 * Math.cos(2 * Math.PI * i / Math.max(1, frameSize - 1)));
+    const frames = [];
+    for (let offset = from; offset + frameSize <= to; offset += hop) {
+      const real = new Float64Array(fftSize), imag = new Float64Array(fftSize);
+      let previous = channel[offset] || 0;
+      for (let i = 0; i < frameSize; i++) {
+        const sample = channel[offset + i] || 0;
+        real[i] = (sample - 0.97 * previous) * window[i];
+        previous = sample;
+      }
+      // Iterative radix-2 FFT.
+      for (let i = 1, j = 0; i < fftSize; i++) {
+        let bit = fftSize >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) { [real[i], real[j]] = [real[j], real[i]]; [imag[i], imag[j]] = [imag[j], imag[i]]; }
+      }
+      for (let len = 2; len <= fftSize; len <<= 1) {
+        const angle = -2 * Math.PI / len, wr0 = Math.cos(angle), wi0 = Math.sin(angle);
+        for (let base = 0; base < fftSize; base += len) {
+          let wr = 1, wi = 0;
+          for (let k = 0; k < len / 2; k++) {
+            const even = base + k, odd = even + len / 2;
+            const tr = wr * real[odd] - wi * imag[odd], ti = wr * imag[odd] + wi * real[odd];
+            real[odd] = real[even] - tr; imag[odd] = imag[even] - ti;
+            real[even] += tr; imag[even] += ti;
+            const nextWr = wr * wr0 - wi * wi0; wi = wr * wi0 + wi * wr0; wr = nextWr;
+          }
+        }
+      }
+      const power = new Float64Array(fftSize / 2 + 1);
+      for (let k = 0; k < power.length; k++) power[k] = (real[k] * real[k] + imag[k] * imag[k]) / fftSize;
+      const energies = [];
+      for (let m = 0; m < filters; m++) {
+        const left = points[m], center = points[m + 1], right = points[m + 2];
+        let energy = 0;
+        for (let k = left; k < center; k++) energy += power[k] * (k - left) / Math.max(1, center - left);
+        for (let k = center; k <= right; k++) energy += power[k] * (right - k) / Math.max(1, right - center);
+        energies.push(Math.log(Math.max(1e-12, energy)));
+      }
+      const vector = [];
+      for (let c = 1; c <= coefficients; c++) {
+        let value = 0;
+        for (let m = 0; m < filters; m++) value += energies[m] * Math.cos(Math.PI * c * (m + 0.5) / filters);
+        vector.push(value * Math.sqrt(2 / filters));
+      }
+      const norm = Math.sqrt(vector.reduce((sum, value) => sum + value * value, 0));
+      if (norm > 1e-9) frames.push(vector.map(value => value / norm));
     }
-    const total = envelope.reduce((sum, value) => sum + value, 0);
-    return total > 0 ? envelope.map(value => value / total) : null;
+    return frames.length >= 3 ? frames : null;
+  }
+  function dtwAcousticDistance(reference, student) {
+    if (!reference || !student) return null;
+    const n = reference.length, m = student.length;
+    if (!n || !m || n * m > 250000) return null;
+    const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.22));
+    const previous = new Float64Array(m + 1).fill(Infinity);
+    const current = new Float64Array(m + 1).fill(Infinity);
+    previous[0] = 0;
+    for (let i = 1; i <= n; i++) {
+      current.fill(Infinity);
+      const from = Math.max(1, i - band), to = Math.min(m, i + band);
+      for (let j = from; j <= to; j++) {
+        const a = reference[i - 1], b = student[j - 1];
+        let dot = 0;
+        for (let k = 0; k < a.length; k++) dot += a[k] * b[k];
+        const cost = 1 - Math.max(-1, Math.min(1, dot));
+        current[j] = cost + Math.min(previous[j], current[j - 1], previous[j - 1]);
+      }
+      previous.set(current);
+    }
+    const distance = previous[m] / Math.max(n, m);
+    return Number.isFinite(distance) ? distance : null;
   }
   function setSimilarityState(message, buttonLabel) {
     const state = dialog.querySelector('[data-tamreen-similarity-state]');
@@ -268,15 +363,25 @@
     if (!similarityCalculated) setSimilarityState('Ready when you are', 'Calculate similarity');
   }
   function calculateSimilarity() {
-    const ustad = waveformEnvelope(buffers.ustad, ustadTrimStart, ustadTrimEnd);
-    const student = waveformEnvelope(buffers.student, trimStart, trimEnd);
-    if (!ustad || !student) {
-      setSimilarityState('Could not analyse a silent or unavailable section', 'Try again');
+    if (!buffers.ustad || !buffers.student) {
+      setSimilarityState('Audio analysis is still loading. Please try again shortly.', 'Try again');
       return;
     }
-    // Bhattacharyya coefficient measures overlap between normalized amplitude envelopes.
-    const overlap = ustad.reduce((sum, value, index) => sum + Math.sqrt(value * student[index]), 0);
-    const percent = Math.max(0, Math.min(100, overlap * 100));
+    const ustadEnd = ustadTrimEnd > ustadTrimStart ? ustadTrimEnd : buffers.ustad.duration;
+    const studentEnd = trimEnd > trimStart ? trimEnd : buffers.student.duration;
+    const ustad = mfccFrames(buffers.ustad, ustadTrimStart, ustadEnd);
+    const student = mfccFrames(buffers.student, trimStart, studentEnd);
+    if (!ustad || !student) {
+      setSimilarityState('The selected sections are too short or contain no usable audio. Choose a longer section and try again.', 'Try again');
+      return;
+    }
+    const distance = dtwAcousticDistance(ustad, student);
+    if (!Number.isFinite(distance)) {
+      setSimilarityState('These sections could not be aligned for comparison. Try shorter sections.', 'Try again');
+      return;
+    }
+    // Exponential mapping keeps the result bounded while preserving distance ordering.
+    const percent = Math.max(0, Math.min(100, Math.exp(-3.2 * distance) * 100));
     dialog.querySelector('[data-tamreen-similarity]').textContent = Math.round(percent) + '%';
     similarityCalculated = true;
     setSimilarityState('Based on the current selected sections', 'Recalculate similarity');
