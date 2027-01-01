@@ -2257,6 +2257,7 @@ async function openCollectionReading(collection, readingId, section, textMeta, c
     activeRecorder.stop();
     toast('Recording stopped and will be saved before changing reading.');
   }
+  if (activePlaylist) closeQuranPlaylist();
   stopAll();
   const title = textMeta && textMeta.title ? textMeta.title : manifest.title || readingId;
   const arabicTitle = textMeta && textMeta.arabicTitle ? textMeta.arabicTitle : '';
@@ -3403,7 +3404,8 @@ window.QuranMemorizerReader = Object.freeze({
     return true;
   },
   showCollectionCatalog(collection, catalog) {
-    stopAll();
+    if (activePlaylist) closeQuranPlaylist();
+    else stopAll();
     state.activeCollection = collection;
     state.activeReading = null;
     state.collectionCatalog = catalog || null;
