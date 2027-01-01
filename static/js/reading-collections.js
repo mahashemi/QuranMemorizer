@@ -63,7 +63,7 @@ function setDomain(domain) {
     const mobileTitle = $('#mobHdrSura');
     const mobileSubtitle = $('#mobHdrSub');
     if (mobileTitle) mobileTitle.textContent = domainTitle;
-    if (mobileSubtitle) mobileSubtitle.textContent = 'Reading library';
+    if (mobileSubtitle) { mobileSubtitle.hidden = false; mobileSubtitle.textContent = 'Reading library'; }
   }
   document.title = domainTitle + ' — QuranMemorizer';
 }
