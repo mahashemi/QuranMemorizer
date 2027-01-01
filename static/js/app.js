@@ -641,6 +641,9 @@ function markCurrentSura() {
    10. AYA LIST
    ================================================================== */
 function renderAyaList(num) {
+  // The collection sidebar owns this pane while its route is active. A delayed
+  // Qur’an load from the previous view must never replace saved passages.
+  if (window.location.hash === '#/collections') return;
   const s = getCurrentReading();
   if (!s) { el.ayaList.innerHTML = ''; return; }
   const label = isCollectionReading() ? 'lines' : 'ayat';
@@ -2396,8 +2399,12 @@ async function playCollectionTrack(section) {
   }
 }
 
-async function playTrack(sura, aya) {
-  if (isCollectionReading()) return playCollectionTrack(aya);
+async function playTrack(sura, aya, options) {
+  // Collection playlists use an explicit Qur’an adapter. Do not let stale
+  // Dua/Ziyarat reader state redirect a saved Qur’an Ayah into line-recording
+  // playback.
+  const forceQuran = Boolean(options && options.forceQuran);
+  if (!forceQuran && isCollectionReading()) return playCollectionTrack(aya);
   audio.pause();
   if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
   if (activeRecitationObjectUrl) { URL.revokeObjectURL(activeRecitationObjectUrl); activeRecitationObjectUrl = null; }
@@ -2410,48 +2417,51 @@ async function playTrack(sura, aya) {
   if (aya > 0) {
     try {
       const custom = await getUserRecording(sura, aya);
-      if (requestId !== playbackRequestId) return;
+      if (requestId !== playbackRequestId) return false;
       if (custom && custom.blob) {
-        if (activeRecordingObjectUrl) URL.revokeObjectURL(activeRecordingObjectUrl);
         activeRecordingObjectUrl = URL.createObjectURL(custom.blob);
         setAudioSource(activeRecordingObjectUrl);
-        try {
-          await audio.play();
-          return;
-        } catch (playError) {
-          if (requestId !== playbackRequestId) return;
-          // Unsupported recording codecs should not prevent default recitation playback.
-        }
+        try { await audio.play(); return true; }
+        catch (playError) { if (requestId !== playbackRequestId) return false; }
       }
     } catch (error) {
       // Fall back to the selected reciter if local storage is unavailable.
     }
   }
-  if (requestId !== playbackRequestId) return;
+  if (requestId !== playbackRequestId) return false;
   if (aya > 0) {
     try {
       const cached = await getCachedRecitation(sura, aya);
-      if (requestId !== playbackRequestId) return;
+      if (requestId !== playbackRequestId) return false;
       if (cached && cached.blob instanceof Blob && cached.blob.size > 0) {
         if (activeRecitationObjectUrl) URL.revokeObjectURL(activeRecitationObjectUrl);
         activeRecitationObjectUrl = URL.createObjectURL(cached.blob);
         setAudioSource(activeRecitationObjectUrl);
-        try { await audio.play(); return; }
+        try { await audio.play(); return true; }
         catch (cachedPlayError) {
-          if (requestId !== playbackRequestId) return;
+          if (requestId !== playbackRequestId) return false;
           URL.revokeObjectURL(activeRecitationObjectUrl);
           activeRecitationObjectUrl = null;
         }
       }
     } catch (cacheError) { console.warn('Could not read offline recitation; streaming instead.', cacheError); }
   }
-  if (requestId !== playbackRequestId) return;
-  setAudioSource(trackUrl(sura, aya));
-  audio.play().catch(err => {
-    if (err && err.name === 'NotAllowedError') {
-      toast('Browser blocked autoplay — press ▶ to start.');
-    }
-  });
+  if (requestId !== playbackRequestId) return false;
+  try {
+    setAudioSource(trackUrl(sura, aya));
+    await audio.play();
+    return true;
+  } catch (error) {
+    if (requestId !== playbackRequestId) return false;
+    playbackMode = 'idle';
+    state.started = false;
+    setNativePlaybackActive(false);
+    setPlayIcon(false);
+    toast(error && error.name === 'NotAllowedError'
+      ? 'Playback was blocked. Press Play to try again.'
+      : 'Could not play this Qur’an passage: ' + (error.message || 'audio unavailable'));
+    return false;
+  }
 }
 
 function replayCurrent() {
@@ -2558,8 +2568,10 @@ async function playPlaylistPosition(index, position, shouldPlay) {
     state.aya = target;
     state.playingAya = null;
     state.started = false;
-    if (shouldPlay) await playTrack(item.surah, target);
-    else updateNativeMediaMetadata(false);
+    if (shouldPlay) {
+      const started = await playTrack(item.surah, target, { forceQuran: true });
+      if (!started) return false;
+    } else updateNativeMediaMetadata(false);
   } else {
     target = Math.max(item.startLine, Math.min(item.endLine, Number(position) || item.startLine));
     const ok = await playCollectionPlaylistLine(item, target, shouldPlay);
@@ -2672,7 +2684,14 @@ function closeQuranPlaylist() {
 }
 
 function handleEnded() {
-  if (activePlaylist) { advancePlaylist(); return; }
+  if (activePlaylist) {
+    advancePlaylist().catch(error => {
+      console.error('Collection playback could not advance.', error);
+      closeQuranPlaylist();
+      toast('Collection playback stopped because the next passage could not be started.');
+    });
+    return;
+  }
   const s = getCurrentReading();
   if (!s) return;
   const total = s.ayaCount;
