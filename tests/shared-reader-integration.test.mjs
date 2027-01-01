@@ -344,7 +344,7 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);
   assert.match(tamreen, /\(zeroDistance - lastAcousticDistance\) \/ \(zeroDistance - fullDistance\) \* 100/);
   assert.match(tamreen, /12 MFCC/);
-  assert.match(tamreen, /function renderCalibratedSimilarity\\(/);
+  assert.ok(tamreen.includes('function renderCalibratedSimilarity('));
   assert.match(tamreen, /Dynamic Time Warping/);
   assert.match(tamreen, /not guaranteed/);
   assert.doesNotMatch(tamreen, /Bhattacharyya overlap/);
