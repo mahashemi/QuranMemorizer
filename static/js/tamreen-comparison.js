@@ -78,7 +78,8 @@
         const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
         const start = canvas.dataset.tamreenWave === 'student' ? trimStart : ustadTrimStart;
         const end = canvas.dataset.tamreenWave === 'student' ? trimEnd : ustadTrimEnd;
-        audio.currentTime = start + ratio * Math.max(0, end - start);
+        audio.currentTime = Math.max(start, Math.min(end, start + ratio * Math.max(0, end - start)));
+        updateTimes(canvas.dataset.tamreenWave); drawWave(canvas.dataset.tamreenWave);
       });
       canvas.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -111,7 +112,7 @@
           if (mode==='move') { const len=end-start; start=Math.max(0,Math.min(d-len,initialStart+delta)); end=start+len; }
           else if (mode==='start') start=Math.max(0,Math.min(initialEnd-min,initialStart+delta));
           else end=Math.min(d,Math.max(initialStart+min,initialEnd+delta));
-          setWindow(start,end); syncTrimLabels(); drawWave(which);
+          setWindow(start,end); syncTrimLabels(); invalidateSimilarity(); drawWave(which);
           if (!getAudio().paused && (getAudio().currentTime<start || getAudio().currentTime>=end)) getAudio().currentTime=start;
           event.preventDefault();
         });
@@ -287,9 +288,19 @@
     dialog.querySelector('[data-tamreen-length]').textContent = formatTime(Math.max(0,trimEnd-trimStart));
     drawWave('ustad'); drawWave('student');
   }
+  function resetTrack(which) {
+    const audio = which === 'ustad' ? ustadAudio : studentAudio;
+    const start = which === 'ustad' ? ustadTrimStart : trimStart;
+    audio.pause(); audio.currentTime = start;
+    updateTrackPlayLabel(which); updateTimes(which); drawWave(which);
+  }
   function stopAll() {
     isComparing = false;
-    ustadAudio.pause(); studentAudio.pause(); setBothLabel(false);
+    ustadAudio.pause(); studentAudio.pause();
+    if (ustadAudio.dataset.ready === 'true') ustadAudio.currentTime = ustadTrimStart;
+    if (studentAudio.dataset.ready === 'true') studentAudio.currentTime = trimStart;
+    setBothLabel(false); updateTrackPlayLabel('ustad'); updateTrackPlayLabel('student');
+    updateTimes('ustad'); updateTimes('student'); drawWave('ustad'); drawWave('student');
     const stopButton=dialog.querySelector('[data-tamreen-stop]'); if(stopButton) stopButton.disabled=!(ustadAudio.dataset.ready==='true'&&studentAudio.dataset.ready==='true');
   }
   function setBothLabel(playing) {
@@ -326,9 +337,12 @@
   }
   function playBoth() {
     if(ustadAudio.dataset.ready!=='true'||studentAudio.dataset.ready!=='true')return;
-    if(!ustadAudio.paused||!studentAudio.paused){stopAll();return;}
-    ustadAudio.currentTime = ustadTrimStart;
-    studentAudio.currentTime = trimStart;
+    if(!ustadAudio.paused||!studentAudio.paused){
+      ustadAudio.pause(); studentAudio.pause(); isComparing = false; setBothLabel(false);
+      updateTrackPlayLabel('ustad'); updateTrackPlayLabel('student'); return;
+    }
+    if (ustadAudio.currentTime < ustadTrimStart || ustadAudio.currentTime >= ustadTrimEnd) ustadAudio.currentTime = ustadTrimStart;
+    if (studentAudio.currentTime < trimStart || studentAudio.currentTime >= trimEnd) studentAudio.currentTime = trimStart;
     const speed = Number(dialog.querySelector('[data-tamreen-speed]').value);
     ustadAudio.playbackRate = speed;
     studentAudio.playbackRate = speed;
@@ -372,12 +386,15 @@
     if (playButton) { play(playButton.dataset.tamreenPlay).catch(() => {}); return; }
     if (event.target.closest('[data-tamreen-both]')) { playBoth(); return; }
     if (event.target.closest('[data-tamreen-stop]')) { stopAll(); return; }
+    const resetButton = event.target.closest('[data-tamreen-reset-track]');
+    if (resetButton) { resetTrack(resetButton.dataset.tamreenResetTrack); return; }
+    if (event.target.closest('[data-tamreen-calculate]')) { calculateSimilarity(); return; }
     const muteButton=event.target.closest('[data-tamreen-mute]');
     if(muteButton){const which=muteButton.dataset.tamreenMute;muted[which]=!muted[which];applyMute(which);return;}
     if (event.target.closest('[data-tamreen-reset]')) {
       trimStart = 0; trimEnd = Number.isFinite(studentAudio.duration) ? studentAudio.duration : 0;
       ustadTrimStart = 0; ustadTrimEnd = Number.isFinite(ustadAudio.duration) ? ustadAudio.duration : 0;
-      syncTrimLabels();
+      syncTrimLabels(); invalidateSimilarity();
     }
   }
   async function open(sura, aya) {
@@ -400,8 +417,8 @@
     dialog.querySelector('[data-tamreen-reference]').textContent = 'Surah ' + currentSura + ' · Ayah ' + currentAya;
     dialog.hidden = false;
     document.body.classList.add('tamreen-open');
-    dialog.querySelector('[data-tamreen-emd]').textContent = '—';
-    dialog.querySelector('[data-tamreen-euclidean]').textContent = '—';
+    dialog.querySelector('[data-tamreen-similarity]').textContent = '—%';
+    similarityCalculated = false; setSimilarityState('Choose sections, then calculate.', 'Calculate similarity');
     muted.ustad = false; muted.student = false; applyMute('ustad'); applyMute('student');
     dialog.querySelector('[data-tamreen-speed]').value = '1';
     dialog.querySelector('[data-tamreen-balance]').value = '50';
