@@ -2374,6 +2374,10 @@ body.collection-playback-active .player {
   border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent); outline:none;
 }
 .aya-recording .aya-compare-btn { color:var(--accent); border-color:var(--accent-border); background:var(--accent-soft); }
+.aya-recording .aya-ustad-btn { color:#c59a4a; border-color:rgba(197,154,74,.42); background:rgba(197,154,74,.10); }
+.aya-recording .aya-play-recording { color:#72a8df; border-color:rgba(114,168,223,.42); background:rgba(114,168,223,.10); }
+.aya-recording .aya-ustad-btn:hover,.aya-recording .aya-ustad-btn:focus-visible { color:#e0b75f; border-color:rgba(224,183,95,.72); background:rgba(197,154,74,.18); }
+.aya-recording .aya-play-recording:hover,.aya-recording .aya-play-recording:focus-visible { color:#9ac5f0; border-color:rgba(154,197,240,.72); background:rgba(114,168,223,.18); }
 .aya-recording .recording-icon-btn[hidden] { display:none; }
 .aya-recording .recording-icon-btn svg { width:18px; height:18px; }
 .tamreen-modal { position:fixed; inset:0; z-index:10050; display:grid; place-items:center; padding:clamp(10px,3vw,28px); }
