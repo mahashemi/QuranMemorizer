@@ -317,7 +317,6 @@ test('Tamreen score calibration remaps raw DTW distance without recalculating au
   assert.match(tamreen, /lastAcousticDistance = distance/);
   assert.match(tamreen, /function renderCalibratedSimilarity\\(/);
   assert.match(tamreen, /Raw acoustic distance:/);
-  assert.match(tamreen, /rx="2"/); // unrelated rounded icons may exist; square stop is checked below.
   assert.match(tamreen, /stop: '<rect x="6" y="6" width="12" height="12" fill="currentColor"/);
 });
 
