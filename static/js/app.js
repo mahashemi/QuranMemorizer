@@ -2398,6 +2398,7 @@ async function playCollectionTrack(section) {
 
 async function playTrack(sura, aya) {
   if (isCollectionReading()) return playCollectionTrack(aya);
+  audio.pause();
   if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
   if (activeRecitationObjectUrl) { URL.revokeObjectURL(activeRecitationObjectUrl); activeRecitationObjectUrl = null; }
   const requestId = ++playbackRequestId;
@@ -2504,6 +2505,8 @@ async function playCollectionPlaylistLine(item, line, shouldPlay) {
   if (!resolver || typeof resolver.resolveRecordingIdentity !== 'function') return false;
   const identity = await resolver.resolveRecordingIdentity(item.collection, item.readingId, line);
   if (!identity) { toast('This Dua or Ziyarat reference is no longer available.'); return false; }
+  audio.pause();
+  if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
   activePlaylistLine = line;
   state.playingAya = line;
   state.started = false;
