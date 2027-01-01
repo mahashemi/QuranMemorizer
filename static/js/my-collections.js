@@ -204,6 +204,9 @@ function renderPage(playbackIndex, playbackCollectionId) {
   const reader=$('#reader'),home=$('#homePage'); if(!reader)return;
   document.body.classList.add('reader-active','my-collections-active');
   document.body.classList.remove('collection-active','collection-reading');
+  const mobileTitle=$('#mobHdrSura'),mobileSubtitle=$('#mobHdrSub');
+  if(mobileTitle)mobileTitle.textContent='My Collections';
+  if(mobileSubtitle){mobileSubtitle.hidden=false;mobileSubtitle.textContent='Your saved reading';}
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
   reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
