@@ -260,7 +260,7 @@ async function openPage() {
   const api=window.QuranMemorizerReader;
   if(api&&api.closePlaylist)api.closePlaylist();
   else if(api&&api.stopPlayback)api.stopPlayback();
-  if(api&&api.isCollectionReading&&api.isCollectionReading())await api.exitCollection();
+  if(api&&api.getState&&api.getState()?.collection)await api.exitCollection();
   document.body.classList.add('reader-active');
   if($('#homePage'))$('#homePage').setAttribute('aria-hidden','true');
   location.hash='#/collections';
