@@ -119,7 +119,7 @@ test('Collection playback owns an explicit session while keeping the shared bott
   assert.match(app, /my-collections-active/);
   assert.match(app, /if \(!ready\) \{[\s\S]*?activePlaylist\.name \+ ' · audio unavailable'/);
   assert.match(app, /function closeQuranPlaylist\(\)[\s\S]*?classList\.remove\('collection-playback-active'\)/);
-  assert.match(styles, /body\.collection-playback-active \.player[\s\S]*?pointer-events:auto/);
+  assert.match(css, /body\.collection-playback-active \.player[\s\S]*?pointer-events:auto/);
 });
 
 test('A missing personal Dua/Ziyarat recording does not destroy the collection playback session', () => {
