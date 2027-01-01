@@ -75,9 +75,9 @@
         const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
         const audio = canvas.dataset.tamreenWave === 'ustad' ? ustadAudio : studentAudio;
         const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-        audio.currentTime = canvas.dataset.tamreenWave === 'student'
-          ? trimStart + ratio * Math.max(0, trimEnd - trimStart)
-          : ratio * duration;
+        const start = canvas.dataset.tamreenWave === 'student' ? trimStart : ustadTrimStart;
+        const end = canvas.dataset.tamreenWave === 'student' ? trimEnd : ustadTrimEnd;
+        audio.currentTime = start + ratio * Math.max(0, end - start);
       });
       canvas.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -142,7 +142,13 @@
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
     const node = dialog.querySelector('[data-tamreen-time="' + which + '"]');
     if (node) node.textContent = formatTime(audio.currentTime);
-    if (which === 'student' && active && trimEnd > trimStart && audio.currentTime >= trimEnd && !audio.paused) audio.pause();
+    const start = which === 'student' ? trimStart : ustadTrimStart;
+    const end = which === 'student' ? trimEnd : ustadTrimEnd;
+    if (active && end > start && audio.currentTime >= end && !audio.paused) {
+      const wasTogether = !ustadAudio.paused && !studentAudio.paused;
+      audio.pause();
+      if (wasTogether) stopAll();
+    }
   }
   function updateTrackMeta(which) {
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
@@ -278,8 +284,9 @@
     if (audio.dataset.ready !== 'true') return;
     if (!audio.paused) { audio.pause(); return; }
     audio.volume = muted[which] ? 0 : 1; other.volume = muted[which === 'ustad' ? 'student' : 'ustad'] ? 0 : 1;
-    if (which === 'student' && (audio.currentTime < trimStart || audio.currentTime >= trimEnd)) audio.currentTime = trimStart;
-    if (which === 'ustad' && audio.currentTime >= audio.duration) audio.currentTime = 0;
+    const start = which === 'student' ? trimStart : ustadTrimStart;
+    const end = which === 'student' ? trimEnd : ustadTrimEnd;
+    if (audio.currentTime < start || audio.currentTime >= end) audio.currentTime = start;
     audio.playbackRate = Number(dialog.querySelector('[data-tamreen-speed]').value);
     await audio.play();
   }
