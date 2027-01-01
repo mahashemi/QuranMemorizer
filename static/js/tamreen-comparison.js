@@ -61,6 +61,26 @@
     ustadAudio = dialog.querySelector('[data-tamreen-audio="ustad"]');
     studentAudio = dialog.querySelector('[data-tamreen-audio="student"]');
     dialog.addEventListener('click', onClick);
+    dialog.querySelectorAll('[data-tamreen-wave]').forEach(canvas => {
+      canvas.tabIndex = 0;
+      canvas.setAttribute('role', 'slider');
+      canvas.setAttribute('aria-label', canvas.dataset.tamreenWave + ' playback position');
+      canvas.addEventListener('click', event => {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const audio = canvas.dataset.tamreenWave === 'ustad' ? ustadAudio : studentAudio;
+        const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+        audio.currentTime = canvas.dataset.tamreenWave === 'student'
+          ? trimStart + ratio * Math.max(0, trimEnd - trimStart)
+          : ratio * duration;
+      });
+      canvas.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const audio = canvas.dataset.tamreenWave === 'ustad' ? ustadAudio : studentAudio;
+        audio.currentTime = Math.max(0, audio.currentTime + (event.key === 'ArrowRight' ? 2 : -2));
+      });
+    });
     dialog.addEventListener('input', onInput);
     dialog.addEventListener('change', onInput);
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) close(); });
