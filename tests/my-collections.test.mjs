@@ -126,3 +126,16 @@ test('My Collections extends rather than replaces the shared Dua and Ziyarat cat
   assert.match(moduleSource, /open:openPage/);
   assert.match(navigation, /collections\.openLibrary\(domain\)/);
 });
+
+test('Collections owns the active drawer selection and scopes the sidebar to the selected saved list', () => {
+  assert.match(moduleSource, /function syncCollectionsNavigation\(\)/);
+  assert.match(moduleSource, /button\.dataset\.navAction==='collections'/);
+  assert.match(moduleSource, /if\(playbackCollectionId&&data\.collections\.some/);
+  assert.match(moduleSource, /items\.innerHTML=selected&&selected\.items\.length\?/);
+  assert.match(moduleSource, /data-sidebar-item/);
+});
+test('The mobile header identifies Collections, Duas and Ziyarats as distinct destinations', () => {
+  assert.match(navigation, /headerTitle\.textContent = 'My Collections'/);
+  assert.match(navigation, /headerTitle\.textContent = normalized === 'duas' \? 'Duas' : 'Ziyarats'/);
+  assert.match(navigation, /body\.dataset\.navigationMode = normalized/);
+});
