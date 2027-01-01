@@ -206,8 +206,19 @@ function restoreQuranSidebar() {
   if (api && typeof api.restoreSidebar === 'function') api.restoreSidebar();
   else $('#sidebar')?.classList.remove('my-collections-sidebar');
 }
+function syncCollectionsNavigation() {
+  document.body.dataset.navigationMode='collections';
+  document.querySelectorAll('[data-nav-action]').forEach(button=>{
+    const active=button.dataset.navAction==='collections';
+    button.classList.toggle('active',active);
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+}
 function renderPage(playbackIndex, playbackCollectionId) {
   const reader=$('#reader'),home=$('#homePage'); if(!reader)return;
+  if(playbackCollectionId&&data.collections.some(c=>c.id===playbackCollectionId))selectedCollectionId=playbackCollectionId;
+  syncCollectionsNavigation();
   document.body.classList.add('reader-active','my-collections-active');
   document.body.classList.remove('collection-active','collection-reading');
   const mobileTitle=$('#mobHdrSura'),mobileSubtitle=$('#mobHdrSub');
@@ -247,15 +258,15 @@ function createCollection() {
   if(data.collections.some(c=>c.name.toLowerCase()===clean.toLowerCase())){notify('A collection with that name already exists.');return;}
   data.collections.push({id:id(),name:clean,createdAt:Date.now(),updatedAt:Date.now(),items:[]});persist();renderPage();
 }
-function handlePageClick(e) {
+async function handlePageClick(e) {
   const repeatCollection=e.target.closest('[data-repeat-collection]');
   if(repeatCollection){const c=data.collections.find(x=>x.id===repeatCollection.dataset.repeatCollection);if(c){stopPlaylistForCollection(c.id);c.repeat=!c.repeat;c.updatedAt=Date.now();persist();renderPage();}return;}
   const playOne=e.target.closest('[data-play-saved-one]');
-  if(playOne){const c=data.collections.find(x=>x.id===playOne.dataset.playSavedOne),item=c?.items[Number(playOne.dataset.index)],api=window.QuranMemorizerReader;if(item&&api&&api.openPlaylist){api.openPlaylist({id:c.id+'-item-'+playOne.dataset.index,name:c.name,items:[item],repeat:false,startIndex:0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});}return;}
+  if(playOne){const c=data.collections.find(x=>x.id===playOne.dataset.playSavedOne),item=c?.items[Number(playOne.dataset.index)],api=window.QuranMemorizerReader;if(item&&api&&api.openPlaylist){playOne.disabled=true;try{const started=await api.openPlaylist({id:c.id+'-item-'+playOne.dataset.index,name:c.name,items:[item],repeat:false,startIndex:0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});if(!started)notify('This passage could not be played. Check that its audio is available.');}catch(error){console.error('Saved passage playback failed.',error);notify('Could not play this saved passage.');}finally{if(playOne.isConnected)playOne.disabled=false;}}return;}
   const playCollection=e.target.closest('[data-play-collection]');
   const playSaved=e.target.closest('[data-play-saved]');
   const playTarget=playCollection||playSaved;
-  if(playTarget){const c=data.collections.find(x=>x.id===playTarget.dataset.playCollection||x.id===playTarget.dataset.playSaved);if(!c||!c.items.length)return;const api=window.QuranMemorizerReader;if(api&&api.openPlaylist){api.openPlaylist({id:c.id,name:c.name,items:c.items,repeat:Boolean(c.repeat),startIndex:playSaved?Number(playSaved.dataset.index):0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});}return;}
+  if(playTarget){const c=data.collections.find(x=>x.id===playTarget.dataset.playCollection||x.id===playTarget.dataset.playSaved);if(!c||!c.items.length)return;const api=window.QuranMemorizerReader;if(api&&api.openPlaylist){playTarget.disabled=true;try{const started=await api.openPlaylist({id:c.id,name:c.name,items:c.items,repeat:Boolean(c.repeat),startIndex:playSaved?Number(playSaved.dataset.index):0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});if(!started)notify('No playable passages were found in this collection.');}catch(error){console.error('Collection playback failed.',error);notify('Could not start this collection.');}finally{if(playTarget.isConnected)playTarget.disabled=false;}}return;}
   const move=e.target.closest('[data-move-saved]');
   if(move){const c=data.collections.find(x=>x.id===move.dataset.collection),index=Number(move.dataset.index),next=index+(move.dataset.moveSaved==='up'?-1:1);if(c&&next>=0&&next<c.items.length){stopPlaylistForCollection(c.id);[c.items[index],c.items[next]]=[c.items[next],c.items[index]];c.updatedAt=Date.now();persist();renderPage();}return;}
   const open=e.target.closest('[data-open-saved]');
@@ -269,9 +280,17 @@ function handlePageClick(e) {
 }
 async function openPage() {
   const api=window.QuranMemorizerReader;
-  if(api&&api.closePlaylist)api.closePlaylist();
-  else if(api&&api.stopPlayback)api.stopPlayback();
-  if(api&&api.getState&&api.getState()?.collection)await api.exitCollection();
+  try {
+    await api?.ready;
+    if(api&&api.closePlaylist)api.closePlaylist();
+    else if(api&&api.stopPlayback)api.stopPlayback();
+    if(api&&api.getState&&api.getState()?.collection)await api.exitCollection();
+  } catch(error) {
+    console.error('Could not close the previous reading view before opening Collections.',error);
+    notify('Could not switch to Collections cleanly. Please try again.');
+    return;
+  }
+  syncCollectionsNavigation();
   document.body.classList.add('reader-active');
   if($('#homePage'))$('#homePage').setAttribute('aria-hidden','true');
   location.hash='#/collections';
