@@ -87,6 +87,11 @@
     [ustadAudio, studentAudio].forEach((audio, index) => {
       audio.addEventListener('timeupdate', () => updateTimes(index ? 'student' : 'ustad'));
       audio.addEventListener('loadedmetadata', () => updateTrackMeta(index ? 'student' : 'ustad'));
+      audio.addEventListener('error', () => {
+        audio.dataset.ready = 'false';
+        const button = dialog.querySelector('[data-tamreen-play="' + (index ? 'student' : 'ustad') + '"]');
+        if (button) button.disabled = true;
+      });
       audio.addEventListener('ended', () => {
         if (ustadAudio.paused && studentAudio.paused) setBothLabel(false);
       });
@@ -97,7 +102,7 @@
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
     const node = dialog.querySelector('[data-tamreen-time="' + which + '"]');
     if (node) node.textContent = formatTime(audio.currentTime);
-    if (which === 'student' && active && audio.currentTime >= trimEnd && !audio.paused) audio.pause();
+    if (which === 'student' && active && trimEnd > trimStart && audio.currentTime >= trimEnd && !audio.paused) audio.pause();
   }
   function updateTrackMeta(which) {
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
@@ -112,6 +117,8 @@
       syncTrimLabels();
     }
     drawWave(which);
+    const playButton = dialog.querySelector('[data-tamreen-play="' + which + '"]');
+    if (playButton) { playButton.disabled = false; playButton.dataset.ready = 'true'; }
     updateMatch();
   }
   async function decodeWave(which, blobOrUrl) {
@@ -179,6 +186,7 @@
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
     const other = which === 'ustad' ? studentAudio : ustadAudio;
     other.pause();
+    if (audio.dataset.ready !== 'true') return;
     if (!audio.paused) { audio.pause(); return; }
     audio.volume = 1; other.volume = 1;
     if (which === 'student' && (audio.currentTime < trimStart || audio.currentTime >= trimEnd)) audio.currentTime = trimStart;
@@ -187,6 +195,7 @@
     await audio.play();
   }
   async function playBoth() {
+    if (ustadAudio.dataset.ready !== 'true' || studentAudio.dataset.ready !== 'true') return;
     if (!ustadAudio.paused || !studentAudio.paused) { stopAll(); return; }
     const start = Math.max(0, ustadAudio.currentTime || 0);
     ustadAudio.currentTime = start >= ustadAudio.duration ? 0 : start;
@@ -195,8 +204,14 @@
     ustadAudio.playbackRate = speed; studentAudio.playbackRate = speed;
     const balance = Number(dialog.querySelector('[data-tamreen-balance]').value) / 100;
     ustadAudio.volume = 1 - balance; studentAudio.volume = balance;
-    await Promise.allSettled([ustadAudio.play(), studentAudio.play()]);
-    setBothLabel(true);
+    const results = await Promise.allSettled([ustadAudio.play(), studentAudio.play()]);
+    const bothStarted = results.every(result => result.status === 'fulfilled');
+    setBothLabel(bothStarted);
+    if (!bothStarted) {
+      ustadAudio.pause(); studentAudio.pause();
+      const failed = results.find(result => result.status === 'rejected');
+      if (failed) console.warn('A comparison track could not start.', failed.reason);
+    }
   }
   function onInput(event) {
     const target = event.target;
@@ -241,6 +256,8 @@
     buffers = { ustad: null, student: null };
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(blob);
+    ustadAudio.dataset.ready = 'false'; studentAudio.dataset.ready = 'false';
+    dialog.querySelectorAll('[data-tamreen-play]').forEach(button => { button.disabled = true; });
     ustadAudio.src = api.getTamreenUstadUrl(currentSura, currentAya);
     studentAudio.src = objectUrl;
     dialog.querySelector('[data-tamreen-reference]').textContent = 'Surah ' + currentSura + ' · Ayah ' + currentAya;
