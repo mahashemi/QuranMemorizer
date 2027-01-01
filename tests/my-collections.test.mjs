@@ -111,3 +111,8 @@ test('The collection save action is delegated for Qur’an, Dua and Ziyarat read
   assert.match(moduleSource, /article\.dataset\.collection&&article\.dataset\.readingId/);
   assert.match(moduleSource, /savedInAny=data\.collections\.some\(c=>c\.items\.some\(x=>isReadingLine/);
 });
+
+test('Back to Home leaves the collection shell instead of only clearing its hash', () => {
+  assert.match(moduleSource, /const homeNav=document\.querySelector\('\[data-nav-action="home"\]'\)/);
+  assert.match(moduleSource, /if \(!location\.hash && document\.body\.classList\.contains\('my-collections-active'\)\)/);
+});
