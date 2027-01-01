@@ -772,10 +772,10 @@ function renderSura(restoreScrollTop) {
         '<div class="persian" dir="rtl" lang="fa">' + esc(translation.persian_text || '') + '</div>') : '') +
       (translation.meaning || translation.word_meanings ? '<details class="aya-meaning"><summary>Word meanings &amp; reflection</summary><div>' + esc(typeof (translation.meaning || translation.word_meanings) === 'string' ? (translation.meaning || translation.word_meanings) : JSON.stringify(translation.meaning || translation.word_meanings)) + '</div></details>' : '') +
       '<div class="aya-recording" data-recording-for="' + v.ayaNum + '">' +
-        '<button type="button" class="aya-ustad-btn recording-icon-btn" data-play-ustad="' + v.ayaNum + '" aria-label="Play Ustad recitation" title="Ustad">' + recordingActionIcon('play') + '</button>' +
+        (collectionMode ? '' : '<button type="button" class="aya-ustad-btn recording-icon-btn" data-play-ustad="' + v.ayaNum + '" aria-label="Play Ustad recitation" title="Ustad">' + recordingActionIcon('play') + '</button>') +
         '<button type="button" class="aya-record-btn recording-icon-btn" data-record-aya="' + v.ayaNum + '" aria-label="Record voice" title="Record">' + recordingActionIcon('mic') + '</button>' +
         '<button type="button" class="aya-play-recording recording-icon-btn" data-play-recording="' + v.ayaNum + '" aria-label="Play student recording" title="Student" hidden>' + recordingActionIcon('play') + '</button>' +
-        '<button type="button" class="aya-compare-btn recording-icon-btn" data-compare-aya="' + v.ayaNum + '" aria-label="Compare voices" title="Compare" hidden>' + recordingCompareIcon() + '</button>' +
+        (collectionMode ? '' : '<button type="button" class="aya-compare-btn recording-icon-btn" data-compare-aya="' + v.ayaNum + '" aria-label="Compare voices" title="Compare" hidden>' + recordingCompareIcon() + '</button>') +
         '<button type="button" class="aya-delete-recording recording-icon-btn" data-delete-recording="' + v.ayaNum + '" aria-label="Delete recording" title="Delete recording" hidden>' + recordingActionIcon('trash') + '</button>' +
         '<div class="recording-waveform" data-record-waveform="' + v.ayaNum + '" role="img" aria-label="Live microphone audio level" hidden>' + Array.from({ length: 28 }, () => '<span></span>').join('') + '</div>' +
         '<span class="aya-record-status" data-record-status="' + v.ayaNum + '" aria-live="polite"></span>' +
@@ -1861,10 +1861,10 @@ function refreshRecordingControls(sura) {
     const compareButton = card.querySelector('[data-compare-aya]');
     const deleteButton = card.querySelector('[data-delete-recording]');
     const recordButton = card.querySelector('[data-record-aya]');
-    if (!playButton || !compareButton || !deleteButton || !recordButton) return;
+    if (!playButton || !deleteButton || !recordButton) return;
     getUserRecording(sura, aya).then(record => {
       playButton.hidden = !record;
-      compareButton.hidden = !record;
+      if (compareButton) compareButton.hidden = !record;
       deleteButton.hidden = !record;
       setRecordingActionButton(recordButton, 'mic', record ? 'Re-record voice' : 'Record voice');
       setRecordingActionButton(playButton, 'play', 'Play recording');
