@@ -24,13 +24,14 @@ test('Collections can persist a repeat preference and pass it into playlist play
   assert.match(app, /if \(activePlaylist\.repeat\)/);
 });
 
-test('Collection playback advances through Ayah ranges and across Surah boundaries', () => {
-  assert.match(app, /async function advancePlaylist\(\)/);
-  assert.match(app, /if \(item && state\.aya < item\.endAyah\)/);
-  assert.match(app, /playPlaylistPosition\(activePlaylistIndex \+ 1, null, true\)/);
-  assert.match(app, /await loadSura\(item\.surah, \{ aya: target, play: false, playlistNavigation: true, suppressRoute: activePlaylist\.presentation === 'collections' \}\)/);
-  assert.match(app, /async function retreatPlaylist\(\)/);
-  assert.match(app, /playPlaylistPosition\(activePlaylistIndex - 1, previous\.endAyah, true\)/);
+test('Collection playback advances through Ayah and line ranges without changing the visible reader', () => {
+  assert.match(app, /async function advancePlaylist\\(\\)/);
+  assert.match(app, /const current = isQuran \\? state\\.aya : activePlaylistLine/);
+  assert.match(app, /if \\(current < end\\)/);
+  assert.match(app, /playPlaylistPosition\\(activePlaylistIndex \\+ 1, null, true\\)/);
+  assert.doesNotMatch(app, /await loadSura\\(item\\.surah/);
+  assert.match(app, /async function retreatPlaylist\\(\\)/);
+  assert.match(app, /previous\\.endLine \\|\\| previous\\.endAyah/);
 });
 
 test('Playlist transport is wired to the app player and Media Session actions', () => {
