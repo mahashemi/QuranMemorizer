@@ -282,7 +282,7 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(css, /\[data-tamreen-play\] \{[\s\S]*?background:#21865a/);
   assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
   assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
-  assert.match(tamreen, /Math\.sqrt\(value \* student\[index\]\)/);
+  assert.match(tamreen, /function mfccFrames\(/);\n  assert.match(tamreen, /function dtwAcousticDistance\(/);\n  assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);\n  assert.match(tamreen, /Math\.exp\(-3\.2 \* distance\)/);\n  assert.match(tamreen, /12 MFCC sound-feature values/);\n  assert.match(tamreen, /Dynamic Time Warping/);\n  assert.match(tamreen, /not guaranteed/);\n  assert.doesNotMatch(tamreen, /Bhattacharyya overlap/);\n  assert.doesNotMatch(tamreen, /function waveformEnvelope\(/);
   assert.match(tamreen, /decodeAudioData\(bytes\.slice\(0\), succeed, fail\)/);
   assert.match(tamreen, /class="tamreen-info"/);
   assert.match(tamreen, /128 equal time bins/);
