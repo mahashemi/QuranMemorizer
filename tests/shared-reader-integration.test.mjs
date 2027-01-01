@@ -278,6 +278,7 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /Math\.sqrt\(value \* student\[index\]\)/);
   assert.match(tamreen, /ustadTrimStart/);
   assert.match(tamreen, /data-tamreen-similarity/);
+  assert.match(tamreen, /WAVEFORM SIMILARITY/);
   assert.match(tamreen, /data-tamreen-calculate/);
   assert.match(tamreen, /data-tamreen-reset-track="ustad"/);
   assert.match(tamreen, /data-tamreen-reset-track="student"/);
