@@ -232,3 +232,18 @@ test('collection Arabic uses a text font with standard Arabic punctuation glyphs
   assert.doesNotMatch(html, /class="sidebar-context"/);
   assert.doesNotMatch(html, /Browse Qur’an/);
 });
+
+
+test('Ustad and student Ayah playback use separate audio sources', () => {
+  const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+  const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
+  const styles = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
+  assert.match(app, /playTrack\(state\.sura, aya, \{ forceUstad: true \}\)/);
+  assert.match(app, /aya > 0 && !\(options && options\.forceUstad\)/);
+  assert.match(app, /else if \(playRecordingButton\) \{\s*playUserRecording\(identity\)/);
+  assert.match(tamreen, /audio\.dataset\.ready !== 'true'/);
+  assert.match(tamreen, /trimEnd > trimStart/);
+  assert.match(tamreen, /bothStarted/);
+  assert.match(styles, /\.aya-recording \.aya-ustad-btn/);
+  assert.match(styles, /\.aya-recording \.aya-play-recording/);
+});
