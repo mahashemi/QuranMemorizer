@@ -2592,3 +2592,69 @@ body.tamreen-open { overflow:hidden; }
 .tamreen-info-popover p{margin:7px 0}
 .tamreen-info-popover ol{margin:7px 0;padding-left:19px}
 .tamreen-info-popover li{margin:3px 0}
+
+
+/* Tamreen: retain the original bordered button treatment, with a small coloured centre. */
+.tamreen-track-head > .tamreen-track-actions {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:1px;
+  margin-left:auto;
+}
+.tamreen-track-head > .tamreen-track-actions .tamreen-icon-btn {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  flex:0 0 36px;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  background:var(--panel);
+  box-shadow:none;
+  transform:none;
+}
+.tamreen-track-head > .tamreen-track-actions .tamreen-icon-btn::before {
+  position:absolute;
+  z-index:-1;
+  inset:10px;
+  border-radius:3px;
+  content:"";
+  opacity:1;
+}
+.tamreen-track-head > .tamreen-track-actions .tamreen-icon-btn:hover:not(:disabled) {
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  transform:none;
+}
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-play]::before { background:#21865a; }
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-reset-track]::before { background:#3978bd; }
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-mute]::before { background:#b87920; }
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-mute].is-muted::before { background:#aeb9c8; }
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-play],
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-reset-track],
+.tamreen-track-head > .tamreen-track-actions [data-tamreen-mute] { color:var(--text); }
+.tamreen-track-head > .tamreen-track-actions .tamreen-icon-btn:disabled { opacity:.42; cursor:not-allowed; }
+.tamreen-score-calibration {
+  display:grid;
+  gap:10px;
+  margin-top:10px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+}
+.tamreen-calibration-heading { display:flex; flex-direction:column; gap:2px; }
+.tamreen-calibration-heading strong { font-size:12px; }
+.tamreen-calibration-heading small,.tamreen-score-calibration>small { color:var(--muted); font-size:10px; line-height:1.4; }
+.tamreen-score-calibration label { display:grid; gap:4px; color:var(--text); font-size:11px; }
+.tamreen-score-calibration label span { display:flex; justify-content:space-between; gap:10px; }
+.tamreen-score-calibration output { font-variant-numeric:tabular-nums; font-weight:700; }
+.tamreen-score-calibration input[type="range"] { width:100%; accent-color:var(--accent); }
