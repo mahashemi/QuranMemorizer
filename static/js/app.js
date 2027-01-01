@@ -1993,10 +1993,17 @@ async function startUserRecording(sura, aya, button) {
     activeRecorder = recorder;
     activeRecordingKey = identity;
     activeRecordingChunks = [];
+    let recordingClock = null;
+    let recordingStartedAt = 0;
+    const clearRecordingClock = () => {
+      if (recordingClock !== null) clearInterval(recordingClock);
+      recordingClock = null;
+    };
     recorder.ondataavailable = event => {
       if (event.data && event.data.size) activeRecordingChunks.push(event.data);
     };
     recorder.onerror = () => {
+      clearRecordingClock();
       stream.getTracks().forEach(track => track.stop());
       activeRecorder = null;
       activeRecordingKey = null;
@@ -2010,6 +2017,7 @@ async function startUserRecording(sura, aya, button) {
       toast('Recording failed. Please try again.');
     };
     recorder.onstop = async () => {
+      clearRecordingClock();
       stream.getTracks().forEach(track => track.stop());
       const key = activeRecordingKey;
       const blob = new Blob(activeRecordingChunks, { type: recorder.mimeType || 'audio/webm' });
@@ -2053,7 +2061,14 @@ async function startUserRecording(sura, aya, button) {
     const recordingCard = button.closest('.aya-recording');
     if (recordingCard) recordingCard.classList.add('is-recording');
     const status = button.parentElement.querySelector('[data-record-status]');
-    if (status) status.textContent = ''; // The recording dot and live waveform provide the active-state cue.
+    recordingStartedAt = Date.now();
+    const updateRecordingClock = () => {
+      if (!status) return;
+      const elapsed = Math.max(0, Math.floor((Date.now() - recordingStartedAt) / 1000));
+      status.textContent = 'Recording · ' + Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0');
+    };
+    updateRecordingClock();
+    recordingClock = setInterval(updateRecordingClock, 250);
   } catch (error) {
     if (stream) stream.getTracks().forEach(track => track.stop());
     setRecordingPlaybackLock(false);
