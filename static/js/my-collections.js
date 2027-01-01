@@ -195,9 +195,9 @@ function renderCollectionsSidebar() {
     const isQuran=x.type==='quran-ayah-range';
     const domain=isQuran?'Qur’an':x.collection==='ziyarats'?'Ziyarat':'Dua';
     const label=isQuran?'Surah '+x.surah:(x.title||x.readingId);
-    const range=isQuran?'Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:''):'Line '+x.startLine+(x.endLine!==x.startLine?'–'+x.endLine:'');
-    const symbol=isQuran?'۞':x.collection==='ziyarats'?'☾':'✦';
-    return '<button type="button" class="collection-sidebar-item" data-sidebar-item="'+i+'" aria-label="Go to '+esc(domain+' '+label+', '+range)+'"><span class="collection-sidebar-item-icon" aria-hidden="true">'+symbol+'</span><span class="collection-sidebar-item-copy"><strong>'+esc(label)+'</strong><small>'+domain+' · '+range+'</small></span><span class="collection-sidebar-arrow" aria-hidden="true">›</span></button>';
+    const detail=isQuran?'Surah '+x.surah+':'+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:''):'Line '+x.startLine+(x.endLine!==x.startLine?'–'+x.endLine:'');
+    const symbol=isQuran?'Q':x.collection==='ziyarats'?'Z':'D';
+    return '<button type="button" class="collection-sidebar-item collection-sidebar-item-'+(isQuran?'quran':x.collection==='ziyarats'?'ziyarat':'dua')+'" data-sidebar-item="'+i+'" aria-label="Go to '+esc(domain+' '+label+', '+detail)+'"><span class="collection-sidebar-item-icon" aria-hidden="true">'+symbol+'</span><span class="collection-sidebar-item-copy"><strong>'+esc(label)+'</strong><small>'+esc(detail)+'</small></span><span class="collection-sidebar-arrow" aria-hidden="true">›</span></button>';
   }).join(''):'<div class="aya-empty collection-sidebar-empty">No saved passages in this collection yet.</div>';
   list.onclick=e=>{const choice=e.target.closest('[data-sidebar-collection]');if(!choice)return;selectedCollectionId=choice.dataset.sidebarCollection;renderCollectionsSidebar();const card=$('[data-collection-card="'+selectedCollectionId+'"]');if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'});};
   items.onclick=e=>{const choice=e.target.closest('[data-sidebar-item]');if(!choice||!selected)return;const row=$('[data-collection-card="'+selected.id+'"] [data-sort-index="'+choice.dataset.sidebarItem+'"]');if(row)row.scrollIntoView({block:'center',behavior:'smooth'});};
