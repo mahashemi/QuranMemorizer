@@ -2656,7 +2656,9 @@ async function openQuranPlaylist(playlist) {
   activePlaylistLine = items[startIndex].startLine || 1;
   playlistRepeatCount = 0;
   if (activePlaylist.presentation !== 'collections') activateReaderView();
-  const ready = await playPlaylistPosition(startIndex, Number(playlist.startPosition) || items[startIndex].startLine || items[startIndex].startAyah, false);
+  // A Play / Play all action is an explicit user request: start the selected
+  // passage immediately instead of merely preparing a paused queue.
+  const ready = await playPlaylistPosition(startIndex, Number(playlist.startPosition) || items[startIndex].startLine || items[startIndex].startAyah, true);
   if (!ready) { closeQuranPlaylist(); return false; }
   toast('Ready to play ' + activePlaylist.name + ' · ' + items.length + ' saved passage(s).');
   return true;
@@ -3378,7 +3380,16 @@ window.QuranMemorizerReader = Object.freeze({
     return true;
   },
   openCollection: (...args) => appReady.then(() => openCollectionReading(...args)),
-  openPlaylist: playlist => openQuranPlaylist(playlist),
+  openPlaylist: async playlist => {
+    try {
+      return await openQuranPlaylist(playlist);
+    } catch (error) {
+      console.error('Collection playback could not be started.', error);
+      closeQuranPlaylist();
+      toast('Could not start this collection. Please try again.');
+      return false;
+    }
+  },
   closePlaylist: () => closeQuranPlaylist(),
   getPlaylistState: () => activePlaylist ? ({ id: activePlaylist.id, name: activePlaylist.name, index: activePlaylistIndex, count: activePlaylist.items.length }) : null,
   exitCollection: () => exitCollectionReading(),
