@@ -136,7 +136,9 @@ test('Collections owns the active drawer selection and scopes the sidebar to the
 });
 test('The mobile header identifies Collections, Duas and Ziyarats as distinct destinations', () => {
   assert.match(navigation, /headerTitle\.textContent = 'My Collections'/);
-  assert.match(navigation, /headerTitle\.textContent = normalized === 'duas' \? 'Duas' : 'Ziyarats'/);
+  assert.match(navigation, /headerTitle\.textContent = 'Dua'/);
+  assert.match(navigation, /headerTitle\.textContent = 'Ziyarat'/);
+  assert.match(navigation, /headerSub\.hidden = true/);
   assert.match(navigation, /body\.dataset\.navigationMode = normalized/);
 });
 
