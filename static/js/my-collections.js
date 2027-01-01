@@ -185,7 +185,11 @@ function renderCollectionsSidebar() {
   selectedCollectionId=selected?.id||null;
   list.innerHTML=data.collections.map(c=>'<button type="button" class="sura-item collection-sidebar-choice '+(c.id===selectedCollectionId?'current':'')+'" data-sidebar-collection="'+esc(c.id)+'" data-search="'+esc(c.name.toLowerCase())+'"><span class="sura-num">'+c.items.length+'</span><span class="sura-names"><span class="en">'+esc(c.name)+'</span><span class="ar">Saved passages</span></span></button>').join('');
   if(search)search.oninput=()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll('[data-sidebar-collection]').forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);});};
-  items.innerHTML=selected&&selected.items.length?selected.items.map((x,i)=>'<button type="button" class="collection-sidebar-item" data-sidebar-item="'+i+'"><span>Surah '+x.surah+'</span><small>Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:'')+'</small></button>').join(''):'<div class="aya-empty">No saved passages in this collection yet.</div>';
+  items.innerHTML=selected&&selected.items.length?selected.items.map((x,i)=>{
+    const label=x.type==='quran-ayah-range'?'Surah '+x.surah:'('+(x.collection==='ziyarats'?'Ziyarat':'Dua')+') '+(x.title||x.readingId);
+    const range=x.type==='quran-ayah-range'?'Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:''):'Line '+x.startLine+(x.endLine!==x.startLine?'–'+x.endLine:'');
+    return '<button type="button" class="collection-sidebar-item" data-sidebar-item="'+i+'"><span>'+esc(label)+'</span><small>'+range+'</small></button>';
+  }).join(''):'<div class="aya-empty">No saved passages in this collection yet.</div>';
   list.onclick=e=>{const choice=e.target.closest('[data-sidebar-collection]');if(!choice)return;selectedCollectionId=choice.dataset.sidebarCollection;renderCollectionsSidebar();const card=$('[data-collection-card="'+selectedCollectionId+'"]');if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'});};
   items.onclick=e=>{const choice=e.target.closest('[data-sidebar-item]');if(!choice||!selected)return;const row=$('[data-collection-card="'+selected.id+'"] [data-sort-index="'+choice.dataset.sidebarItem+'"]');if(row)row.scrollIntoView({block:'center',behavior:'smooth'});};
   if(tabs)tabs.onclick=e=>{const tab=e.target.closest('[data-tab]');if(!tab)return;body.dataset.tab=tab.dataset.tab;tabs.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===tab));};
