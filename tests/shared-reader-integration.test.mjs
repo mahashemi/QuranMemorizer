@@ -309,6 +309,18 @@ test('Tamreen MFCC-DTW comparison handles identical, time-stretched, different, 
   assert.ok(Number.isFinite(api.dtwAcousticDistance(longA, longB)), 'long recordings must not fail because of the DTW matrix cap');
 });
 
+
+test('Tamreen score calibration remaps raw DTW distance without recalculating audio', () => {
+  const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
+  assert.match(tamreen, /data-tamreen-full-distance/);
+  assert.match(tamreen, /data-tamreen-zero-distance/);
+  assert.match(tamreen, /lastAcousticDistance = distance/);
+  assert.match(tamreen, /function renderCalibratedSimilarity\\(/);
+  assert.match(tamreen, /Raw acoustic distance:/);
+  assert.match(tamreen, /rx="2"/); // unrelated rounded icons may exist; square stop is checked below.
+  assert.match(tamreen, /stop: '<rect x="6" y="6" width="12" height="12" fill="currentColor"/);
+});
+
 test('Tamreen recording shows a live elapsed-time clock and comparison has dual-window transport', () => {
   const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
   const tamreen = readFileSync(new URL('../static/js/tamreen-comparison.js', import.meta.url), 'utf8');
