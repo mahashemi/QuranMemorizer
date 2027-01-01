@@ -2503,7 +2503,9 @@ function startPlayback() {
 async function playCollectionPlaylistLine(item, line, shouldPlay) {
   const resolver = window.QuranMemorizerCollections;
   if (!resolver || typeof resolver.resolveRecordingIdentity !== 'function') return false;
-  const identity = await resolver.resolveRecordingIdentity(item.collection, item.readingId, line);
+  let identity;
+  try { identity = await resolver.resolveRecordingIdentity(item.collection, item.readingId, line); }
+  catch (error) { toast('Could not verify this Dua/Ziyarat reference: ' + (error.message || 'data unavailable')); return false; }
   if (!identity) { toast('This Dua or Ziyarat reference is no longer available.'); return false; }
   audio.pause();
   if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
@@ -2633,9 +2635,13 @@ async function openQuranPlaylist(playlist) {
       const startLine = Number(source.startLine), endLine = Number(source.endLine);
       const resolver = window.QuranMemorizerCollections;
       if (source.collection !== collection || !source.readingId || !Number.isInteger(startLine) || !Number.isInteger(endLine) || startLine < 1 || endLine < startLine || !resolver?.resolveRecordingIdentity) continue;
-      const first = await resolver.resolveRecordingIdentity(collection, source.readingId, startLine);
-      const last = await resolver.resolveRecordingIdentity(collection, source.readingId, endLine);
-      if (first && last) items.push({ type: source.type, collection, readingId: source.readingId, startLine, endLine, title: String(source.title || source.readingId) });
+      try {
+        const first = await resolver.resolveRecordingIdentity(collection, source.readingId, startLine);
+        const last = await resolver.resolveRecordingIdentity(collection, source.readingId, endLine);
+        if (first && last) items.push({ type: source.type, collection, readingId: source.readingId, startLine, endLine, title: String(source.title || source.readingId) });
+      } catch (error) {
+        console.warn('Could not validate a saved Dua/Ziyarat reference.', error);
+      }
     }
   }
   if (!items.length) { toast('This collection has no valid playable passages.'); return false; }
