@@ -149,3 +149,16 @@ test('The drawer never hard-codes Qur’an as active; only the selected navigati
   assert.doesNotMatch(styles, /\.global-nav-list \[data-nav-action="quran"\] \{/);
   assert.match(styles, /\.global-nav-list button\.active/);
 });
+
+test('The Collections route prevents a delayed Qur’an sidebar render from replacing saved passages', () => {
+  const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /function renderAyaList\(num\)[\s\S]*?if \(window\.location\.hash === '#\/collections'\) return/);
+});
+
+test('Collection sidebar rows use structured labels, content types and compact range metadata', () => {
+  assert.match(moduleSource, /collection-sidebar-item-icon/);
+  assert.match(moduleSource, /collection-sidebar-item-copy/);
+  assert.match(moduleSource, /aria-label="Go to /);
+  assert.match(styles, /\.collection-sidebar-item-icon/);
+  assert.match(styles, /\.collection-sidebar-count/);
+});
