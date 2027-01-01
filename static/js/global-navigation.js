@@ -22,6 +22,23 @@ function setMode(mode) {
   body.dataset.learningMode = learningMode;
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
   const activeAction = normalized === 'reading' ? 'quran' : normalized;
+  body.dataset.navigationMode = normalized;
+  if (normalized === 'collections') {
+    const headerTitle = $('#mobHdrSura');
+    const headerSub = $('#mobHdrSub');
+    if (headerTitle) headerTitle.textContent = 'My Collections';
+    if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Your saved reading'; }
+  } else if (normalized === 'duas' || normalized === 'ziyarats') {
+    const headerTitle = $('#mobHdrSura');
+    const headerSub = $('#mobHdrSub');
+    if (headerTitle) headerTitle.textContent = normalized === 'duas' ? 'Duas' : 'Ziyarats';
+    if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Reading library'; }
+  } else if (normalized === 'home') {
+    const headerTitle = $('#mobHdrSura');
+    const headerSub = $('#mobHdrSub');
+    if (headerTitle) headerTitle.textContent = 'Qur’an Memorizer';
+    if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Read · Practise · Memorise'; }
+  }
   document.querySelectorAll('[data-nav-action]').forEach(button => {
     const active = button.dataset.navAction === activeAction;
     button.classList.remove('active');
