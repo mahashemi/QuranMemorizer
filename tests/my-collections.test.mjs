@@ -146,6 +146,6 @@ test('A direct Collections route waits for the shared reader to finish initializ
 });
 
 test('The drawer never hard-codes Qur’an as active; only the selected navigation action is highlighted', () => {
-  assert.doesNotMatch(styles, /\\.global-nav-list \\[data-nav-action="quran"\\] \\{/);
+  assert.doesNotMatch(styles, /\.global-nav-list \[data-nav-action="quran"\] \{/);
   assert.match(styles, /\.global-nav-list button\.active/);
 });
