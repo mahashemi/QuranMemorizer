@@ -90,3 +90,12 @@ test('Collection cards show default cover artwork and mixed-content drawer label
   assert.match(css, /\.my-collection-cover/);
   assert.match(artwork, /#071f18/);
 });
+
+test('Collection Play actions start playback immediately and report startup failures safely', () => {
+  assert.match(app, /playPlaylistPosition\(startIndex,[^;]+, true\)/);
+  assert.match(app, /Collection playback could not be started/);
+  assert.match(app, /Could not start this collection/);
+  assert.match(collections, /const started=await api\.openPlaylist/);
+  assert.match(collections, /Collection playback failed/);
+  assert.match(collections, /Saved passage playback failed/);
+});
