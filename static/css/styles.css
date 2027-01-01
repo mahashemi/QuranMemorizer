@@ -2653,3 +2653,54 @@ body.tamreen-open { overflow:hidden; }
 .tamreen-info-popover p{margin:7px 0}
 .tamreen-info-popover ol{margin:7px 0;padding-left:19px}
 .tamreen-info-popover li{margin:3px 0}
+
+
+/* Final Tamreen overrides: keep action buttons horizontal and colour only their icons. */
+.tamreen-track-head > div.tamreen-track-actions {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  margin-left:auto;
+}
+.tamreen-track-actions .tamreen-icon-btn {
+  display:grid;
+  flex:0 0 36px;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel);
+  color:var(--muted);
+  box-shadow:none;
+}
+.tamreen-track-actions .tamreen-icon-btn svg { width:18px; height:18px; }
+.tamreen-track-actions [data-tamreen-play] svg { color:#299b6b; }
+.tamreen-track-actions [data-tamreen-reset-track] svg { color:#4c8ed5; }
+.tamreen-track-actions [data-tamreen-mute] svg { color:#d49a35; }
+.tamreen-track-actions .tamreen-icon-btn:hover:not(:disabled) {
+  transform:translateY(-1px);
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  box-shadow:0 2px 8px rgba(0,0,0,.10);
+}
+.tamreen-track-actions .tamreen-icon-btn:disabled { opacity:.42; cursor:not-allowed; }
+.tamreen-info-popover {
+  position:fixed;
+  z-index:10060;
+  top:50%;
+  right:auto;
+  bottom:auto;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(360px,calc(100vw - 36px));
+  max-height:min(60dvh,420px);
+}
+@media(max-width:560px) {
+  .tamreen-track-head > div.tamreen-track-actions { flex-direction:row; gap:5px; }
+  .tamreen-track-actions .tamreen-icon-btn { flex-basis:32px; width:32px; height:32px; }
+}
