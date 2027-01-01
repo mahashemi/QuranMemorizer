@@ -12,7 +12,8 @@ test('A saved collection opens as an ordered playlist', () => {
   assert.match(collections, /data-play-collection/);
   assert.match(collections, /data-play-saved/);
   assert.match(collections, /api\.openPlaylist\(\{id:c\.id,name:c\.name,items:c\.items,repeat:Boolean\(c\.repeat\),startIndex:/);
-  assert.match(app, /openPlaylist: playlist => openQuranPlaylist\(playlist\)/);
+  assert.match(app, /openPlaylist: async playlist =>/);
+  assert.match(app, /return await openQuranPlaylist\(playlist\)/);
   assert.match(app, /activePlaylist = \{/);
 });
 
