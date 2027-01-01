@@ -6,6 +6,7 @@ const app = readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8'
 const collections = readFileSync(new URL('../static/js/my-collections.js', import.meta.url), 'utf8');
 const android = readFileSync(new URL('../scripts/prepare-android.mjs', import.meta.url), 'utf8');
 const artwork = readFileSync(new URL('../static/images/quran-player-artwork.svg', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../static/css/styles.css', import.meta.url), 'utf8');
 
 test('A saved collection opens as an ordered playlist rather than a single Surah', () => {
   assert.match(collections, /data-play-collection/);
@@ -74,4 +75,32 @@ test('collection playlists retain their presentation and do not switch to the Qu
   assert.match(app, /if \(activePlaylist\.presentation !== 'collections'\) activateReaderView\(\)/);
   assert.match(app, /!opts\.suppressRoute\) writeQuranHash/);
   assert.match(app, /activePlaylist\.onPosition\(\{ index, item: \{ \.\.\.item \}/);
+});
+
+test('Collection queue accepts canonical Dua and Ziyarat line references alongside Qur’an ranges', () => {
+  assert.match(collections, /dua-line-range/);
+  assert.match(collections, /ziyarat-line-range/);
+  assert.match(collections, /readingId/);
+  assert.match(app, /source\.type === 'dua-line-range' \|\| source\.type === 'ziyarat-line-range'/);
+  assert.match(app, /resolveRecordingIdentity\(collection, source\.readingId, startLine\)/);
+});
+
+test('Mixed collection playback uses one audio element and never loads the Qur’an reader for a playlist item', () => {
+  assert.match(app, /async function playCollectionPlaylistLine/);
+  assert.match(app, /getUserRecording\(identity\)/);
+  assert.match(app, /playTrack\(item\.surah, target\)/);
+  assert.doesNotMatch(app, /await loadSura\(item\.surah/);
+});
+
+test('Saving a Dua or Ziyarat line keeps a canonical reference rather than copying content or audio', () => {
+  assert.match(collections, /article\.dataset\.collection && article\.dataset\.readingId/);
+  assert.match(collections, /type: collection === 'ziyarats' \? 'ziyarat-line-range' : 'dua-line-range'/);
+  assert.match(collections, /startLine: Number\(start\)/);
+  assert.match(app, /No personal recording is saved for this Dua\/Ziyarat line yet/);
+});
+
+test('Collection cards have default cover artwork and mixed-content labels in the drawer', () => {
+  assert.match(collections, /my-collection-cover/);
+  assert.match(collections, /Ziyarat.*Dua/);
+  assert.match(css, /\.my-collection-cover/);
 });
