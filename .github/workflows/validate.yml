@@ -18,6 +18,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check static/js/app.js
+          node --check static/js/tamreen-comparison.js
           node --check static/js/collection-data.js
           node --check static/js/deep-links.mjs
           node --check static/js/reading-collections.js
@@ -38,6 +39,7 @@ jobs:
           test -f www/index.html
           test -f www/static/css/styles.css
           test -f www/static/js/app.js
+          test -f www/static/js/tamreen-comparison.js
           test -f www/static/js/collection-data.js
           test -f www/static/js/reading-collections.js
           test -f www/static/js/global-navigation.js
