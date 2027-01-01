@@ -139,3 +139,8 @@ test('The mobile header identifies Collections, Duas and Ziyarats as distinct de
   assert.match(navigation, /headerTitle\.textContent = normalized === 'duas' \? 'Duas' : 'Ziyarats'/);
   assert.match(navigation, /body\.dataset\.navigationMode = normalized/);
 });
+
+test('A direct Collections route waits for the shared reader to finish initializing before replacing its sidebar', () => {
+  assert.match(moduleSource, /Promise\.resolve\(window\.QuranMemorizerReader\?\.ready\)/);
+  assert.match(moduleSource, /if\(location\.hash==='#\/collections'\)renderPage\(\)/);
+});
