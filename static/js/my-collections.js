@@ -106,9 +106,9 @@ function renderChoices() {
 }
 function openDialog(article) {
   dialogArticle=article; ensureUI();
-  const surah=Number(article.dataset.surah), ayah=Number(article.dataset.ayah);
+  const surah=Number(article.dataset.surah), ayah=Number(article.dataset.aya || article.dataset.ayah);
   $('#collectionStartAyah').value=ayah; $('#collectionEndAyah').value=ayah;
-  const max=(window.QuranMemorizerReader && window.QuranMemorizerReader.getAyahCount) ? window.QuranMemorizerReader.getAyahCount(surah) : 286;
+  const max=(window.QuranMemorizerReader && window.QuranMemorizerReader.getAyahCount && Number.isFinite(surah)) ? window.QuranMemorizerReader.getAyahCount(surah) : (Number(window.QuranMemorizerReader?.getActiveReading?.()?.ayaCount) || 286);
   const bounds = itemBounds(article);
   $('#collectionStartAyah').min='1'; $('#collectionEndAyah').min='1';
   $('#collectionStartAyah').max=String(bounds.max); $('#collectionEndAyah').max=String(bounds.max);
