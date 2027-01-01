@@ -315,7 +315,7 @@ test('Tamreen score calibration remaps raw DTW distance without recalculating au
   assert.match(tamreen, /data-tamreen-full-distance/);
   assert.match(tamreen, /data-tamreen-zero-distance/);
   assert.match(tamreen, /lastAcousticDistance = distance/);
-  assert.match(tamreen, /function renderCalibratedSimilarity\\(/);
+  assert.match(tamreen, /function renderCalibratedSimilarity\(/);
   assert.match(tamreen, /Raw acoustic distance:/);
   assert.match(tamreen, /stop: '<rect x="6" y="6" width="12" height="12" fill="currentColor"/);
 });
