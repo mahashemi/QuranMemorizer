@@ -217,7 +217,7 @@ function renderPage(playbackIndex, playbackCollectionId) {
   if(nowPlaying)nowPlaying.textContent=activeCollection?activeCollection.name:'My Collections';
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
-  reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
+  reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the passages you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
     const items=c.items.map((x,index)=>{
       const label=x.type==='quran-ayah-range'?'Surah '+x.surah+' · Ayah '+x.startAyah+(x.endAyah!==x.startAyah?'–'+x.endAyah:''):
         (x.collection==='ziyarats'?'Ziyarat':'Dua')+' · '+(x.title||x.readingId)+' · Line '+x.startLine+(x.endLine!==x.startLine?'–'+x.endLine:'');
@@ -284,7 +284,7 @@ function handleRoute() {
 }
 document.addEventListener('click',e=>{
   const add=e.target.closest('[data-add-to-collection]');
-  if(add){e.preventDefault();e.stopPropagation();const article=add.closest('.aya[data-surah][data-ayah]');if(article)openDialog(article);}
+  if(add){e.preventDefault();e.stopPropagation();const article=add.closest('.aya[data-aya]');if(article)openDialog(article);}
 });
 const reader=$('#reader');
 if(reader&&'MutationObserver'in window)new MutationObserver(decorateReader).observe(reader,{childList:true});
