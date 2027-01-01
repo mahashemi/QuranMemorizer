@@ -105,3 +105,9 @@ test('Leaving collections or a library clears its active playlist before changin
   assert.match(navigation, /reader\(\)\?\.closePlaylist\?\.\(\)/);
   assert.match(navigation, /api\.getState\(\)\?\.collection/);
 });
+
+test('The collection save action is delegated for Qur’an, Dua and Ziyarat reading cards', () => {
+  assert.match(moduleSource, /add\.closest\('\.aya\[data-aya\]'\)/);
+  assert.match(moduleSource, /article\.dataset\.collection&&article\.dataset\.readingId/);
+  assert.match(moduleSource, /savedInAny=data\.collections\.some\(c=>c\.items\.some\(x=>isReadingLine/);
+});
