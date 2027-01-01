@@ -6,7 +6,10 @@
     play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
     pause: '<path d="M8 5h3v14H8zM15 5h3v14h-3z" fill="currentColor" stroke="none"/>',
     both: '<path d="M4 7h3l2-4 4 18 3-12 2 6h3"/>',
-    reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+    reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    stop: '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
+    mute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>',
+    unmute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>'
   };
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.play) + '</svg>';
   const formatTime = value => {
@@ -16,7 +19,8 @@
   const durationMatch = (a, b) => !a || !b ? 0 : Math.round(Math.min(a, b) / Math.max(a, b) * 100);
 
   let dialog, ustadAudio, studentAudio, objectUrl, buffers = { ustad: null, student: null };
-  let active = false, trimStart = 0, trimEnd = 0, currentSura = 0, currentAya = 0;
+  let active = false, trimStart = 0, trimEnd = 0, ustadTrimStart = 0, ustadTrimEnd = 0, currentSura = 0, currentAya = 0;
+  const muted = { ustad: false, student: false };
 
   function build() {
     dialog = document.createElement('section');
@@ -34,22 +38,22 @@
         </header>
         <div class="tamreen-tracks">
           <article class="tamreen-track tamreen-ustad">
-            <div class="tamreen-track-head"><span class="tamreen-avatar">U</span><div><strong>Ustad</strong><small>Reference</small></div><button class="tamreen-icon-btn" type="button" data-tamreen-play="ustad" aria-label="Play Ustad">${icon('play')}</button></div>
+            <div class="tamreen-track-head"><span class="tamreen-avatar">U</span><div><strong>Ustad</strong><small>Reference</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="ustad" aria-label="Play Ustad">${icon('play')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="ustad" aria-label="Mute Ustad">${icon('mute')}</button></div></div>
             <canvas class="tamreen-wave" data-tamreen-wave="ustad" height="76" aria-label="Ustad waveform"></canvas>
             <div class="tamreen-track-foot"><span data-tamreen-time="ustad">0:00</span><span data-tamreen-duration="ustad">—</span></div>
           </article>
           <article class="tamreen-track tamreen-student">
-            <div class="tamreen-track-head"><span class="tamreen-avatar">S</span><div><strong>Student</strong><small>Your recording</small></div><button class="tamreen-icon-btn" type="button" data-tamreen-play="student" aria-label="Play student recording">${icon('play')}</button></div>
+            <div class="tamreen-track-head"><span class="tamreen-avatar">S</span><div><strong>Student</strong><small>Your recording</small></div><div class="tamreen-track-actions"><button class="tamreen-icon-btn" type="button" data-tamreen-play="student" aria-label="Play student recording">${icon('play')}</button><button class="tamreen-icon-btn tamreen-mute-btn" type="button" data-tamreen-mute="student" aria-label="Mute student recording">${icon('mute')}</button></div></div>
             <canvas class="tamreen-wave" data-tamreen-wave="student" height="76" aria-label="Student recording. Drag the highlighted window to select the part to compare."></canvas>
             <div class="tamreen-track-foot"><span data-tamreen-time="student">0:00</span><span data-tamreen-duration="student">—</span></div>
           </article>
         </div>
         <div class="tamreen-controls">
-          <button class="tamreen-main-play" type="button" data-tamreen-both disabled>${icon('both')}<span>Play together</span></button><p class="tamreen-status" data-tamreen-status role="status">Loading both recordings…</p>
+          <div class="tamreen-transport"><button class="tamreen-main-play" type="button" data-tamreen-both disabled>${icon('both')}<span>Play together</span></button><button class="tamreen-stop" type="button" data-tamreen-stop disabled aria-label="Stop both recordings">${icon('stop')}<span>Stop</span></button></div><p class="tamreen-status" data-tamreen-status role="status">Loading both recordings…</p>
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
         <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On the Student waveform, drag the highlighted window to move it. Drag either edge to change its length. Your saved recording is never altered.</p></section>
-        <footer class="tamreen-foot"><div class="tamreen-match"><span data-tamreen-match>—</span><small>Duration match</small></div><p>Compare timing and pauses by ear. This is not a Tajweed or pronunciation score.</p></footer>
+        <footer class="tamreen-foot"><div class="tamreen-metrics"><div><strong data-tamreen-emd>—</strong><small>Earth Mover’s Distance</small></div><div><strong data-tamreen-euclidean>—</strong><small>Euclidean distance</small></div></div><p>Lower distances indicate more similar amplitude envelopes. This experimental signal comparison is not a Tajweed, pronunciation, or recitation-quality score.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
     document.body.appendChild(dialog);
@@ -81,39 +85,48 @@
         const audio = canvas.dataset.tamreenWave === 'ustad' ? ustadAudio : studentAudio;
         audio.currentTime = Math.max(0, audio.currentTime + (event.key === 'ArrowRight' ? 2 : -2));
       });
-      if (canvas.dataset.tamreenWave === 'student') {
+      {
+        const which = canvas.dataset.tamreenWave;
         let mode = null, origin = 0, initialStart = 0, initialEnd = 0;
+        const getAudio = () => which === 'ustad' ? ustadAudio : studentAudio;
+        const getWindow = () => which === 'ustad' ? [ustadTrimStart, ustadTrimEnd] : [trimStart, trimEnd];
+        const setWindow = (start, end) => {
+          if (which === 'ustad') { ustadTrimStart = start; ustadTrimEnd = end; }
+          else { trimStart = start; trimEnd = end; }
+        };
         const ratioAt = event => { const r = canvas.getBoundingClientRect(); return Math.max(0,Math.min(1,(event.clientX-r.left)/Math.max(1,r.width))); };
         canvas.addEventListener('pointerdown', event => {
-          const d = studentAudio.duration; if (!Number.isFinite(d) || d <= 0) return;
-          const p=ratioAt(event), a=trimStart/d, b=trimEnd/d; origin=p; initialStart=trimStart; initialEnd=trimEnd;
+          const d = getAudio().duration; if (!Number.isFinite(d) || d <= 0) return;
+          const [start,end] = getWindow(), p=ratioAt(event), a=start/d, b=end/d;
+          origin=p; initialStart=start; initialEnd=end;
           mode=Math.abs(p-a)<.06?'start':Math.abs(p-b)<.06?'end':(p>a&&p<b?'move':(p<a?'start':'end'));
           canvas.setPointerCapture(event.pointerId); event.preventDefault();
         });
         canvas.addEventListener('pointermove', event => {
           if (!mode) return;
-          const d = studentAudio.duration;
-          const delta = (ratioAt(event) - origin) * d;
-          const min = Math.min(.25, d);
-          if (Math.abs(delta) > .015) suppressNextClick = true;
-          if(mode==='move'){const len=initialEnd-initialStart;trimStart=Math.max(0,Math.min(d-len,initialStart+delta));trimEnd=trimStart+len;}
-          else if(mode==='start')trimStart=Math.max(0,Math.min(trimEnd-min,initialStart+delta));
-          else trimEnd=Math.min(d,Math.max(trimStart+min,initialEnd+delta));
-          syncTrimLabels();drawWave('student');
-          if(!studentAudio.paused&&(studentAudio.currentTime<trimStart||studentAudio.currentTime>=trimEnd))studentAudio.currentTime=trimStart;
+          const d = getAudio().duration, delta=(ratioAt(event)-origin)*d, min=Math.min(.25,d);
+          let start=initialStart, end=initialEnd;
+          if (Math.abs(delta)>.015) suppressNextClick=true;
+          if (mode==='move') { const len=end-start; start=Math.max(0,Math.min(d-len,initialStart+delta)); end=start+len; }
+          else if (mode==='start') start=Math.max(0,Math.min(initialEnd-min,initialStart+delta));
+          else end=Math.min(d,Math.max(initialStart+min,initialEnd+delta));
+          setWindow(start,end); syncTrimLabels(); drawWave(which);
+          if (!getAudio().paused && (getAudio().currentTime<start || getAudio().currentTime>=end)) getAudio().currentTime=start;
           event.preventDefault();
         });
-        const done = () => { mode = null; };
-        canvas.addEventListener('pointerup', done);
-        canvas.addEventListener('pointercancel', done);
+        const done=()=>{mode=null;};
+        canvas.addEventListener('pointerup',done); canvas.addEventListener('pointercancel',done);
       }
     });
     dialog.addEventListener('input', onInput);
     dialog.addEventListener('change', onInput);
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) close(); });
     [ustadAudio, studentAudio].forEach((audio, index) => {
-      audio.addEventListener('timeupdate', () => updateTimes(index ? 'student' : 'ustad'));
-      audio.addEventListener('loadedmetadata', () => updateTrackMeta(index ? 'student' : 'ustad'));
+      const which = index ? 'student' : 'ustad';
+      audio.addEventListener('timeupdate', () => { updateTimes(which); drawWave(which); });
+      audio.addEventListener('play', () => updateTrackPlayLabel(which));
+      audio.addEventListener('pause', () => updateTrackPlayLabel(which));
+      audio.addEventListener('loadedmetadata', () => updateTrackMeta(which));
       audio.addEventListener('error', () => {
         audio.dataset.ready = 'false';
         const button = dialog.querySelector('[data-tamreen-play="' + (index ? 'student' : 'ustad') + '"]');
@@ -141,14 +154,12 @@
       playButton.dataset.ready = 'true';
     }
     audio.dataset.ready = 'true';
-    if (which === 'student') {
-      trimStart = 0;
-      trimEnd = duration;
-      syncTrimLabels();
-    }
+    if (which === 'student') { trimStart = 0; trimEnd = duration; }
+    else { ustadTrimStart = 0; ustadTrimEnd = duration; }
+    syncTrimLabels();
     updateCompareAvailability();
     drawWave(which);
-    updateMatch();
+    updateSimilarity();
   }
   async function decodeWave(which, blobOrUrl) {
     const canvas = dialog.querySelector('[data-tamreen-wave="' + which + '"]');
@@ -176,32 +187,26 @@
     const width = Math.max(280, Math.floor(rect.width || 560));
     const height = 76, dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = width * dpr; canvas.height = height * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, width, height);
+    const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, width, height);
+    const audio = which === 'ustad' ? ustadAudio : studentAudio;
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const start = which === 'ustad' ? ustadTrimStart : trimStart;
+    const end = which === 'ustad' ? ustadTrimEnd : trimEnd;
+    const a = duration ? Math.max(0, Math.min(width, start / duration * width)) : 0;
+    const b = duration ? Math.max(a, Math.min(width, end / duration * width)) : width;
+    ctx.fillStyle = 'rgba(66,145,112,.13)'; ctx.fillRect(a, 0, b-a, height);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(0,0,a,height); ctx.fillRect(b,0,width-b,height);
     const buffer = buffers[which];
-    if (!buffer) {
-      ctx.strokeStyle = which === 'ustad' ? '#bd9a55' : '#6b9bd5';
-      ctx.globalAlpha = .35; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2); ctx.stroke();
-      return;
+    if (buffer) {
+      const data=buffer.getChannelData(0), step=Math.max(1,Math.floor(data.length/width));
+      ctx.strokeStyle=which==='ustad'?'#bd9a55':'#6b9bd5'; ctx.lineWidth=1.5; ctx.lineCap='round'; ctx.beginPath();
+      for(let x=0;x<width;x++){let peak=0;for(let j=0;j<step;j++)peak=Math.max(peak,Math.abs(data[x*step+j]||0));const amp=Math.max(2,peak*height*.43);ctx.moveTo(x,height/2-amp);ctx.lineTo(x,height/2+amp);}
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle=which==='ustad'?'#bd9a55':'#6b9bd5';ctx.globalAlpha=.35;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,height/2);ctx.lineTo(width,height/2);ctx.stroke();ctx.globalAlpha=1;
     }
-    const data = buffer.getChannelData(0), step = Math.max(1, Math.floor(data.length / width));
-    ctx.strokeStyle = which === 'ustad' ? '#bd9a55' : '#6b9bd5';
-    ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath();
-    for (let x = 0; x < width; x++) {
-      let peak = 0;
-      for (let j = 0; j < step; j++) peak = Math.max(peak, Math.abs(data[x * step + j] || 0));
-      const amplitude = Math.max(2, peak * height * .43);
-      ctx.moveTo(x, height / 2 - amplitude); ctx.lineTo(x, height / 2 + amplitude);
-    }
-    ctx.stroke();
-    if(which==='student'&&Number.isFinite(studentAudio.duration)&&studentAudio.duration>0){
-      const a=Math.max(0,Math.min(width,trimStart/studentAudio.duration*width)),b=Math.max(a,Math.min(width,trimEnd/studentAudio.duration*width));
-      ctx.fillStyle='rgba(66,145,112,.17)';ctx.fillRect(a,0,b-a,height);
-      ctx.fillStyle='#4b9b78';ctx.fillRect(Math.max(0,a-1.5),0,3,height);ctx.fillRect(Math.min(width-3,b-1.5),0,3,height);
-      ctx.fillStyle='rgba(0,0,0,.34)';ctx.fillRect(0,0,a,height);ctx.fillRect(b,0,width-b,height);
-    }
+    ctx.fillStyle='#4b9b78';ctx.fillRect(Math.max(0,a-1.5),0,3,height);ctx.fillRect(Math.min(width-3,b-1.5),0,3,height);
+    if(duration>0){const x=Math.max(0,Math.min(width,audio.currentTime/duration*width));ctx.strokeStyle='#f4f7fb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.fillStyle='#f4f7fb';ctx.beginPath();ctx.arc(x,5,3,0,Math.PI*2);ctx.fill();}
   }
   function updateCompareAvailability() {
     const ustadReady = ustadAudio.dataset.ready === 'true';
@@ -209,6 +214,8 @@
     const ready = ustadReady && studentReady;
     const button = dialog.querySelector('[data-tamreen-both]');
     if (button) button.disabled = !ready;
+    const stopButton = dialog.querySelector('[data-tamreen-stop]');
+    if (stopButton) stopButton.disabled = !ready;
     const status = dialog.querySelector('[data-tamreen-status]');
     if (status) {
       status.textContent = ready
@@ -216,20 +223,53 @@
         : 'Waiting for both recordings to load…';
     }
   }
-  function updateMatch() {
-    const a = ustadAudio.duration, b = studentAudio.duration;
-    dialog.querySelector('[data-tamreen-match]').textContent = Number.isFinite(a) && Number.isFinite(b) ? durationMatch(a, b) + '%' : '—';
+  function waveformEnvelope(buffer, bins = 128) {
+    if (!buffer) return null;
+    const channel = buffer.getChannelData(0), envelope = new Array(bins).fill(0);
+    for (let i=0;i<bins;i++) {
+      const from=Math.floor(i*channel.length/bins), to=Math.max(from+1,Math.floor((i+1)*channel.length/bins));
+      let sum=0; for(let j=from;j<to;j++) sum += Math.abs(channel[j] || 0);
+      envelope[i]=sum/Math.max(1,to-from);
+    }
+    const total=envelope.reduce((sum,value)=>sum+value,0);
+    return total>0?envelope.map(value=>value/total):envelope;
+  }
+  function updateSimilarity() {
+    const a=waveformEnvelope(buffers.ustad), b=waveformEnvelope(buffers.student);
+    const emdNode=dialog.querySelector('[data-tamreen-emd]'), euclideanNode=dialog.querySelector('[data-tamreen-euclidean]');
+    if(!a||!b){emdNode.textContent='—';euclideanNode.textContent='—';return;}
+    let cumulative=0, earthMover=0, squared=0;
+    for(let i=0;i<a.length;i++){cumulative+=a[i]-b[i];earthMover+=Math.abs(cumulative);squared+=(a[i]-b[i])**2;}
+    emdNode.textContent=(earthMover/Math.max(1,a.length-1)).toFixed(4);
+    euclideanNode.textContent=Math.sqrt(squared).toFixed(4);
   }
   function syncTrimLabels() {
     dialog.querySelector('[data-tamreen-in-label]').textContent = formatTime(trimStart);
     dialog.querySelector('[data-tamreen-out-label]').textContent = formatTime(trimEnd);
     dialog.querySelector('[data-tamreen-length]').textContent = formatTime(Math.max(0,trimEnd-trimStart));
+    drawWave('ustad'); drawWave('student');
   }
-  function stopAll() { ustadAudio.pause(); studentAudio.pause(); setBothLabel(false); }
+  function stopAll() {
+    ustadAudio.pause(); studentAudio.pause(); setBothLabel(false);
+    const stopButton=dialog.querySelector('[data-tamreen-stop]'); if(stopButton) stopButton.disabled=false;
+  }
   function setBothLabel(playing) {
     const button = dialog.querySelector('[data-tamreen-both]');
     button.classList.toggle('is-playing', playing);
-    button.querySelector('span').textContent = playing ? 'Pause both' : 'Play together';
+    button.innerHTML = icon(playing ? 'pause' : 'both') + '<span>' + (playing ? 'Pause both' : 'Play together') + '</span>';
+  }
+  function updateTrackPlayLabel(which) {
+    const audio=which==='ustad'?ustadAudio:studentAudio, button=dialog.querySelector('[data-tamreen-play="'+which+'"]');
+    if(!button)return;
+    const playing=!audio.paused; button.innerHTML=icon(playing?'pause':'play');
+    button.setAttribute('aria-label',(playing?'Pause ':'Play ')+(which==='ustad'?'Ustad':'student recording'));
+  }
+  function applyMute(which) {
+    const audio=which==='ustad'?ustadAudio:studentAudio, button=dialog.querySelector('[data-tamreen-mute="'+which+'"]');
+    audio.volume=muted[which]?0:1;
+    button.innerHTML=icon(muted[which]?'unmute':'mute');
+    button.setAttribute('aria-label',(muted[which]?'Unmute ':'Mute ')+(which==='ustad'?'Ustad':'student recording'));
+    button.classList.toggle('is-muted',muted[which]);
   }
   async function play(which) {
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
@@ -237,7 +277,7 @@
     other.pause();
     if (audio.dataset.ready !== 'true') return;
     if (!audio.paused) { audio.pause(); return; }
-    audio.volume = 1; other.volume = 1;
+    audio.volume = muted[which] ? 0 : 1; other.volume = muted[which === 'ustad' ? 'student' : 'ustad'] ? 0 : 1;
     if (which === 'student' && (audio.currentTime < trimStart || audio.currentTime >= trimEnd)) audio.currentTime = trimStart;
     if (which === 'ustad' && audio.currentTime >= audio.duration) audio.currentTime = 0;
     audio.playbackRate = Number(dialog.querySelector('[data-tamreen-speed]').value);
@@ -246,14 +286,14 @@
   function playBoth() {
     if(ustadAudio.dataset.ready!=='true'||studentAudio.dataset.ready!=='true')return;
     if(!ustadAudio.paused||!studentAudio.paused){stopAll();return;}
-    ustadAudio.currentTime = 0;
+    ustadAudio.currentTime = ustadTrimStart;
     studentAudio.currentTime = trimStart;
     const speed = Number(dialog.querySelector('[data-tamreen-speed]').value);
     ustadAudio.playbackRate = speed;
     studentAudio.playbackRate = speed;
     const balance = Number(dialog.querySelector('[data-tamreen-balance]').value) / 100;
-    ustadAudio.volume = 1 - balance;
-    studentAudio.volume = balance;
+    ustadAudio.volume = muted.ustad ? 0 : 1 - balance;
+    studentAudio.volume = muted.student ? 0 : balance;
 
     // Start both tracks synchronously within the user's click gesture.
     const ustadPlayback = ustadAudio.play();
@@ -288,9 +328,13 @@
     const playButton = event.target.closest('[data-tamreen-play]');
     if (playButton) { play(playButton.dataset.tamreenPlay).catch(() => {}); return; }
     if (event.target.closest('[data-tamreen-both]')) { playBoth(); return; }
+    if (event.target.closest('[data-tamreen-stop]')) { stopAll(); return; }
+    const muteButton=event.target.closest('[data-tamreen-mute]');
+    if(muteButton){const which=muteButton.dataset.tamreenMute;muted[which]=!muted[which];applyMute(which);return;}
     if (event.target.closest('[data-tamreen-reset]')) {
       trimStart = 0; trimEnd = Number.isFinite(studentAudio.duration) ? studentAudio.duration : 0;
-      syncTrimLabels(); drawWave('student');
+      ustadTrimStart = 0; ustadTrimEnd = Number.isFinite(ustadAudio.duration) ? ustadAudio.duration : 0;
+      syncTrimLabels();
     }
   }
   async function open(sura, aya) {
@@ -313,7 +357,9 @@
     dialog.querySelector('[data-tamreen-reference]').textContent = 'Surah ' + currentSura + ' · Ayah ' + currentAya;
     dialog.hidden = false;
     document.body.classList.add('tamreen-open');
-    dialog.querySelector('[data-tamreen-match]').textContent = '—';
+    dialog.querySelector('[data-tamreen-emd]').textContent = '—';
+    dialog.querySelector('[data-tamreen-euclidean]').textContent = '—';
+    muted.ustad = false; muted.student = false; applyMute('ustad'); applyMute('student');
     dialog.querySelector('[data-tamreen-speed]').value = '1';
     dialog.querySelector('[data-tamreen-balance]').value = '50';
     dialog.querySelectorAll('[data-tamreen-time]').forEach(node => node.textContent = '0:00');
@@ -321,7 +367,7 @@
     drawWave('ustad'); drawWave('student');
     await Promise.all([decodeWave('ustad', ustadAudio.src), decodeWave('student', blob)]);
     if (!active) return;
-    drawWave('student');
+    drawWave('ustad'); drawWave('student'); updateSimilarity();
     dialog.querySelector('.tamreen-close').focus();
   }
   function close() {
