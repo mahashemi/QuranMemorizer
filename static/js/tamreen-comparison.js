@@ -181,6 +181,7 @@
     const other = which === 'ustad' ? studentAudio : ustadAudio;
     other.pause();
     if (!audio.paused) { audio.pause(); return; }
+    audio.volume = 1; other.volume = 1;
     if (which === 'student' && (audio.currentTime < trimStart || audio.currentTime >= trimEnd)) audio.currentTime = trimStart;
     audio.playbackRate = Number(dialog.querySelector('[data-tamreen-speed]').value);
     await audio.play();
