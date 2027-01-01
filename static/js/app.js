@@ -2772,7 +2772,7 @@ audio.addEventListener('error', () => {
   if (activeRecordingObjectUrl && audio.src === activeRecordingObjectUrl) {
     URL.revokeObjectURL(activeRecordingObjectUrl);
     activeRecordingObjectUrl = null;
-    if (isCollectionReading()) {
+    if (isCollectionReading() || (activePlaylist && activePlaylist.items[activePlaylistIndex] && activePlaylist.items[activePlaylistIndex].type !== 'quran-ayah-range')) {
       toast('This saved line recording could not be played on this device.');
       stopAll();
       return;
