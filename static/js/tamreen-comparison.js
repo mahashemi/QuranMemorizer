@@ -88,7 +88,6 @@
       audio.addEventListener('timeupdate', () => updateTimes(index ? 'student' : 'ustad'));
       audio.addEventListener('loadedmetadata', () => updateTrackMeta(index ? 'student' : 'ustad'));
       audio.addEventListener('ended', () => {
-        if (index === 0 && studentAudio.paused) return;
         if (ustadAudio.paused && studentAudio.paused) setBothLabel(false);
       });
     });
@@ -183,6 +182,7 @@
     if (!audio.paused) { audio.pause(); return; }
     audio.volume = 1; other.volume = 1;
     if (which === 'student' && (audio.currentTime < trimStart || audio.currentTime >= trimEnd)) audio.currentTime = trimStart;
+    if (which === 'ustad' && audio.currentTime >= audio.duration) audio.currentTime = 0;
     audio.playbackRate = Number(dialog.querySelector('[data-tamreen-speed]').value);
     await audio.play();
   }
