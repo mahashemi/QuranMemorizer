@@ -120,3 +120,9 @@ test('Back to Home leaves the collection shell instead of only clearing its hash
 test('Refreshing the collections route renders the collection page immediately', () => {
   assert.match(moduleSource, /if\(location\.hash==='#\/collections'\)renderPage\(\)/);
 });
+
+test('My Collections extends rather than replaces the shared Dua and Ziyarat catalogue API', () => {
+  assert.match(moduleSource, /\.\.\.window\.QuranMemorizerCollections/);
+  assert.match(moduleSource, /open:openPage/);
+  assert.match(navigation, /collections\.openLibrary\(domain\)/);
+});
