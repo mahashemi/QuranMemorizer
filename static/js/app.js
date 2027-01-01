@@ -2398,6 +2398,7 @@ async function playCollectionTrack(section) {
 
 async function playTrack(sura, aya) {
   if (isCollectionReading()) return playCollectionTrack(aya);
+  if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
   if (activeRecitationObjectUrl) { URL.revokeObjectURL(activeRecitationObjectUrl); activeRecitationObjectUrl = null; }
   const requestId = ++playbackRequestId;
   playbackMode = 'sequence';
@@ -2466,6 +2467,7 @@ function stopAll() {
   audio.pause();
   try { audio.currentTime = 0; } catch (e) {}
   if (activeRecitationObjectUrl) { URL.revokeObjectURL(activeRecitationObjectUrl); activeRecitationObjectUrl = null; }
+  if (activeRecordingObjectUrl) { URL.revokeObjectURL(activeRecordingObjectUrl); activeRecordingObjectUrl = null; }
   resetCounters();
   updateStatus();
 }
