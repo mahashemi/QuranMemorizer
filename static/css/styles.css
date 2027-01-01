@@ -2589,6 +2589,58 @@ body.tamreen-open { overflow:hidden; }
 }
 
 
+/* Tamreen action controls: explicit specificity keeps the three controls horizontal. */
+.tamreen-track-head > div.tamreen-track-actions {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  margin-left:auto;
+}
+.tamreen-track-actions .tamreen-icon-btn {
+  display:grid;
+  flex:0 0 36px;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel);
+  color:var(--muted);
+  box-shadow:none;
+}
+.tamreen-track-actions .tamreen-icon-btn svg { width:18px; height:18px; }
+.tamreen-track-actions [data-tamreen-play] svg { color:#299b6b; }
+.tamreen-track-actions [data-tamreen-reset-track] svg { color:#4c8ed5; }
+.tamreen-track-actions [data-tamreen-mute] svg { color:#d49a35; }
+.tamreen-track-actions .tamreen-icon-btn:hover:not(:disabled) {
+  transform:translateY(-1px);
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  box-shadow:0 2px 8px rgba(0,0,0,.10);
+}
+.tamreen-track-actions .tamreen-icon-btn:disabled { opacity:.42; cursor:not-allowed; }
+@media(max-width:560px) {
+  .tamreen-track-head > div.tamreen-track-actions { flex-direction:row; gap:5px; }
+  .tamreen-track-actions .tamreen-icon-btn { flex-basis:32px; width:32px; height:32px; }
+}
+
+/* Keep the help popover inside the visible viewport, centred over the modal. */
+.tamreen-info-popover {
+  position:fixed;
+  z-index:10060;
+  top:50%;
+  right:auto;
+  bottom:auto;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(360px,calc(100vw - 36px));
+  max-height:min(60dvh,420px);
+}
+
 /* Explain the experimental waveform score without obscuring the result. */
 .tamreen-score-line{display:flex;align-items:center;gap:8px}
 .tamreen-info{position:relative;flex:0 0 auto}
