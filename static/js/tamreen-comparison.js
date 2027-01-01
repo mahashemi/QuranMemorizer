@@ -54,7 +54,7 @@
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
         <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On either waveform, drag the highlighted window to move it or drag an edge to resize it. Each recording has its own listening window; your saved recording is never altered.</p></section>
-        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">WAVEFORM SIMILARITY</span><strong data-tamreen-similarity>—%</strong><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><p>An experimental pattern-overlap indicator for the selected sections. It does not judge words, Tajweed, pronunciation, or recitation quality.</p></footer>
+        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">WAVEFORM SIMILARITY</span><div class="tamreen-score-line"><strong data-tamreen-similarity>—%</strong><details class="tamreen-info"><summary aria-label="How waveform similarity is calculated" title="How is this calculated?">i</summary><div class="tamreen-info-popover" role="note"><strong>What does this score mean?</strong><p>We compare the <b>amplitude pattern</b> of the two selected audio sections—not their words.</p><ol><li>Each section is divided into 128 equal time bins.</li><li>We calculate the average absolute audio amplitude in each bin.</li><li>Each set of 128 values is normalized, then we calculate their Bhattacharyya overlap.</li></ol><p><b>100%</b> means the normalized amplitude patterns are very similar. Different words can score highly, while the same word with different timing, emphasis, or loudness can score lower.</p><p>This does not recognize speech or measure pitch, phonemes, Tajweed, pronunciation, or recitation quality.</p></div></details></div><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><p>An experimental pattern-overlap indicator for the selected sections. It does not judge words, Tajweed, pronunciation, or recitation quality.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
     document.body.appendChild(dialog);
@@ -181,13 +181,31 @@
         bytes = await response.arrayBuffer();
       }
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) throw new Error('This browser does not provide Web Audio decoding.');
       const ctx = new Ctx();
-      try { buffers[which] = await ctx.decodeAudioData(bytes.slice(0)); }
-      finally { await ctx.close(); }
+      try {
+        // Support both Promise-based and callback-based decodeAudioData implementations.
+        // Firefox and Chromium have differed across versions in how the returned value is exposed.
+        buffers[which] = await new Promise((resolve, reject) => {
+          let settled = false;
+          const succeed = decoded => { if (!settled) { settled = true; resolve(decoded); } };
+          const fail = error => { if (!settled) { settled = true; reject(error || new Error('Audio decoding failed')); } };
+          try {
+            const result = ctx.decodeAudioData(bytes.slice(0), succeed, fail);
+            if (result && typeof result.then === 'function') result.then(succeed, fail);
+          } catch (error) { fail(error); }
+        });
+      } finally {
+        // A close failure must not discard audio that was decoded successfully.
+        try { await ctx.close(); } catch (_) {}
+      }
       drawWave(which);
-    } catch (_) {
+    } catch (error) {
       canvas.classList.add('is-unavailable');
+      canvas.dataset.decodeError = error && error.message ? error.message : 'Audio decoding failed';
+      console.warn('Tamreen waveform decoding failed for ' + which + '.', error);
+      const status = dialog.querySelector('[data-tamreen-status]');
+      if (status) status.textContent = 'Waveform analysis could not decode one recording in this browser. Try reloading the recording; audio playback may still work.';
     }
   }
   function drawWave(which) {
