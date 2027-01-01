@@ -2460,3 +2460,33 @@ body.tamreen-open { overflow:hidden; }
   .tamreen-metrics { gap:7px; }
   .tamreen-metrics>div { padding:9px; }
 }
+
+
+/* Tamreen comparison: compact, legible controls and clear similarity result. */
+.tamreen-track-head { display:flex; align-items:center; }
+.tamreen-track-head>div:not(.tamreen-track-actions) { display:flex; flex:1; flex-direction:column; gap:2px; min-width:0; }
+.tamreen-track-actions { display:flex; flex:0 0 auto; flex-direction:row; align-items:center; justify-content:flex-end; gap:7px; margin-left:auto; }
+.tamreen-track-actions .tamreen-icon-btn { flex:0 0 36px; width:36px; height:36px; padding:0; color:var(--text); background:var(--panel); border-color:var(--border); }
+.tamreen-track-actions .tamreen-icon-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.tamreen-track-actions .tamreen-mute-btn { color:#e0ad4f; background:rgba(224,173,79,.14); border-color:rgba(224,173,79,.34); }
+.tamreen-track-actions .tamreen-mute-btn.is-muted { color:var(--muted); background:var(--panel); border-color:var(--border); }
+.tamreen-track-actions .tamreen-reset-track { color:var(--muted); }
+.tamreen-track-actions .tamreen-icon-btn:focus-visible,.tamreen-calculate:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.tamreen-similarity-card { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 16px; border:1px solid var(--border); border-radius:15px; background:linear-gradient(135deg,var(--panel-2),var(--panel)); }
+.tamreen-similarity-copy { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; }
+.tamreen-similarity-kicker { color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.12em; }
+.tamreen-similarity-copy strong { color:var(--accent); font-size:clamp(28px,5vw,38px); line-height:1.05; font-weight:850; font-variant-numeric:tabular-nums; letter-spacing:-.045em; }
+.tamreen-similarity-copy small { color:var(--muted); font-size:10px; line-height:1.4; }
+.tamreen-calculate { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 14px; border:1px solid var(--accent); border-radius:12px; background:var(--accent-soft); color:var(--text); font-size:11px; font-weight:750; cursor:pointer; white-space:nowrap; }
+.tamreen-calculate svg { width:16px; height:16px; }
+.tamreen-calculate:hover:not(:disabled) { background:var(--accent); color:var(--accent-contrast,var(--panel)); }
+.tamreen-calculate:disabled { opacity:.48; cursor:wait; }
+.tamreen-foot p { margin-top:0; }
+@media(max-width:560px) {
+  .tamreen-track-head { gap:8px; }
+  .tamreen-track-actions { gap:5px; }
+  .tamreen-track-actions .tamreen-icon-btn { flex-basis:32px; width:32px; height:32px; border-radius:10px; }
+  .tamreen-track-actions .tamreen-icon-btn svg { width:16px; height:16px; }
+  .tamreen-similarity-card { align-items:stretch; flex-direction:column; gap:11px; padding:12px; }
+  .tamreen-calculate { width:100%; }
+}
