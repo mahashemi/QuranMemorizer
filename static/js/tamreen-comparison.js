@@ -123,11 +123,19 @@
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
     const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
     dialog.querySelector('[data-tamreen-duration="' + which + '"]').textContent = formatTime(duration);
-    if (which === 'student') { trimStart = 0; trimEnd = duration; syncTrimLabels(); }
+    const playButton = dialog.querySelector('[data-tamreen-play="' + which + '"]');
+    if (playButton) {
+      playButton.disabled = false;
+      playButton.dataset.ready = 'true';
+    }
+    audio.dataset.ready = 'true';
+    if (which === 'student') {
+      trimStart = 0;
+      trimEnd = duration;
+      syncTrimLabels();
+    }
     updateCompareAvailability();
     drawWave(which);
-    const playButton = dialog.querySelector('[data-tamreen-play="' + which + '"]');
-    if (playButton) { playButton.disabled = false; playButton.dataset.ready = 'true'; }
     updateMatch();
   }
   async function decodeWave(which, blobOrUrl) {
@@ -237,9 +245,11 @@
       ustadAudio.playbackRate = studentAudio.playbackRate = Number(target.value);
     } else if (target.matches('[data-tamreen-balance]')) {
       const balance = Number(target.value) / 100;
-      ustadAudio.volume = 1 - balance; studentAudio.volume = balance;
-
+      ustadAudio.volume = 1 - balance;
+      studentAudio.volume = balance;
+    }
   }
+
   function onClick(event) {
     if (event.target.closest('[data-tamreen-close]')) { close(); return; }
     const playButton = event.target.closest('[data-tamreen-play]');
