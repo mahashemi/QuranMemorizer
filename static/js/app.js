@@ -3332,8 +3332,7 @@ function setReciter(id) {
   if (!playingNonQuranItem && state.playingAya !== null && state.started) {
     const wasPlaying = !audio.paused;
     const aya = state.playingAya;
-    playTrack(state.sura, aya);
-    if (!wasPlaying) audio.pause();
+    playTrack(state.sura, aya).then(() => { if (!wasPlaying) audio.pause(); });
   }
   toast(playingNonQuranItem
     ? 'Reciter: ' + currentReciter().name + ' · applies to Qur’an items in this collection'
