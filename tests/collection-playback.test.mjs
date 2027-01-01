@@ -113,3 +113,16 @@ test('Collection playback contains asynchronous failures and stops cleanly inste
   assert.match(app, /Collection playback stopped because the next passage could not be started/);
   assert.match(app, /if \(!started\) return false/);
 });
+
+test('Collection playback owns an explicit session while keeping the shared bottom player active', () => {
+  assert.match(app, /collection-playback-active/);
+  assert.match(app, /my-collections-active/);
+  assert.match(app, /if \(!ready\) \{[\s\S]*?activePlaylist\.name \+ ' · audio unavailable'/);
+  assert.match(app, /function closeQuranPlaylist\(\)[\s\S]*?classList\.remove\('collection-playback-active'\)/);
+  assert.match(styles, /body\.collection-playback-active \.player[\s\S]*?pointer-events:auto/);
+});
+
+test('A missing personal Dua/Ziyarat recording does not destroy the collection playback session', () => {
+  assert.match(app, /No personal recording is saved for this Dua\/Ziyarat line yet\. The collection is still open/);
+  assert.doesNotMatch(app, /if \(!ready\) \{ closeQuranPlaylist\(\); return false; \}/);
+});
