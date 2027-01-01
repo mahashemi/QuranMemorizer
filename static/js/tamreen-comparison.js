@@ -290,6 +290,9 @@
     drawWave('ustad'); drawWave('student');
   }
   function resetTrack(which) {
+    if (isComparing) {
+      ustadAudio.pause(); studentAudio.pause(); isComparing = false; setBothLabel(false);
+    }
     const audio = which === 'ustad' ? ustadAudio : studentAudio;
     const start = which === 'ustad' ? ustadTrimStart : trimStart;
     audio.pause(); audio.currentTime = start;
