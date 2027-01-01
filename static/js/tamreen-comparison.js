@@ -21,7 +21,7 @@
   let dialog, ustadAudio, studentAudio, objectUrl, buffers = { ustad: null, student: null };
   let active = false, trimStart = 0, trimEnd = 0, ustadTrimStart = 0, ustadTrimEnd = 0, currentSura = 0, currentAya = 0;
   const muted = { ustad: false, student: false };
-  let isComparing = false, balanceValue = 0.5, similarityCalculated = false, lastAcousticDistance = null;
+  let isComparing = false, balanceValue = 0.5, similarityCalculated = false, lastAcousticDistance = null, componentScores = null;
 
   function build() {
     dialog = document.createElement('section');
@@ -54,7 +54,7 @@
           <div class="tamreen-control-row"><label for="tamreenSpeed">Speed</label><select id="tamreenSpeed" data-tamreen-speed><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><label for="tamreenBalance">Balance</label><input id="tamreenBalance" data-tamreen-balance type="range" min="0" max="100" value="50" aria-label="Ustad and student volume balance"></div>
         </div>
         <section class="tamreen-trim"><div class="tamreen-section-title"><strong>Choose a listening section</strong><button type="button" class="tamreen-reset" data-tamreen-reset>${icon('reset')} Full recording</button></div><div class="tamreen-selection-readout"><span>Start <strong data-tamreen-in-label>0:00</strong></span><span>End <strong data-tamreen-out-label>—</strong></span><span>Selected <strong data-tamreen-length>—</strong></span></div><p class="tamreen-hint">On either waveform, drag the highlighted window to move it or drag an edge to resize it. Each recording has its own listening window; your saved recording is never altered.</p></section>
-        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">ACOUSTIC SIMILARITY</span><div class="tamreen-score-line"><strong data-tamreen-similarity>—%</strong><details class="tamreen-info"><summary aria-label="How acoustic similarity is calculated" title="How is this calculated?">i</summary><div class="tamreen-info-popover" role="note"><strong>What does this score mean?</strong><p>The underlying measurement is the average MFCC cosine distance after Dynamic Time Warping aligns the recordings. Lower distance means more similar acoustic features.</p><p>The percentage is a display scale, not a probability or accuracy grade. Use the two calibration sliders to choose what distance should count as a full or zero match. The raw distance remains unchanged.</p><p>This is not speech recognition and does not verify words, phonemes, Tajweed, pronunciation correctness, or recitation quality.</p></div></details></div><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><section class="tamreen-score-calibration" aria-label="Similarity score calibration"><div class="tamreen-calibration-heading"><strong>Adjust percentage scale</strong><small>These controls change the displayed percentage, not the audio measurement.</small></div><label><span>Distance counted as 100% <output data-tamreen-full-value>0.05</output></span><input type="range" data-tamreen-full-distance min="0" max="0.60" step="0.01" value="0.05" aria-label="Distance counted as one hundred percent similarity"></label><label><span>Distance counted as 0% <output data-tamreen-zero-value>0.85</output></span><input type="range" data-tamreen-zero-distance min="0.20" max="1.50" step="0.01" value="0.85" aria-label="Distance counted as zero percent similarity"></label><small data-tamreen-raw-distance>Raw acoustic distance: not calculated yet</small></section><p>Experimental acoustic feedback for the selected sections—not a word-accuracy, Tajweed, or recitation-quality grade.</p></footer>
+        <footer class="tamreen-foot"><div class="tamreen-similarity-card"><div class="tamreen-similarity-copy"><span class="tamreen-similarity-kicker">ACOUSTIC SIMILARITY</span><div class="tamreen-score-line"><strong data-tamreen-similarity>—%</strong><div class="tamreen-info"><button class="tamreen-info-trigger" type="button" data-tamreen-info-open aria-label="How acoustic similarity is calculated" aria-expanded="false">i</button><div class="tamreen-info-popover" data-tamreen-info-popover role="dialog" aria-label="About acoustic similarity" hidden><button class="tamreen-info-close" type="button" data-tamreen-info-close aria-label="Close explanation">×</button><strong>What does this score mean?</strong><p>The score combines spectral similarity (MFCC features aligned with Dynamic Time Warping), amplitude-envelope similarity, and duration alignment.</p><p>Adjust each component weight below. Weights are normalized to determine each component’s contribution; they do not change the underlying measurements.</p><p>This experimental acoustic score is not speech recognition and does not verify words, phonemes, Tajweed, pronunciation correctness, or recitation quality.</p></div></div></div><small data-tamreen-similarity-state>Choose sections, then calculate.</small></div><button class="tamreen-calculate" type="button" data-tamreen-calculate disabled>${icon('both')}<span>Calculate similarity</span></button></div><section class="tamreen-score-calibration" aria-label="Component contribution weights"><div class="tamreen-calibration-heading"><strong>Score component weights</strong><small>Adjust each measurement’s contribution. Values are normalized automatically.</small></div><label><span>Spectral similarity <output data-tamreen-weight-value="spectral">55%</output></span><input type="range" data-tamreen-weight="spectral" min="0" max="100" value="55" aria-label="Spectral similarity weight"></label><label><span>Amplitude envelope <output data-tamreen-weight-value="envelope">30%</output></span><input type="range" data-tamreen-weight="envelope" min="0" max="100" value="30" aria-label="Amplitude envelope weight"></label><label><span>Duration alignment <output data-tamreen-weight-value="timing">15%</output></span><input type="range" data-tamreen-weight="timing" min="0" max="100" value="15" aria-label="Duration alignment weight"></label><div class="tamreen-component-breakdown" data-tamreen-breakdown aria-live="polite"><small>Component scores and contributions appear after calculation.</small></div><small data-tamreen-raw-distance>Raw spectral distance: not calculated yet</small></section><p>Experimental acoustic feedback for the selected sections—not a word-accuracy, Tajweed, or recitation-quality grade.</p></footer>
         <audio data-tamreen-audio="ustad" preload="metadata"></audio><audio data-tamreen-audio="student" preload="metadata"></audio>
       </div>`;
     document.body.appendChild(dialog);
@@ -122,7 +122,7 @@
     });
     dialog.addEventListener('input', onInput);
     dialog.addEventListener('change', onInput);
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) close(); });
+    document.addEventListener('keydown', event => { if (event.key !== 'Escape' || !active) return; const info = dialog.querySelector('[data-tamreen-info-popover]'); if (info && !info.hidden) { setInfoPopover(false); event.stopPropagation(); } else close(); });
     [ustadAudio, studentAudio].forEach((audio, index) => {
       const which = index ? 'student' : 'ustad';
       audio.addEventListener('timeupdate', () => { updateTimes(which); drawWave(which); });
@@ -377,6 +377,7 @@
     const button = dialog.querySelector('[data-tamreen-calculate]');
     if (value) value.textContent = '—%';
     similarityCalculated = false;
+    componentScores = null;
     setSimilarityState('Selection changed · calculate again', 'Recalculate similarity');
     if (button) button.disabled = !(buffers.ustad && buffers.student);
   }
@@ -404,30 +405,59 @@
       return;
     }
     lastAcousticDistance = distance;
-    renderCalibratedSimilarity();
+    componentScores = { spectral: Math.max(0, Math.min(100, Math.exp(-3.2 * distance) * 100)), envelope: amplitudeEnvelopeSimilarity(buffers.ustad, ustadTrimStart, ustadEnd, buffers.student, trimStart, studentEnd), timing: durationMatch(ustadEnd - ustadTrimStart, studentEnd - trimStart) };
+    renderComponentBreakdown();
     similarityCalculated = true;
     setSimilarityState('Based on the current selected sections', 'Recalculate similarity');
     const button = dialog.querySelector('[data-tamreen-calculate]');
     if (button) button.disabled = false;
   }
-  function renderCalibratedSimilarity() {
-    if (!Number.isFinite(lastAcousticDistance)) return;
-    const fullInput = dialog.querySelector('[data-tamreen-full-distance]');
-    const zeroInput = dialog.querySelector('[data-tamreen-zero-distance]');
-    let fullDistance = Number(fullInput.value);
-    let zeroDistance = Number(zeroInput.value);
-    // Keep a valid, non-zero calibration interval even if the sliders cross.
-    if (zeroDistance <= fullDistance + 0.02) {
-      zeroDistance = Math.min(1.5, fullDistance + 0.02);
-      zeroInput.value = zeroDistance.toFixed(2);
-    }
-    dialog.querySelector('[data-tamreen-full-value]').textContent = fullDistance.toFixed(2);
-    dialog.querySelector('[data-tamreen-zero-value]').textContent = zeroDistance.toFixed(2);
-    const percent = Math.max(0, Math.min(100,
-      (zeroDistance - lastAcousticDistance) / (zeroDistance - fullDistance) * 100
-    ));
-    dialog.querySelector('[data-tamreen-similarity]').textContent = Math.round(percent) + '%';
-    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw acoustic distance: ' + lastAcousticDistance.toFixed(3);
+  function amplitudeEnvelopeSimilarity(a, aStart, aEnd, b, bStart, bEnd) {
+    const envelope = (buffer, start, end) => {
+      if (!buffer) return null;
+      const data = buffer.getChannelData(0), rate = buffer.sampleRate;
+      const from = Math.max(0, Math.floor(start * rate)), to = Math.min(data.length, Math.floor(end * rate));
+      if (to <= from) return null;
+      const values = [];
+      for (let i = 0; i < 100; i++) {
+        const left = from + Math.floor((to - from) * i / 100), right = Math.max(left + 1, from + Math.floor((to - from) * (i + 1) / 100));
+        let energy = 0, count = 0;
+        for (let j = left; j < Math.min(to, right); j++) { energy += data[j] * data[j]; count++; }
+        values.push(Math.sqrt(energy / Math.max(1, count)));
+      }
+      const peak = Math.max(...values);
+      return peak < 1e-7 ? null : values.map(v => v / peak);
+    };
+    const x = envelope(a, aStart, aEnd), y = envelope(b, bStart, bEnd);
+    if (!x || !y) return null;
+    const difference = x.reduce((sum, v, i) => sum + Math.abs(v - y[i]), 0) / x.length;
+    return Math.max(0, Math.min(100, (1 - difference) * 100));
+  }
+  function normalizeComponentWeights() {
+    const values = {};
+    ['spectral','envelope','timing'].forEach(key => values[key] = Number(dialog.querySelector('[data-tamreen-weight="' + key + '"]').value) || 0);
+    const total = values.spectral + values.envelope + values.timing;
+    return total ? { spectral: values.spectral/total, envelope: values.envelope/total, timing: values.timing/total } : { spectral: 1/3, envelope: 1/3, timing: 1/3 };
+  }
+  function renderComponentBreakdown() {
+    if (!componentScores) return;
+    const weights = normalizeComponentWeights(), names = { spectral:'Spectral similarity', envelope:'Amplitude envelope', timing:'Duration alignment' };
+    let sum = 0, activeWeight = 0;
+    const html = Object.keys(names).map(key => {
+      const score = componentScores[key], weight = weights[key], contribution = score == null ? null : score * weight;
+      if (contribution != null) { sum += contribution; activeWeight += weight; }
+      return '<div class="tamreen-component-row"><span>' + names[key] + '</span><strong>' + (score == null ? 'Unavailable' : Math.round(score) + '%') + '</strong><small>' + Math.round(weight*100) + '% weight · ' + (contribution == null ? '—' : contribution.toFixed(1) + ' pts') + '</small></div>';
+    }).join('');
+    dialog.querySelector('[data-tamreen-similarity]').textContent = Math.round(activeWeight ? sum/activeWeight : 0) + '%';
+    dialog.querySelector('[data-tamreen-breakdown]').innerHTML = html;
+    ['spectral','envelope','timing'].forEach(key => dialog.querySelector('[data-tamreen-weight-value="' + key + '"]').textContent = dialog.querySelector('[data-tamreen-weight="' + key + '"]').value + '%');
+    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw spectral distance: ' + lastAcousticDistance.toFixed(3);
+  }
+  function setInfoPopover(open) {
+    const panel = dialog.querySelector('[data-tamreen-info-popover]'), trigger = dialog.querySelector('[data-tamreen-info-open]');
+    if (!panel || !trigger) return;
+    panel.hidden = !open; trigger.setAttribute('aria-expanded', String(open));
+    if (!open) trigger.focus();
   }
 
   function syncTrimLabels() {
@@ -521,8 +551,9 @@
   }
   function onInput(event) {
     const target = event.target;
-    if (target.matches('[data-tamreen-full-distance], [data-tamreen-zero-distance]')) {
-      renderCalibratedSimilarity();
+    if (target.matches('[data-tamreen-weight]')) {
+      ['spectral','envelope','timing'].forEach(key => dialog.querySelector('[data-tamreen-weight-value="' + key + '"]').textContent = dialog.querySelector('[data-tamreen-weight="' + key + '"]').value + '%');
+      if (similarityCalculated) renderComponentBreakdown();
     } else if (target.matches('[data-tamreen-speed]')) {
       ustadAudio.playbackRate = studentAudio.playbackRate = Number(target.value);
     } else if (target.matches('[data-tamreen-balance]')) {
@@ -534,6 +565,10 @@
   }
 
   function onClick(event) {
+    if (event.target.closest('[data-tamreen-info-open]')) { setInfoPopover(true); return; }
+    if (event.target.closest('[data-tamreen-info-close]')) { setInfoPopover(false); return; }
+    const info = dialog.querySelector('[data-tamreen-info-popover]');
+    if (info && !info.hidden && !event.target.closest('.tamreen-info')) setInfoPopover(false);
     if (event.target.closest('[data-tamreen-close]')) { close(); return; }
     const playButton = event.target.closest('[data-tamreen-play]');
     if (playButton) { play(playButton.dataset.tamreenPlay).catch(() => {}); return; }
@@ -572,11 +607,13 @@
     document.body.classList.add('tamreen-open');
     dialog.querySelector('[data-tamreen-similarity]').textContent = '—%';
     lastAcousticDistance = null;
-    dialog.querySelector('[data-tamreen-full-distance]').value = '0.05';
-    dialog.querySelector('[data-tamreen-zero-distance]').value = '0.85';
-    dialog.querySelector('[data-tamreen-full-value]').textContent = '0.05';
-    dialog.querySelector('[data-tamreen-zero-value]').textContent = '0.85';
-    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw acoustic distance: not calculated yet';
+    componentScores = null;
+    dialog.querySelector('[data-tamreen-weight="spectral"]').value = '55';
+    dialog.querySelector('[data-tamreen-weight="envelope"]').value = '30';
+    dialog.querySelector('[data-tamreen-weight="timing"]').value = '15';
+    ['spectral','envelope','timing'].forEach(key => dialog.querySelector('[data-tamreen-weight-value="' + key + '"]').textContent = dialog.querySelector('[data-tamreen-weight="' + key + '"]').value + '%');
+    dialog.querySelector('[data-tamreen-breakdown]').innerHTML = '<small>Component scores and contributions appear after calculation.</small>';
+    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw spectral distance: not calculated yet';
     similarityCalculated = false; setSimilarityState('Choose sections, then calculate.', 'Calculate similarity');
     muted.ustad = false; muted.student = false; applyMute('ustad'); applyMute('student');
     dialog.querySelector('[data-tamreen-speed]').value = '1';
