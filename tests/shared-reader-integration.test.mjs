@@ -242,7 +242,7 @@ test('Ustad and student Ayah playback use separate audio sources', () => {
   assert.match(app, /aya > 0 && !\(options && options\.forceUstad\)/);
   assert.match(app, /else if \(playRecordingButton\) \{\s*playUserRecording\(identity\)/);
   assert.match(tamreen, /audio\.dataset\.ready !== 'true'/);
-  assert.match(tamreen, /trimEnd > trimStart/);
+  assert.match(tamreen, /active && end > start/);
   assert.match(tamreen, /bothStarted/);
   assert.match(styles, /\.aya-recording \.aya-ustad-btn/);
   assert.match(styles, /\.aya-recording \.aya-play-recording/);
