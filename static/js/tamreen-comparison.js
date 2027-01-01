@@ -607,11 +607,13 @@
     document.body.classList.add('tamreen-open');
     dialog.querySelector('[data-tamreen-similarity]').textContent = '—%';
     lastAcousticDistance = null;
-    dialog.querySelector('[data-tamreen-full-distance]').value = '0.05';
-    dialog.querySelector('[data-tamreen-zero-distance]').value = '0.85';
-    dialog.querySelector('[data-tamreen-full-value]').textContent = '0.05';
-    dialog.querySelector('[data-tamreen-zero-value]').textContent = '0.85';
-    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw acoustic distance: not calculated yet';
+    componentScores = null;
+    dialog.querySelector('[data-tamreen-weight="spectral"]').value = '55';
+    dialog.querySelector('[data-tamreen-weight="envelope"]').value = '30';
+    dialog.querySelector('[data-tamreen-weight="timing"]').value = '15';
+    ['spectral','envelope','timing'].forEach(key => dialog.querySelector('[data-tamreen-weight-value="' + key + '"]').textContent = dialog.querySelector('[data-tamreen-weight="' + key + '"]').value + '%');
+    dialog.querySelector('[data-tamreen-breakdown]').innerHTML = '<small>Component scores and contributions appear after calculation.</small>';
+    dialog.querySelector('[data-tamreen-raw-distance]').textContent = 'Raw spectral distance: not calculated yet';
     similarityCalculated = false; setSimilarityState('Choose sections, then calculate.', 'Calculate similarity');
     muted.ustad = false; muted.student = false; applyMute('ustad'); applyMute('student');
     dialog.querySelector('[data-tamreen-speed]').value = '1';
