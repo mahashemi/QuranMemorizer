@@ -2353,3 +2353,11 @@ body.reader-active .reader {
   .my-collections-sidebar .collection-sidebar-item-copy strong { font-size:12px; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
   .my-collections-sidebar .collection-sidebar-item-copy small { font-size:10.5px; }
 }
+
+/* Collection playlists use the same persistent bottom player as Qur’an reading. */
+body.collection-playback-active .player {
+  opacity:1 !important;
+  pointer-events:auto !important;
+  visibility:visible !important;
+  display:block !important;
+}
