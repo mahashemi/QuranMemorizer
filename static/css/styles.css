@@ -1937,7 +1937,7 @@ body.global-nav-open { overflow:hidden; }
 .global-nav-brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; min-width:0; }
 .global-nav-brand img { width:38px; height:38px; border-radius:10px; box-shadow:0 3px 12px rgba(218,185,112,.14); }
 .global-nav-heading .global-nav-brand strong { font:600 17px/1.2 Georgia,"Times New Roman",serif; letter-spacing:.02em; }
-.global-nav-list [data-nav-action="quran"] { background:var(--accent-soft); border-color:var(--accent-border); }
+/* Navigation highlighting is state-driven; no library is active by default. */
 .tamreen-practice-banner { display:none !important; }
 
 /* Desktop is a wide reading workspace, not an enlarged tablet: keep the
