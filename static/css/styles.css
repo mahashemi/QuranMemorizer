@@ -2132,3 +2132,159 @@ body.reader-active .reader {
   .my-collection-cover { min-height:88px; }
   .my-collection-card li { align-items:center; }
 }
+
+
+/* Compact embedded current-library badge; the redundant subtitle is not shown. */
+.global-brand-copy small#mobHdrSura {
+  display:inline-flex;
+  align-items:center;
+  justify-self:start;
+  width:max-content;
+  max-width:min(56vw,260px);
+  margin-top:3px;
+  padding:3px 9px;
+  border:1px solid var(--accent-border);
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:10px;
+  font-weight:750;
+  line-height:1.25;
+  letter-spacing:.045em;
+}
+.global-brand-copy #mobHdrSub { display:none !important; }
+
+/* Clear, tactile navigation for collections and their saved passages. */
+.my-collections-sidebar #suraList {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:8px;
+}
+.my-collections-sidebar .collection-sidebar-choice {
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) 16px;
+  align-items:center;
+  gap:10px;
+  min-height:58px;
+  margin:0;
+  padding:8px 10px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel-2);
+  color:var(--text);
+  text-align:left;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.my-collections-sidebar .collection-sidebar-choice:hover,
+.my-collections-sidebar .collection-sidebar-choice:focus-visible {
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  outline:none;
+}
+.my-collections-sidebar .collection-sidebar-choice.current {
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--text);
+  outline:none;
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+.collection-sidebar-count {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:1px solid var(--accent-border);
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.collection-sidebar-copy,.collection-sidebar-item-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px;
+  min-width:0;
+}
+.collection-sidebar-copy strong,.collection-sidebar-item-copy strong {
+  max-width:100%;
+  overflow:hidden;
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.collection-sidebar-copy small,.collection-sidebar-item-copy small {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.35;
+  white-space:normal;
+}
+.collection-sidebar-arrow {
+  color:var(--muted);
+  font-size:20px;
+  line-height:1;
+  text-align:center;
+}
+.my-collections-sidebar #ayaList {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:8px;
+}
+.my-collections-sidebar .collection-sidebar-item {
+  display:grid;
+  grid-template-columns:32px minmax(0,1fr) 14px;
+  align-items:center;
+  justify-content:initial;
+  gap:9px;
+  min-height:58px;
+  padding:9px 10px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  transition:background .16s ease,border-color .16s ease;
+}
+.my-collections-sidebar .collection-sidebar-item:hover,
+.my-collections-sidebar .collection-sidebar-item:focus-visible {
+  border-color:var(--accent-border);
+  background:var(--panel-2);
+  outline:none;
+}
+.collection-sidebar-item-icon {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--panel-2);
+  color:var(--accent);
+  font-size:17px;
+}
+.collection-sidebar-item-copy strong {
+  white-space:normal;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+.collection-sidebar-item-copy small {
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.collection-sidebar-empty {
+  margin:8px 4px;
+  padding:16px 12px;
+  border:1px dashed var(--border);
+  border-radius:12px;
+  text-align:center;
+  line-height:1.5;
+}
