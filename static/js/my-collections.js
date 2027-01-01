@@ -41,6 +41,10 @@ function notify(message) {
   const toast = $('#toast');
   if (toast) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); }
 }
+function stopPlaylistForCollection(collectionId) {
+  const api=window.QuranMemorizerReader, playlist=api?.getPlaylistState?.();
+  if(playlist&&(playlist.id===collectionId||playlist.id.startsWith(collectionId+'-item-')))api.closePlaylist?.();
+}
 function itemKey(item) {
   return item.type === 'quran-ayah-range'
     ? [item.type,item.surah,item.startAyah,item.endAyah].join(':')
@@ -229,7 +233,7 @@ function renderPage(playbackIndex, playbackCollectionId) {
     item.addEventListener('dragstart',()=>{dragged=item;item.classList.add('is-dragging');});
     item.addEventListener('dragend',()=>{item.classList.remove('is-dragging');dragged=null;});
     item.addEventListener('dragover',e=>{if(dragged&&dragged.dataset.sortCollection===item.dataset.sortCollection)e.preventDefault();});
-    item.addEventListener('drop',e=>{e.preventDefault();if(!dragged||dragged===item||dragged.dataset.sortCollection!==item.dataset.sortCollection)return;const c=data.collections.find(x=>x.id===item.dataset.sortCollection);if(!c)return;const from=Number(dragged.dataset.sortIndex),to=Number(item.dataset.sortIndex),[entry]=c.items.splice(from,1);c.items.splice(to,0,entry);c.updatedAt=Date.now();persist();renderPage();});
+    item.addEventListener('drop',e=>{e.preventDefault();if(!dragged||dragged===item||dragged.dataset.sortCollection!==item.dataset.sortCollection)return;const c=data.collections.find(x=>x.id===item.dataset.sortCollection);if(!c)return;stopPlaylistForCollection(c.id);const from=Number(dragged.dataset.sortIndex),to=Number(item.dataset.sortIndex),[entry]=c.items.splice(from,1);c.items.splice(to,0,entry);c.updatedAt=Date.now();persist();renderPage();});
   });
   renderCollectionsSidebar();
   if (Number.isInteger(playbackIndex) && playbackCollectionId) {
@@ -245,7 +249,7 @@ function createCollection() {
 }
 function handlePageClick(e) {
   const repeatCollection=e.target.closest('[data-repeat-collection]');
-  if(repeatCollection){const c=data.collections.find(x=>x.id===repeatCollection.dataset.repeatCollection);if(c){c.repeat=!c.repeat;c.updatedAt=Date.now();persist();renderPage();}return;}
+  if(repeatCollection){const c=data.collections.find(x=>x.id===repeatCollection.dataset.repeatCollection);if(c){stopPlaylistForCollection(c.id);c.repeat=!c.repeat;c.updatedAt=Date.now();persist();renderPage();}return;}
   const playOne=e.target.closest('[data-play-saved-one]');
   if(playOne){const c=data.collections.find(x=>x.id===playOne.dataset.playSavedOne),item=c?.items[Number(playOne.dataset.index)],api=window.QuranMemorizerReader;if(item&&api&&api.openPlaylist){api.openPlaylist({id:c.id+'-item-'+playOne.dataset.index,name:c.name,items:[item],repeat:false,startIndex:0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});}return;}
   const playCollection=e.target.closest('[data-play-collection]');
@@ -253,15 +257,15 @@ function handlePageClick(e) {
   const playTarget=playCollection||playSaved;
   if(playTarget){const c=data.collections.find(x=>x.id===playTarget.dataset.playCollection||x.id===playTarget.dataset.playSaved);if(!c||!c.items.length)return;const api=window.QuranMemorizerReader;if(api&&api.openPlaylist){api.openPlaylist({id:c.id,name:c.name,items:c.items,repeat:Boolean(c.repeat),startIndex:playSaved?Number(playSaved.dataset.index):0,presentation:'collections',onPosition:position=>renderPage(position.finished?null:position.index,position.finished?null:c.id)});}return;}
   const move=e.target.closest('[data-move-saved]');
-  if(move){const c=data.collections.find(x=>x.id===move.dataset.collection),index=Number(move.dataset.index),next=index+(move.dataset.moveSaved==='up'?-1:1);if(c&&next>=0&&next<c.items.length){[c.items[index],c.items[next]]=[c.items[next],c.items[index]];c.updatedAt=Date.now();persist();renderPage();}return;}
+  if(move){const c=data.collections.find(x=>x.id===move.dataset.collection),index=Number(move.dataset.index),next=index+(move.dataset.moveSaved==='up'?-1:1);if(c&&next>=0&&next<c.items.length){stopPlaylistForCollection(c.id);[c.items[index],c.items[next]]=[c.items[next],c.items[index]];c.updatedAt=Date.now();persist();renderPage();}return;}
   const open=e.target.closest('[data-open-saved]');
   if(open){const api=window.QuranMemorizerReader;if(api&&api.openSurah){api.openSurah(Number(open.dataset.surah),Number(open.dataset.ayah));}return;}
   const remove=e.target.closest('[data-remove-saved]');
-  if(remove){const c=data.collections.find(x=>x.id===remove.dataset.removeSaved);if(c){c.items=c.items.filter(x=>itemKey(x)!==remove.dataset.item);persist();renderPage();}return;}
+  if(remove){const c=data.collections.find(x=>x.id===remove.dataset.removeSaved);if(c){stopPlaylistForCollection(c.id);c.items=c.items.filter(x=>itemKey(x)!==remove.dataset.item);persist();renderPage();}return;}
   const rename=e.target.closest('[data-rename-collection]');
   if(rename){const c=data.collections.find(x=>x.id===rename.dataset.renameCollection);if(!c)return;const name=window.prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim().slice(0,60);c.updatedAt=Date.now();persist();renderPage();}return;}
   const del=e.target.closest('[data-delete-collection]');
-  if(del){const c=data.collections.find(x=>x.id===del.dataset.deleteCollection);if(c&&window.confirm('Delete "'+c.name+'" and its saved references?')){data.collections=data.collections.filter(x=>x!==c);persist();renderPage();}}
+  if(del){const c=data.collections.find(x=>x.id===del.dataset.deleteCollection);if(c&&window.confirm('Delete "'+c.name+'" and its saved references?')){stopPlaylistForCollection(c.id);data.collections=data.collections.filter(x=>x!==c);persist();renderPage();}}
 }
 async function openPage() {
   const api=window.QuranMemorizerReader;
