@@ -64,7 +64,7 @@ function showPicker(mode) {
   const headerTitle = $('#mobHdrSura');
   const headerSub = $('#mobHdrSub');
   if (headerTitle) headerTitle.textContent = 'Qur’an';
-  if (headerSub) headerSub.textContent = 'Choose a Surah to read';
+  if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Choose a Surah to read'; }
   const search = $('#homeSuraSearch');
   if (search) search.focus({ preventScroll: true });
   home.scrollTo({ top: 0, behavior: 'auto' });
@@ -72,6 +72,7 @@ function showPicker(mode) {
 async function openLearningMode(mode) {
   closeNavigation();
   const api = reader();
+  api?.closePlaylist?.();
   setMode(mode);
   if (api && typeof api.resumeQuran === 'function') {
     try {
@@ -90,6 +91,7 @@ async function openLearningMode(mode) {
 async function openHome() {
   closeNavigation();
   const api = reader();
+  api?.closePlaylist?.();
   if (api && typeof api.stopPlayback === 'function') api.stopPlayback();
   if (api && typeof api.getState === 'function' && api.getState()?.collection) {
     try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading library.', error); }
@@ -104,11 +106,12 @@ async function openHome() {
   const headerTitle = $('#mobHdrSura');
   const headerSub = $('#mobHdrSub');
   if (headerTitle) headerTitle.textContent = 'Qur’an Memorizer';
-  if (headerSub) headerSub.textContent = 'Read · Practise · Memorise';
+  if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Read · Practise · Memorise'; }
   home.scrollTo({ top: 0, behavior: 'auto' });
 }
 function openLibrary(domain) {
   closeNavigation();
+  reader()?.closePlaylist?.();
   setMode(domain);
   const collections = window.QuranMemorizerCollections;
   if (collections && typeof collections.openLibrary === 'function') collections.openLibrary(domain);
