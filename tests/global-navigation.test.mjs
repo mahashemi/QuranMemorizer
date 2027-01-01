@@ -113,3 +113,11 @@ test('collection route takes precedence over the shared reader-active shell on s
   assert.match(navigation, /if \(location\.hash === '#\/collections'\) initialMode = 'collections';[\s\S]*?else if \(body\.classList\.contains\('reader-active'\)\) initialMode = 'reading'/);
   assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
 });
+
+test('The mobile header shows one compact current-area badge without a redundant Reading Library subtitle', () => {
+  assert.match(navigation, /headerTitle\.textContent = 'Qur’an'/);
+  assert.match(navigation, /headerSub\.hidden = true/);
+  assert.doesNotMatch(navigation, /Reading library/);
+  assert.match(styles, /global-brand-copy small#mobHdrSura/);
+  assert.match(styles, /border-radius:999px/);
+});
