@@ -279,9 +279,13 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /const ustadEnd = ustadTrimEnd > ustadTrimStart \? ustadTrimEnd : buffers\.ustad\.duration/);
   assert.match(tamreen, /const studentEnd = trimEnd > trimStart \? trimEnd : buffers\.student\.duration/);
   assert.match(css, /\.tamreen-track-head > div:not\(\.tamreen-track-actions\) \{[\s\S]*?flex-direction:row/);
-  assert.match(css, /\[data-tamreen-play\] \{[\s\S]*?background:#21865a/);
-  assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
-  assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
+  assert.match(css, /\.tamreen-track-head > div\.tamreen-track-actions \{[\s\S]*?flex-direction:row/);
+  assert.match(css, /\[data-tamreen-play\] svg \{ color:#299b6b/);
+  assert.match(css, /\[data-tamreen-reset-track\] svg \{ color:#4c8ed5/);
+  assert.match(css, /\[data-tamreen-mute\] svg \{ color:#d49a35/);
+  assert.match(tamreen, /const maxFrames = 400/);
+  assert.match(tamreen, /const adaptiveHop = Math\.ceil/);
+  assert.doesNotMatch(tamreen, /n \* m > 250000/);
   assert.match(tamreen, /function mfccFrames\(/);
   assert.match(tamreen, /function dtwAcousticDistance\(/);
   assert.match(tamreen, /const cost = 1 - Math\.max\(-1, Math\.min\(1, dot\)\)/);
@@ -294,6 +298,8 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /decodeAudioData\(bytes\.slice\(0\), succeed, fail\)/);
   assert.match(tamreen, /class="tamreen-info"/);
   assert.match(css, /\.tamreen-info-popover/);
+  assert.match(css, /\.tamreen-info-popover \{[\s\S]*?position:fixed/);
+  assert.match(css, /left:50%/);
   assert.match(tamreen, /ustadTrimStart/);
   assert.match(tamreen, /data-tamreen-similarity/);
   assert.match(tamreen, /ACOUSTIC SIMILARITY/);
