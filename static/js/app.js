@@ -2423,7 +2423,7 @@ async function playTrack(sura, aya, options) {
   state.playingAya = aya;
   state.started = true;
   updateNativeMediaMetadata(true);
-  if (aya > 0) {
+  if (aya > 0 && !(options && options.forceUstad)) {
     try {
       const custom = await getUserRecording(sura, aya);
       if (requestId !== playbackRequestId) return false;
@@ -3121,7 +3121,7 @@ function bindEvents() {
       e.preventDefault();
       e.stopPropagation();
       const aya = Number((ustadButton || compareButton).dataset[ustadButton ? 'playUstad' : 'compareAya']);
-      if (ustadButton) playTrack(state.sura, aya);
+      if (ustadButton) playTrack(state.sura, aya, { forceUstad: true });
       else window.QuranMemorizerTamreen && window.QuranMemorizerTamreen.open(state.sura, aya);
       return;
     }
