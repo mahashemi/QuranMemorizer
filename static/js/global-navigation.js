@@ -17,16 +17,30 @@ let returnFocus = null;
 const reader = () => window.QuranMemorizerReader;
 
 function setMode(mode) {
-  const library = mode === 'duas' || mode === 'ziyarats';
-  const learningMode = library ? 'reading' : mode;
+  const normalized = mode === 'quran' ? 'reading' : mode;
+  const learningMode = normalized === 'duas' || normalized === 'ziyarats' ? 'reading' : normalized;
   body.dataset.learningMode = learningMode;
   try { localStorage.setItem('quranPlayer.learningMode.v1', learningMode); } catch (_) {}
+  const activeAction = normalized === 'reading' ? 'quran' : normalized;
+  body.dataset.navigationMode = normalized;
+  const headerTitle = $('#mobHdrSura');
+  const headerSub = $('#mobHdrSub');
+  if (headerTitle) {
+    if (normalized === 'collections') headerTitle.textContent = 'My Collections';
+    else if (normalized === 'duas') headerTitle.textContent = 'Dua';
+    else if (normalized === 'ziyarats') headerTitle.textContent = 'Ziyarat';
+    else if (normalized === 'reading') headerTitle.textContent = 'Qur’an';
+    else headerTitle.textContent = 'Qur’an Memorizer';
+  }
+  if (headerSub) { headerSub.hidden = true; headerSub.textContent = ''; }
   document.querySelectorAll('[data-nav-action]').forEach(button => {
-    const action = button.dataset.navAction;
-    const active = action === mode || (mode === 'reading' && action === 'quran');
-    button.classList.toggle('active', active);
-    if (active) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
+    const active = button.dataset.navAction === activeAction;
+    button.classList.remove('active');
+    button.removeAttribute('aria-current');
+    if (active) {
+      button.classList.add('active');
+      button.setAttribute('aria-current', 'page');
+    }
   });
 }
 function closeNavigation() {
@@ -61,7 +75,7 @@ function showPicker(mode) {
   const headerTitle = $('#mobHdrSura');
   const headerSub = $('#mobHdrSub');
   if (headerTitle) headerTitle.textContent = 'Qur’an';
-  if (headerSub) headerSub.textContent = 'Choose a Surah to read';
+  if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Choose a Surah to read'; }
   const search = $('#homeSuraSearch');
   if (search) search.focus({ preventScroll: true });
   home.scrollTo({ top: 0, behavior: 'auto' });
@@ -69,16 +83,17 @@ function showPicker(mode) {
 async function openLearningMode(mode) {
   closeNavigation();
   const api = reader();
+  api?.closePlaylist?.();
   setMode(mode);
   if (api && typeof api.resumeQuran === 'function') {
     try {
-      if (await api.resumeQuran()) return;
+      if (await api.resumeQuran()) { await api.restoreSidebar?.(); return; }
     } catch (error) {
       console.warn('Could not resume the last Qur’an position.', error);
     }
   }
-  if (api && typeof api.isCollectionReading === 'function' && api.isCollectionReading()) {
-    try { await api.exitCollection(); } catch (error) { console.warn('Could not leave the collection reader.', error); }
+  if (api && typeof api.getState === 'function' && api.getState()?.collection) {
+    try { await api.exitCollection(); } catch (error) { console.warn('Could not leave the active reading library.', error); }
   }
   if (api && typeof api.stopPlayback === 'function') api.stopPlayback();
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -87,11 +102,13 @@ async function openLearningMode(mode) {
 async function openHome() {
   closeNavigation();
   const api = reader();
+  api?.closePlaylist?.();
   if (api && typeof api.stopPlayback === 'function') api.stopPlayback();
-  if (api && typeof api.isCollectionReading === 'function' && api.isCollectionReading()) {
-    try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading.', error); }
+  if (api && typeof api.getState === 'function' && api.getState()?.collection) {
+    try { await api.exitCollection(); } catch (error) { console.warn('Could not close the current reading library.', error); }
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  await api?.restoreSidebar?.();
   setMode('home');
   body.classList.remove('reader-active', 'collection-active', 'collection-reading');
   if (home) home.removeAttribute('aria-hidden');
@@ -100,11 +117,12 @@ async function openHome() {
   const headerTitle = $('#mobHdrSura');
   const headerSub = $('#mobHdrSub');
   if (headerTitle) headerTitle.textContent = 'Qur’an Memorizer';
-  if (headerSub) headerSub.textContent = 'Read · Practise · Memorise';
+  if (headerSub) { headerSub.hidden = false; headerSub.textContent = 'Read · Practise · Memorise'; }
   home.scrollTo({ top: 0, behavior: 'auto' });
 }
 function openLibrary(domain) {
   closeNavigation();
+  reader()?.closePlaylist?.();
   setMode(domain);
   const collections = window.QuranMemorizerCollections;
   if (collections && typeof collections.openLibrary === 'function') collections.openLibrary(domain);
@@ -129,7 +147,7 @@ function handleNavigationClick(event) {
   if (action === 'home') { openHome(); return; }
   if (action === 'quran' || action === 'reading') { openLearningMode('reading'); return; }
   if (action === 'duas' || action === 'ziyarats') { openLibrary(action); return; }
-  if (action === 'collections') { setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
+  if (action === 'collections') { closeNavigation(); setMode('collections'); window.QuranMemorizerCollections?.open(); return; }
   if (action === 'settings') openSettings();
 }
 drawer.addEventListener('click', handleNavigationClick);
@@ -159,15 +177,19 @@ window.addEventListener('hashchange', () => {
   if (/^#\/(?:dua|duas)\b/i.test(location.hash)) setMode('duas');
   else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) setMode('ziyarats');
   else if (location.hash === '#/collections') setMode('collections');
+  else if (/^#\/(?:surah|sura)\//i.test(location.hash)) setMode('reading');
+  else if (!location.hash) setMode('home');
 });
 
 let initialMode = 'home';
 try {
   const savedMode = localStorage.getItem('quranPlayer.learningMode.v1');
-  if (body.classList.contains('reader-active')) initialMode = 'reading';
-  else if (/^#\/(?:dua|duas)\b/i.test(location.hash)) initialMode = 'duas';
-  else if (/^#\/(?:ziyarat|ziyarats)\b/i.test(location.hash)) initialMode = 'ziyarats';
+  // The explicit route is authoritative; reader-active is a shared shell class.
+  if (location.hash === '#/collections') initialMode = 'collections';
+  else if (/^#\/(?:dua|duas)(?:\/|$)/i.test(location.hash)) initialMode = 'duas';
+  else if (/^#\/(?:ziyarat|ziyarats)(?:\/|$)/i.test(location.hash)) initialMode = 'ziyarats';
   else if (/^#\/(?:surah|sura)\//i.test(location.hash)) initialMode = 'reading';
+  else if (body.classList.contains('reader-active')) initialMode = 'reading';
 } catch (_) {}
 drawer.inert = true;
 setMode(initialMode);

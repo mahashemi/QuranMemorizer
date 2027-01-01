@@ -54,6 +54,12 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -106,12 +112,13 @@ public class MainActivity extends BridgeActivity {
         }
 
         @JavascriptInterface
-        public void updateMediaMetadata(String title, String artist, boolean playing) {
+        public void updateMediaMetadata(String title, String artist, boolean playing, String album) {
             Intent intent = new Intent(MainActivity.this, QuranPlaybackService.class)
                 .setAction(QuranPlaybackService.ACTION_UPDATE)
                 .putExtra(QuranPlaybackService.EXTRA_TITLE, title)
                 .putExtra(QuranPlaybackService.EXTRA_ARTIST, artist)
-                .putExtra(QuranPlaybackService.EXTRA_PLAYING, playing);
+                .putExtra(QuranPlaybackService.EXTRA_PLAYING, playing)
+                .putExtra(QuranPlaybackService.EXTRA_ALBUM, album);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 startForegroundService(intent);
             } else {
@@ -210,6 +217,12 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.PowerManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -225,12 +238,15 @@ public class QuranPlaybackService extends Service {
     static final String EXTRA_TITLE = "title";
     static final String EXTRA_ARTIST = "artist";
     static final String EXTRA_PLAYING = "playing";
+    static final String EXTRA_ALBUM = "album";
     private static final String CHANNEL_ID = "quran_playback";
     private static final int NOTIFICATION_ID = 7413;
     private MediaSession mediaSession;
     private String title = "Qur’an recitation";
     private String artist = "QuranMemorizer";
+    private String album = "The Holy Qur’an";
     private boolean playing;
+    private Bitmap artworkBitmap;
     private PowerManager.WakeLock serviceWakeLock;
 
     @Override public void onCreate() {
@@ -271,6 +287,7 @@ public class QuranPlaybackService extends Service {
             else if (ACTION_PREVIOUS.equals(action)) MainActivity.dispatchMediaAction("previous");
             if (intent.hasExtra(EXTRA_TITLE)) title = intent.getStringExtra(EXTRA_TITLE);
             if (intent.hasExtra(EXTRA_ARTIST)) artist = intent.getStringExtra(EXTRA_ARTIST);
+            if (intent.hasExtra(EXTRA_ALBUM)) album = intent.getStringExtra(EXTRA_ALBUM);
             if (intent.hasExtra(EXTRA_PLAYING)) playing = intent.getBooleanExtra(EXTRA_PLAYING, false);
         }
         updateWakeLock();
@@ -298,7 +315,9 @@ public class QuranPlaybackService extends Service {
         mediaSession.setMetadata(new MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
-            .putString(MediaMetadata.METADATA_KEY_ALBUM, "Qur’an Memorizer")
+            .putString(MediaMetadata.METADATA_KEY_ALBUM, album)
+            .putBitmap(MediaMetadata.METADATA_KEY_ART, getArtworkBitmap())
+            .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, getArtworkBitmap())
             .build());
         long actions = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
             | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SKIP_TO_NEXT
@@ -317,7 +336,8 @@ public class QuranPlaybackService extends Service {
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
         builder.setSmallIcon(android.R.drawable.ic_media_play)
-            .setContentTitle(title).setContentText(artist)
+            .setLargeIcon(getArtworkBitmap())
+            .setContentTitle(title).setContentText(artist).setSubText(album)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(playing).setContentIntent(content)
             .addAction(android.R.drawable.ic_media_previous, "Previous", actionIntent(ACTION_PREVIOUS, 2))
@@ -329,6 +349,61 @@ public class QuranPlaybackService extends Service {
                 .setShowActionsInCompactView(0, 1, 2));
         }
         return builder.build();
+    }
+
+    /** Original geometric artwork, generated locally so it is available offline. */
+    private Bitmap getArtworkBitmap() {
+        if (artworkBitmap != null) return artworkBitmap;
+        final int size = 512;
+        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.drawColor(Color.rgb(7, 31, 24));
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(Color.rgb(16, 59, 43));
+        canvas.drawCircle(256, 256, 232, paint);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(5f);
+        paint.setColor(Color.rgb(218, 184, 105));
+        canvas.drawRoundRect(new RectF(18, 18, 494, 494), 28, 28, paint);
+        paint.setStrokeWidth(2f);
+        canvas.drawRoundRect(new RectF(32, 32, 480, 480), 20, 20, paint);
+        for (int ring = 0; ring < 3; ring++) {
+            paint.setStrokeWidth(ring == 0 ? 3f : 1.5f);
+            canvas.drawCircle(256, 256, 178 - ring * 24, paint);
+        }
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI * i / 4.0;
+            float x = (float)(256 + Math.cos(a) * 190);
+            float y = (float)(256 + Math.sin(a) * 190);
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(x, y, 4, paint);
+        }
+        Path star = new Path();
+        for (int i = 0; i < 16; i++) {
+            double a = -Math.PI / 2 + Math.PI * i / 8.0;
+            float radius = (i % 2 == 0) ? 148 : 112;
+            float x = (float)(256 + Math.cos(a) * radius);
+            float y = (float)(256 + Math.sin(a) * radius);
+            if (i == 0) star.moveTo(x, y); else star.lineTo(x, y);
+        }
+        star.close();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(3f);
+        canvas.drawPath(star, paint);
+        Path inner = new Path();
+        for (int i = 0; i < 16; i++) {
+            double a = -Math.PI / 2 + Math.PI * i / 8.0;
+            float radius = (i % 2 == 0) ? 82 : 62;
+            float x = (float)(256 + Math.cos(a) * radius);
+            float y = (float)(256 + Math.sin(a) * radius);
+            if (i == 0) inner.moveTo(x, y); else inner.lineTo(x, y);
+        }
+        inner.close();
+        canvas.drawPath(inner, paint);
+        canvas.drawCircle(256, 256, 10, paint);
+        artworkBitmap = bitmap;
+        return artworkBitmap;
     }
 
     private PendingIntent actionIntent(String action, int requestCode) {

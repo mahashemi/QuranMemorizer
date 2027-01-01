@@ -219,7 +219,8 @@ test('home screen offers Qur’an and Hifz destinations while practice stays wit
   assert.doesNotMatch(collections, /reading-domain-nav|mobile-domain-nav|domainNavs/);
   assert.doesNotMatch(navigation, /reading-domain-nav|mobile-domain-nav/);
   assert.match(collections, /const domainTitle = domain === 'quran'/);
-  assert.match(collections, /mobileTitle\.textContent = domainTitle/);
+  assert.match(collections, /mobileTitle\.textContent = domain === 'duas' \? 'Dua' : domain === 'ziyarats' \? 'Ziyarat' : 'Qur’an'/);
+  assert.match(collections, /mobileSubtitle\.hidden = true/);
   assert.doesNotMatch(collections, /title\.textContent = domainTitle/);
 });
 

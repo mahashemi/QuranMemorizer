@@ -78,3 +78,46 @@ test('navigation drawer and reader sidebar no longer repeat the application bran
   assert.match(html, /global-nav-group-label">Libraries/);
   assert.doesNotMatch(html, /global-nav-group-label">Learning/);
 });
+
+test('drawer selection closes immediately and active state follows the current route', () => {
+  assert.match(navigation, /action === 'collections'\) \{ closeNavigation\(\); setMode\('collections'\)/);
+  assert.match(navigation, /setMode\('reading'\)/);
+  assert.match(navigation, /else if \(!location\.hash\) setMode\('home'\)/);
+});
+test('settings Save closes the sheet and only its content region scrolls', () => {
+  assert.match(appSourceForSettings(), /closeSettings\(\);\s*toast\(saved/);
+  assert.match(html, /class="sheet-scroll-content"/);
+  assert.match(styles, /\.sheet-scroll-content\s*\{[\s\S]*overflow-y:\s*auto/);
+  assert.match(styles, /\.settings-sheet\s*\{[\s\S]*overflow:\s*hidden/);
+});
+function appSourceForSettings() {
+  return readFileSync(new URL('../static/js/app.js', import.meta.url), 'utf8');
+}
+
+test('navigation selection clears every previous destination before marking the current one', () => {
+  assert.match(navigation, /button\.classList\.remove\('active'\)/);
+  assert.match(navigation, /button\.removeAttribute\('aria-current'\)/);
+  assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
+});
+
+
+test('leaving My Collections restores the real Qur’an Surah and Ayah sidebar even when navigation replaces the hash', () => {
+  const app = appSourceForSettings();
+  assert.match(app, /async restoreSidebar\(\)[\s\S]*?buildSidebar\(\);[\s\S]*?renderAyaList\(state\.sura\);[\s\S]*?markCurrentSura\(\)/);
+  assert.match(navigation, /await api\.restoreSidebar\?\.\(\)/);
+  assert.match(navigation, /await api\?\.restoreSidebar\?\.\(\)/);
+});
+
+
+test('collection route takes precedence over the shared reader-active shell on startup', () => {
+  assert.match(navigation, /if \(location\.hash === '#\/collections'\) initialMode = 'collections';[\s\S]*?else if \(body\.classList\.contains\('reader-active'\)\) initialMode = 'reading'/);
+  assert.match(navigation, /const activeAction = normalized === 'reading' \? 'quran' : normalized/);
+});
+
+test('The mobile header shows one compact current-area badge without a redundant Reading Library subtitle', () => {
+  assert.match(navigation, /headerTitle\.textContent = 'Qur’an'/);
+  assert.match(navigation, /headerSub\.hidden = true/);
+  assert.doesNotMatch(navigation, /Reading library/);
+  assert.match(styles, /global-brand-copy small#mobHdrSura/);
+  assert.match(styles, /border-radius:999px/);
+});
