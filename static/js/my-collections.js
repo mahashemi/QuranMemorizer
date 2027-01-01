@@ -314,6 +314,13 @@ if(reader&&'MutationObserver'in window)new MutationObserver(decorateReader).obse
 window.addEventListener('hashchange',handleRoute);
 window.QuranMemorizerCollections=Object.freeze({...window.QuranMemorizerCollections,open:openPage,refresh:()=>{data=load();decorateReader();}});
 ensureUI();
-if(location.hash==='#/collections')renderPage();
+if(location.hash==='#/collections') {
+  Promise.resolve(window.QuranMemorizerReader?.ready).then(()=>{
+    if(location.hash==='#/collections')renderPage();
+  }).catch(error=>{
+    console.error('Collections could not initialize after the reader became ready.',error);
+    notify('Collections could not be loaded. Please refresh and try again.');
+  });
+}
 decorateReader();
 })();
