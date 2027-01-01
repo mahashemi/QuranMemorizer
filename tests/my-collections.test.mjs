@@ -116,3 +116,7 @@ test('Back to Home leaves the collection shell instead of only clearing its hash
   assert.match(moduleSource, /const homeNav=document\.querySelector\('\[data-nav-action="home"\]'\)/);
   assert.match(moduleSource, /if \(!location\.hash && document\.body\.classList\.contains\('my-collections-active'\)\)/);
 });
+
+test('Refreshing the collections route renders the collection page immediately', () => {
+  assert.match(moduleSource, /if\(location\.hash==='#\/collections'\)renderPage\(\)/);
+});
