@@ -2534,9 +2534,11 @@ async function playCollectionPlaylistLine(item, line, shouldPlay) {
     if (requestId !== playbackRequestId || !activePlaylist) return false;
     if (!recording || !recording.blob) {
       playbackMode = 'idle';
-      setNativePlaybackActive(false);
+      state.started = false;
       state.playingAya = null;
-      toast('No personal recording is saved for this Dua/Ziyarat line yet.');
+      setNativePlaybackActive(false);
+      setPlayIcon(false);
+      toast('No personal recording is saved for this Dua/Ziyarat line yet. The collection is still open.');
       return false;
     }
     if (activeRecordingObjectUrl) URL.revokeObjectURL(activeRecordingObjectUrl);
@@ -2594,16 +2596,19 @@ async function advancePlaylist() {
   const current = isQuran ? state.aya : activePlaylistLine;
   const end = isQuran ? item.endAyah : item.endLine;
   if (current < end) {
-    await playPlaylistPosition(activePlaylistIndex, current + 1, true);
+    const ok = await playPlaylistPosition(activePlaylistIndex, current + 1, true);
+    if (!ok) toast('This saved passage could not be played. The collection queue is still available.');
     return;
   }
   if (activePlaylistIndex + 1 < activePlaylist.items.length) {
-    await playPlaylistPosition(activePlaylistIndex + 1, null, true);
+    const ok = await playPlaylistPosition(activePlaylistIndex + 1, null, true);
+    if (!ok) toast('The next saved passage has no available audio. Use Next to continue.');
     return;
   }
   if (activePlaylist.repeat) {
     playlistRepeatCount++;
-    await playPlaylistPosition(0, null, true);
+    const ok = await playPlaylistPosition(0, null, true);
+    if (!ok) toast('The first saved passage could not be played.');
     return;
   }
   stopAll();
@@ -2666,6 +2671,11 @@ async function openQuranPlaylist(playlist) {
     repeat: Boolean(playlist.repeat), presentation: playlist.presentation === 'collections' ? 'collections' : 'reader',
     onPosition: typeof playlist.onPosition === 'function' ? playlist.onPosition : null
   };
+  if (activePlaylist.presentation === 'collections') {
+    document.body.classList.remove('collection-active', 'collection-reading');
+    document.body.classList.add('reader-active', 'my-collections-active', 'collection-playback-active');
+    if (el.nowPlaying) el.nowPlaying.textContent = activePlaylist.name;
+  } else document.body.classList.remove('collection-playback-active');
   activePlaylistIndex = startIndex;
   activePlaylistLine = items[startIndex].startLine || 1;
   playlistRepeatCount = 0;
@@ -2673,7 +2683,13 @@ async function openQuranPlaylist(playlist) {
   // A Play / Play all action is an explicit user request: start the selected
   // passage immediately instead of merely preparing a paused queue.
   const ready = await playPlaylistPosition(startIndex, Number(playlist.startPosition) || items[startIndex].startLine || items[startIndex].startAyah, true);
-  if (!ready) { closeQuranPlaylist(); return false; }
+  if (!ready) {
+    setPlayIcon(false);
+    updateNativeMediaMetadata(false);
+    if (el.nowPlaying) el.nowPlaying.textContent = activePlaylist.name + ' · audio unavailable';
+    return false;
+  }
+  if (el.nowPlaying) el.nowPlaying.textContent = activePlaylist.name;
   toast('Ready to play ' + activePlaylist.name + ' · ' + items.length + ' saved passage(s).');
   return true;
 }
@@ -2682,6 +2698,7 @@ function closeQuranPlaylist() {
   activePlaylist = null;
   activePlaylistIndex = 0;
   playlistRepeatCount = 0;
+  document.body.classList.remove('collection-playback-active');
   stopAll();
 }
 
