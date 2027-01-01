@@ -275,6 +275,13 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /data-tamreen-mute="student"/);
   assert.match(tamreen, /function updateTrackPlayLabel/);
   assert.match(tamreen, /function updateSimilarity/);
+  assert.match(tamreen, /requestedEnd = Number\.isFinite\(endSeconds\) && endSeconds > 0 \? endSeconds : duration/);
+  assert.match(tamreen, /const ustadEnd = ustadTrimEnd > ustadTrimStart \? ustadTrimEnd : buffers\.ustad\.duration/);
+  assert.match(tamreen, /const studentEnd = trimEnd > trimStart \? trimEnd : buffers\.student\.duration/);
+  assert.match(css, /\.tamreen-track-head > div:not\(\.tamreen-track-actions\) \{[\s\S]*?flex-direction:row/);
+  assert.match(css, /\[data-tamreen-play\] \{[\s\S]*?background:#21865a/);
+  assert.match(css, /\[data-tamreen-reset-track\] \{[\s\S]*?background:#3978bd/);
+  assert.match(css, /\[data-tamreen-mute\] \{[\s\S]*?background:#b87920/);
   assert.match(tamreen, /Math\.sqrt\(value \* student\[index\]\)/);
   assert.match(tamreen, /ustadTrimStart/);
   assert.match(tamreen, /data-tamreen-similarity/);
