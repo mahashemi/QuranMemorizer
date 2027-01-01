@@ -346,7 +346,7 @@ test('Tamreen recording shows a live elapsed-time clock and comparison has dual-
   assert.match(tamreen, /coefficients = 12/);
   assert.ok(tamreen.includes('function renderCalibratedSimilarity('));
   assert.match(tamreen, /Dynamic Time Warping/);
-  assert.match(tamreen, /not guaranteed/);
+  assert.match(tamreen, /This is not speech recognition/);
   assert.doesNotMatch(tamreen, /Bhattacharyya overlap/);
   assert.doesNotMatch(tamreen, /function waveformEnvelope\(/);
   assert.match(tamreen, /decodeAudioData\(bytes\.slice\(0\), succeed, fail\)/);
