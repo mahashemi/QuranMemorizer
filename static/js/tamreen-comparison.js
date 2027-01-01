@@ -280,6 +280,7 @@
     dialog.querySelector('[data-tamreen-similarity]').textContent = Math.round(percent) + '%';
     similarityCalculated = true;
     setSimilarityState('Based on the current selected sections', 'Recalculate similarity');
+    const button = dialog.querySelector('[data-tamreen-calculate]');
     if (button) button.disabled = false;
   }
   function syncTrimLabels() {
