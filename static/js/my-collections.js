@@ -163,7 +163,9 @@ function decorateReader() {
     }
     const add=tools.querySelector('[data-add-to-collection]');
     if(!add)return;
-    const savedInAny=data.collections.some(c=>c.items.some(x=>x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
+    const savedInAny=data.collections.some(c=>c.items.some(x=>isReadingLine
+      ? x.collection===article.dataset.collection&&x.readingId===article.dataset.readingId&&x.startLine<=ayah&&x.endLine>=ayah
+      : x.type==='quran-ayah-range'&&x.surah===surah&&ayah>=x.startAyah&&ayah<=x.endAyah));
     const label=savedInAny?'Manage collections':'Add to collection';
     const unit=isReadingLine?'line':'Ayah';
     add.setAttribute('aria-label',label);
@@ -207,6 +209,8 @@ function renderPage(playbackIndex, playbackCollectionId) {
   const mobileTitle=$('#mobHdrSura'),mobileSubtitle=$('#mobHdrSub');
   if(mobileTitle)mobileTitle.textContent='My Collections';
   if(mobileSubtitle){mobileSubtitle.hidden=false;mobileSubtitle.textContent='Your saved reading';}
+  const nowPlaying=$('#nowPlaying'),activeCollection=data.collections.find(c=>c.id===playbackCollectionId);
+  if(nowPlaying)nowPlaying.textContent=activeCollection?activeCollection.name:'My Collections';
   if(home)home.setAttribute('aria-hidden','true');
   const favourites=data.collections.find(c=>c.id==='favourites');
   reader.innerHTML='<section class="my-collections-page"><header class="my-collections-page-heading"><span class="my-collections-kicker">YOUR PRIVATE READING SPACE</span><h1>My Collections</h1><p>Keep the Ayat you return to close at hand. Your collections stay on this device.</p><button type="button" id="createCollectionPage">＋ New collection</button></header><div class="my-collections-grid">'+data.collections.map(c=>{
