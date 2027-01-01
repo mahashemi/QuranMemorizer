@@ -90,3 +90,18 @@ test('collection playback stays on the cards and marks the passage currently pla
   assert.match(moduleSource, /data-playlist-index=/);
   assert.match(moduleSource, /class="'\+\(c\.id===playbackCollectionId&&index===playbackIndex\?'is-playing':''\)\+'/);
 });
+
+test('Collections preserve typed Dua and Ziyarat references and display the current library header', () => {
+  assert.match(moduleSource, /dua-line-range/);
+  assert.match(moduleSource, /ziyarat-line-range/);
+  assert.match(moduleSource, /data-collection/);
+  assert.match(moduleSource, /data-reading-id/);
+  assert.match(moduleSource, /mobileTitle\.textContent='My Collections'/);
+  assert.match(moduleSource, /my-collection-cover/);
+});
+
+test('Leaving collections or a library clears its active playlist before changing destinations', () => {
+  assert.match(navigation, /api\?\.closePlaylist\?\.\(\)/);
+  assert.match(navigation, /reader\(\)\?\.closePlaylist\?\.\(\)/);
+  assert.match(navigation, /api\.getState\(\)\?\.collection/);
+});
